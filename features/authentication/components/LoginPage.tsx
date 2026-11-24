@@ -1,54 +1,127 @@
-// import React from 'react'
+﻿import Link from "next/link";
+import { socialLinks } from "../constants/socialLinks";
 
-// export default function SignInPage() {
-//   return (
-//     <div>
-//       <section id="auth" class="auth">
-//       <div class="hero">
-//         <div class="logo"><i>H</i> HYPECHAIN</div>
-//         <div class="hero-copy">
-//           <span class="kicker">CREATOR VALUE INFRASTRUCTURE</span>
-//           <h1>Influence should be<br /><em>measurable.</em></h1>
-//           <p>
-//             Run creator campaigns, connect activity to business outcomes, and
-//             build a verified record of creator value.
-//           </p>
-//           <div class="principles">
-//             <div><b>Campaigns</b><small>Manage the relationship</small></div>
-//             <div><b>HypeTag</b><small>Track supported outcomes</small></div>
-//             <div>
-//               <b>Verified Value</b><small>Build performance history</small>
-//             </div>
-//           </div>
-//         </div>
-//       </div>
-//       <div class="signup">
-//         <div class="signup-card">
-//           <span class="kicker pink">WELCOME TO HYPECHAIN</span>
-//           <h2>Create your workspace</h2>
-//           <p>Choose how you want to experience the product.</p>
-//           <div class="roles">
-//             <button class="role active" data-role="brand">
-//               <strong>B</strong><b>I'm a Brand</b
-//               ><small>Run campaigns & measure ROI</small>
-//             </button>
-//             <button class="role" data-role="creator">
-//               <strong>C</strong><b>I'm a Creator</b
-//               ><small>Find work & prove your value</small>
-//             </button>
-//           </div>
-//           <label>Full name<input value="Demo User" /></label>
-//           <label>Email<input value="demo@hypechain.io" /></label>
-//           <label>Password<input type="password" value="hypechain" /></label>
-//           <button class="btn primary full" id="enter">
-//             Create account <span>→</span>
-//           </button>
-//           <small class="disclaimer"
-//             >Interactive prototype. No data is submitted.</small
-//           >
-//         </div>
-//       </div>
-//     </section>
-//     </div>
-//   )
-// }
+export default function LoginPage() {
+  return (
+    <section
+      id="auth"
+      className="grid min-h-screen w-full bg-[var(--hype-bg)] text-sm text-[var(--hype-text)] min-[981px]:grid-cols-[1.2fr_0.8fr]"
+    >
+      <div className="relative hidden overflow-hidden bg-[radial-gradient(circle_at_20%_80%,var(--hype-soft)_0,transparent_34%)] px-[6vw] py-[45px] after:absolute after:top-[90px] after:right-[-180px] after:h-[500px] after:w-[500px] after:rounded-full after:border after:border-[var(--hype-pink)]/25 min-[981px]:block">
+        <Link
+          href="/"
+          className="flex items-center gap-2.5 font-black tracking-[0.09em]"
+        >
+          <span className="grid h-[31px] w-[31px] place-items-center rounded-[9px] bg-[var(--hype-pink)] tracking-normal">
+            H
+          </span>{" "}
+          HYPECHAIN
+        </Link>
+        <div className="relative z-10 mt-[10vh] max-w-[760px]">
+          <span className="text-[10px] font-extrabold tracking-[0.17em] text-[var(--hype-muted)]">
+            CREATOR VALUE INFRASTRUCTURE
+          </span>
+          <h1 className="mt-[18px] mb-[25px] text-[clamp(52px,6vw,86px)] leading-[0.96] font-bold tracking-[-0.06em]">
+            Influence should be
+            <br />
+            <em className="text-[var(--hype-pink)] not-italic">measurable.</em>
+          </h1>
+          <p className="max-w-[600px] text-[17px] leading-[1.65] text-[var(--hype-muted)]">
+            Run creator campaigns, connect activity to business outcomes, and
+            build a verified record of creator value.
+          </p>
+          <div className="mt-[52px] flex gap-[45px]">
+            <div className="flex flex-col gap-1.5">
+              <b className="text-xs">Campaigns</b>
+              <small className="text-[10px] text-[var(--hype-muted)]">
+                Manage the relationship
+              </small>
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <b className="text-xs">HypeTag</b>
+              <small className="text-[10px] text-[var(--hype-muted)]">
+                Track supported outcomes
+              </small>
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <b className="text-xs">Verified Value</b>
+              <small className="text-[10px] text-[var(--hype-muted)]">
+                Build performance history
+              </small>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="grid place-items-center bg-[var(--hype-surface)] p-[35px] min-[981px]:border-l min-[981px]:border-[var(--hype-line)]">
+        <div className="w-full max-w-[430px]">
+          <Link
+            href="/"
+            className="mb-10 flex items-center gap-2.5 font-black tracking-[0.09em] min-[981px]:hidden"
+          >
+            <span className="grid h-[31px] w-[31px] place-items-center rounded-[9px] bg-[var(--hype-pink)] tracking-normal">
+              H
+            </span>{" "}
+            HYPECHAIN
+          </Link>
+          <h2 className="my-2.5 text-[31px] font-bold tracking-[-0.04em]">
+            Welcome back
+          </h2>
+          <p className="text-[var(--hype-muted)]">
+            Please sign in to your account
+          </p>
+          <label className="my-[13px] block text-[10px] text-[var(--hype-muted)]">
+            Email
+            <input
+              className="mt-[7px] w-full rounded-[9px] border border-[var(--hype-line)] bg-[var(--hype-surface2)] p-3 text-sm text-[var(--hype-text)] focus:border-[var(--hype-pink)] focus:outline-none"
+              type="email"
+              placeholder="your.email@example.com"
+              autoComplete="email"
+            />
+          </label>
+          <label className="my-[13px] block text-[10px] text-[var(--hype-muted)]">
+            Password
+            <input
+              className="mt-[7px] w-full rounded-[9px] border border-[var(--hype-line)] bg-[var(--hype-surface2)] p-3 text-sm text-[var(--hype-text)] focus:border-[var(--hype-pink)] focus:outline-none"
+              type="password"
+              placeholder="Enter your password"
+              autoComplete="new-password"
+            />
+          </label>
+          <div className="mb-5 text-right">
+            <Link href="/forgot-password" className="text-[var(--hype-pink2)] hover:underline">
+              Forgot password?
+            </Link>
+          </div>
+          <button
+            type="button"
+            id="enter"
+            className="w-full rounded-[9px] bg-[var(--hype-pink)] px-3.5 py-2.5 font-bold text-[var(--hype-text)] transition duration-200 hover:-translate-y-px hover:shadow-[0_8px_26px_color-mix(in_srgb,var(--hype-pink)_18%,transparent)]"
+          >
+            Sign in <span>→</span>
+          </button>
+          <div className="mt-8 border-t border-[var(--hype-line)] pt-6">
+            <p className="mb-4 text-center text-[var(--hype-muted)]">Or continue with</p>
+            <div className="grid grid-cols-2 gap-3">
+              {socialLinks.map((provider) => (
+                <button
+                  key={provider.id}
+                  type="button"
+                  disabled
+                  title={`${provider.name} sign-in is not available yet`}
+                  className={`rounded-[9px] border border-[var(--hype-line)] px-3.5 py-3 text-[var(--hype-text)] transition-colors disabled:cursor-not-allowed ${provider.color}`}
+                >
+                  {provider.name}
+                </button>
+              ))}
+            </div>
+          </div>
+          <small className="mt-3.5 block text-center text-[13px] text-[var(--hype-muted)]">
+            Don&apos;t have an account? <Link href="/signup" className="text-[var(--hype-pink)] hover:underline">
+              Register
+            </Link>
+          </small>
+        </div>
+      </div>
+    </section>
+  );
+}
