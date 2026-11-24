@@ -1,16 +1,5 @@
+import BrandShell from "@/features/brand/navigation/BrandShell";
 
-export default function AdminLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
-  return (
-    <html lang="en">
-      <body>
-        {/* Layout UI */}
-        {/* Place children where you want to render a page or nested layout */}
-        <main>{children}</main>
-      </body>
-    </html>
-  )
+export default function BrandLayout({ children }: { children: React.ReactNode }) {
+  return <BrandShell>{children}</BrandShell>;
 }
