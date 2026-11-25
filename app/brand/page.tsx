@@ -1,11 +1,5 @@
+﻿import BrandOverview from "@/features/brand/pages/BrandOverview";
 
-
-import React from 'react'
-
-export default function Overview() {
-  return (
-    <div className="flex flex-col items-center justify-center min-h-screen py-2">
-      <h1>Overview Page Section</h1>
-    </div>
-  )
+export default function BrandPage() {
+  return <BrandOverview />;
 }
