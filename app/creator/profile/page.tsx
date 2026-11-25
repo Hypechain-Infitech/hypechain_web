@@ -1,9 +1,6 @@
+import CreatorProfile from "@/features/creator/pages/CreatorProfile";
 
 
 export default function Profile() {
-  return (
-    <div className="flex flex-col items-center justify-center min-h-screen py-2">
-      <h1>Profile Page Section</h1>
-    </div>
-  )
+  return <CreatorProfile/>
 }
