@@ -1,11 +1,7 @@
-
-
-import React from 'react'
-
-export default function Loading() {
+﻿export default function Loading() {
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen py-2">
+    <div role="status" className="flex min-h-screen items-center justify-center bg-[var(--hype-bg)] text-[var(--hype-muted)]">
       Loading...
     </div>
-  )
+  );
 }

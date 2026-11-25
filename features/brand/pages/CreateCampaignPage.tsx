@@ -1,0 +1,89 @@
+﻿"use client";
+
+import { useRef, useState } from "react";
+import Link from "next/link";
+import type { Campaign } from "../types/campaigns";
+
+const input = "mt-2 w-full rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface2)] px-3 py-3 text-sm text-[var(--hype-text)] outline-none focus:border-[var(--hype-pink)] disabled:cursor-not-allowed disabled:text-[var(--hype-muted)]";
+const label = "block text-sm font-medium";
+const hint = "mt-2 text-xs leading-5 text-[var(--hype-muted)]";
+const steps = ["Campaign basics", "Creator criteria", "Deliverables", "Budget & timeline", "Review & launch"];
+const emptyDeliverable = { title: "", description: "", quantity: 1, platform: "", required: true };
+
+export default function CreateCampaignPage() {
+  const [step, setStep] = useState(0);
+  const [objectives, setObjectives] = useState("");
+  const [deliverables, setDeliverables] = useState<(typeof emptyDeliverable)[]>([]);
+  const [deliverable, setDeliverable] = useState(emptyDeliverable);
+  const [editingDeliverable, setEditingDeliverable] = useState<number | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const [keyMessage, setKeyMessage] = useState("");
+  const [creativeDirection, setCreativeDirection] = useState("");
+  const [contentRestrictions, setContentRestrictions] = useState("");
+  const [form, setForm] = useState<Pick<Campaign, "name" | "category" | "description" | "target_niche" | "target_influencer_count" | "required_followers" | "budget_eth" | "payment_type" | "launch_at" | "ends_at" | "deadline">>({ name: "", category: "", description: "", target_niche: "", target_influencer_count: 0, required_followers: null, budget_eth: 0, payment_type: "FIXED", launch_at: null, ends_at: null, deadline: null });
+
+  return (
+    <div className="mx-auto min-h-screen w-full max-w-[1500px] p-5 text-[var(--hype-text)] md:p-8">
+      <header className="flex flex-wrap items-center justify-between gap-5">
+        <div><p className="mb-3 text-[10px] font-bold uppercase text-[var(--hype-pink2)]"><Link href="/brand/campaigns" className="hover:underline">Campaigns</Link> / New campaign</p><h1 className="text-3xl font-semibold tracking-tight md:text-4xl">Make your next big move.</h1><p className="mt-2 text-sm text-[var(--hype-muted)]">Build a brief that brings the right creators into your story.</p></div>
+        <button type="button" disabled title="Saving drafts is not available yet" className="rounded-lg border border-[var(--hype-line)] px-8 py-3 text-sm font-semibold text-[var(--hype-muted)]">Save draft</button>
+      </header>
+      <nav aria-label="Campaign creation steps" className="mt-8 overflow-x-auto rounded-xl border border-[var(--hype-line)] bg-[var(--hype-surface)] p-5">
+        <ol className="flex min-w-[850px] justify-between gap-5">{steps.map((name, index) => <li key={name} aria-current={step === index ? "step" : undefined} className={`flex items-center gap-3 text-xs font-medium ${step === index ? "text-[var(--hype-pink2)]" : "text-[var(--hype-muted)]"}`}><span className={`grid h-7 w-16 place-items-center rounded-md ${step === index ? "bg-[var(--hype-soft)] text-[var(--hype-pink2)]" : "bg-[var(--hype-surface2)]"}`}>{index + 1}</span>{name}</li>)}</ol>
+      </nav>
+      <form onSubmit={(event) => { event.preventDefault(); if (step < 4) setStep(step + 1); }}>
+        <div className={`mt-6 grid items-start gap-6 ${step === 4 ? "grid-cols-1" : "lg:grid-cols-3"}`}>
+          <section className={`rounded-xl border border-[var(--hype-line)] bg-[var(--hype-surface)] p-6 ${step === 4 ? "" : "lg:col-span-2"}`}>
+            {step === 0 ? <>
+              <h2 className="text-xl font-semibold">01&nbsp; Campaign basics</h2><p className="mt-1 text-sm text-[var(--hype-muted)]">Set the stage for your next collaboration.</p>
+              <div className="mt-7 grid gap-x-14 gap-y-7 sm:grid-cols-2">
+                <label className={`${label} sm:col-span-2`}><span className="block">Campaign name <span className="text-red-500">*</span></span><input className={input} required value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} placeholder="Winter Glow Collection" /><span className={`${hint} block`}>A clear, memorable name for creators.</span></label>
+                <label className={`${label} sm:col-span-2`}>Category <span className="text-red-500">*</span><input className={input} required value={form.category ?? ""} onChange={(event) => setForm({ ...form, category: event.target.value })} placeholder="Beauty & skincare" /><span className={`${hint} block`}>Choose the closest fit for your campaign.</span></label>
+                <label className={`${label} sm:col-span-2`}>Campaign description <span className="text-red-500">*</span><textarea className={`${input} min-h-32 resize-y leading-6`} required value={form.description ?? ""} onChange={(event) => setForm({ ...form, description: event.target.value })} placeholder="Describe your campaign and the story you want creators to share." /></label>
+                <div className="sm:col-span-2"><p className={label}>Campaign cover</p><button type="button" disabled title="Cover images are not available yet" className="mt-3 w-full rounded-lg bg-[var(--hype-soft)] px-4 py-3 text-left text-xs font-medium text-[var(--hype-pink2)] opacity-60">+ Upload cover image <span className="ml-3">JPG or PNG · Recommended 1600 × 900</span></button></div>
+              </div>
+            </> : step === 1 ? <>
+              <h2 className="text-xl font-semibold">02&nbsp; Creator criteria</h2><p className="mt-1 text-sm text-[var(--hype-muted)]">Describe the creators you want to work with.</p>
+              <div className="mt-7 grid gap-7 sm:grid-cols-2"><label className={`${label} sm:col-span-2`}>Target niche<input className={input} value={form.target_niche ?? ""} onChange={(event) => setForm({ ...form, target_niche: event.target.value })} placeholder="e.g. skincare and wellness" /></label><label className={label}>Number of creators<input type="number" min="0" className={input} value={form.target_influencer_count} onChange={(event) => setForm({ ...form, target_influencer_count: Number(event.target.value) })} /></label><label className={label}>Minimum followers<input type="number" min="0" className={input} value={form.required_followers ?? ""} onChange={(event) => setForm({ ...form, required_followers: event.target.value === "" ? null : Number(event.target.value) })} placeholder="Optional" /></label></div>
+            </> : step === 2 ? <>
+              <h2 className="text-xl font-semibold">03&nbsp; Deliverables</h2><p className="mt-1 text-sm text-[var(--hype-muted)]">Tell creators what you would like them to produce.</p>
+              <label className={`${label} mt-7`}>Campaign objectives<textarea className={`${input} min-h-24 resize-y leading-6`} value={objectives} onChange={(event) => setObjectives(event.target.value)} placeholder="Describe what you want this campaign to achieve." /></label>
+              <section className="mt-7 rounded-xl border border-[var(--hype-line)] p-5"><h3 className="text-lg font-semibold">Creator deliverables</h3><div className="mt-5 space-y-4">{deliverables.map((item, index) => <article key={index} className="rounded-lg border border-[var(--hype-line)] p-4"><div className="flex flex-wrap items-start justify-between gap-3"><h4 className="font-semibold">{item.title}</h4><span className="rounded-full bg-[var(--hype-soft)] px-3 py-1 text-xs font-medium text-[var(--hype-pink2)]">{item.required ? "Required" : "Optional"}</span></div>{item.description && <p className="mt-2 whitespace-pre-wrap text-sm text-[var(--hype-muted)]">{item.description}</p>}<p className="mt-2 text-sm text-[var(--hype-muted)]">Quantity: {item.quantity} · Platform: {item.platform}</p><div className="mt-3 flex gap-4 text-xs"><button type="button" className="text-[var(--hype-pink2)] hover:underline" onClick={() => { setDeliverable(item); setEditingDeliverable(index); dialogRef.current?.showModal(); }}>Edit<span className="sr-only"> {item.title}</span></button><button type="button" className="text-[var(--hype-muted)] hover:text-[var(--hype-text)]" onClick={() => setDeliverables(current => current.filter((_, itemIndex) => itemIndex !== index))}>Remove<span className="sr-only"> {item.title}</span></button></div></article>)}</div><button type="button" onClick={() => { setDeliverable(emptyDeliverable); setEditingDeliverable(null); dialogRef.current?.showModal(); }} className="mt-4 rounded-full bg-[var(--hype-surface2)] px-4 py-2 text-sm font-semibold hover:text-[var(--hype-pink2)]">+ Add deliverable</button></section>
+              <label className={`${label} mt-7`}>Key message<input className={input} value={keyMessage} onChange={(event) => setKeyMessage(event.target.value)} placeholder="The main message creators should communicate" /></label>
+              <label className={`${label} mt-7`}>Creative direction<textarea className={`${input} min-h-24 resize-y leading-6`} value={creativeDirection} onChange={(event) => setCreativeDirection(event.target.value)} placeholder="Describe the tone, style, and creative approach." /></label>
+              <label className={`${label} mt-7`}>Content restrictions<textarea className={`${input} min-h-24 resize-y leading-6`} value={contentRestrictions} onChange={(event) => setContentRestrictions(event.target.value)} placeholder="Describe anything creators should avoid." /></label>
+            </> : step === 3 ? <>
+              <h2 className="text-xl font-semibold">04&nbsp; Budget &amp; timeline</h2><p className="mt-1 text-sm text-[var(--hype-muted)]">Set your campaign budget and key dates.</p>
+              <div className="mt-7 grid gap-7 sm:grid-cols-2">
+                <label className={label}>Budget (ETH)<input type="number" min="0" step="any" className={input} value={form.budget_eth} onChange={(event) => setForm({ ...form, budget_eth: Number(event.target.value) })} /></label>
+                <label className={label}>Payment type<select className={input} value={form.payment_type} onChange={(event) => setForm({ ...form, payment_type: event.target.value as Campaign["payment_type"] })}><option value="FIXED">Fixed</option><option value="PERFORMANCE">Performance</option><option value="HYBRID">Hybrid</option></select></label>
+                <label className={label}>Launch date<input type="date" className={input} value={form.launch_at ?? ""} onChange={(event) => setForm({ ...form, launch_at: event.target.value || null })} /></label>
+                <label className={label}>End date<input type="date" min={form.launch_at ?? undefined} className={input} value={form.ends_at ?? ""} onChange={(event) => setForm({ ...form, ends_at: event.target.value || null })} /></label>
+                <label className={`${label} sm:col-span-2`}>Application deadline<input type="date" max={form.ends_at ?? undefined} className={input} value={form.deadline ?? ""} onChange={(event) => setForm({ ...form, deadline: event.target.value || null })} /></label>
+              </div>
+            </> : <>
+              <h2 className="text-xl font-semibold">05&nbsp; Review &amp; launch</h2><p className="mt-1 text-sm text-[var(--hype-muted)]">Review your campaign details before launching.</p>
+              <div className="mt-7 space-y-6">
+                {[
+                  { title: "Campaign basics", fields: [["Campaign name", form.name], ["Category", form.category], ["Description", form.description]] },
+                  { title: "Creator criteria", fields: [["Target niche", form.target_niche], ["Number of creators", String(form.target_influencer_count)], ["Minimum followers", form.required_followers == null ? null : String(form.required_followers)]] },
+                  { title: "Objectives & deliverables", fields: [["Objectives", objectives], ["Deliverables", deliverables.map(item => `${item.title} · ${item.quantity} · ${item.platform} · ${item.required ? "Required" : "Optional"}${item.description ? ` — ${item.description}` : ""}`).join("\n")], ["Key message", keyMessage], ["Creative direction", creativeDirection], ["Content restrictions", contentRestrictions]] },
+                  { title: "Budget & timeline", fields: [["Budget", `${form.budget_eth} ETH`], ["Payment type", form.payment_type], ["Launch date", form.launch_at], ["End date", form.ends_at], ["Application deadline", form.deadline]] },
+                ].map((section, index) => <section key={section.title} className="rounded-lg border border-[var(--hype-line)] p-5"><div className="flex items-center justify-between gap-4"><h3 className="font-semibold">{section.title}</h3><button type="button" onClick={() => setStep(index)} className="text-sm font-medium text-[var(--hype-pink2)] hover:underline">Edit<span className="sr-only"> {section.title}</span></button></div><dl className="mt-4 grid gap-4 sm:grid-cols-2">{section.fields.map(([name, value]) => <div key={name}><dt className="text-xs text-[var(--hype-muted)]">{name}</dt><dd className="mt-1 break-words text-sm">{value && name && ["Objectives", "Deliverables", "Content restrictions"].includes(name) ? <ul className="space-y-2">{value.split("\n").map((line) => line.trim()).filter(Boolean).map((line, lineIndex) => <li key={lineIndex} className="flex gap-2"><span aria-hidden="true" className="text-[var(--hype-pink2)]">✓</span><span>{line}</span></li>)}</ul> : <span className="whitespace-pre-wrap">{value || "Not provided"}</span>}</dd></div>)}</dl></section>)}
+              </div>
+            </>}
+          </section>
+          {step !== 4 && <aside className="rounded-xl bg-[var(--hype-soft)] p-6 lg:min-h-[346px]"><p className="text-[10px] font-bold uppercase text-[var(--hype-pink2)]">Good campaigns start here</p><h2 className="mt-6 text-xl font-semibold">Your story. Their voice.</h2><ul className="mt-8 space-y-7 text-xs leading-5 text-[var(--hype-text)]">{["Be clear about your campaign goal.", "Share what makes your brand different.", "Give creators room to be themselves.", "Include examples of content you love."].map((tip) => <li key={tip} className="flex gap-2"><span aria-hidden="true">✓</span>{tip}</li>)}</ul></aside>}
+        </div>
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-4"><p className="text-xs text-[var(--hype-muted)]">Preview only · Your changes are not saved.</p><div className="flex gap-3">{step > 0 && <button type="button" onClick={() => setStep(step - 1)} className="rounded-lg border border-[var(--hype-line)] px-6 py-3 text-sm font-semibold">← Back</button>}{step < 4 ? <button type="submit" className="rounded-lg bg-[var(--hype-pink)] px-8 py-3 text-sm font-semibold text-white hover:opacity-90">Continue to {step === 0 ? "creator criteria" : step === 1 ? "deliverables" : step === 2 ? "budget & timeline" : "review"} →</button> : <button type="button" disabled title="Campaign launch is not available yet" className="rounded-lg bg-[var(--hype-pink)] px-8 py-3 text-sm font-semibold text-white opacity-60">Launch campaign</button>}</div></div>
+      </form>
+      <dialog ref={dialogRef} aria-labelledby="deliverable-dialog-title" className="m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-xl border border-[var(--hype-line)] bg-[var(--hype-surface)] p-6 text-[var(--hype-text)] shadow-xl backdrop:bg-black/70">
+        <form onSubmit={(event) => { event.preventDefault(); const item = { ...deliverable, title: deliverable.title.trim(), platform: deliverable.platform.trim(), description: deliverable.description.trim() }; if (!item.title || !item.platform) return; setDeliverables(current => editingDeliverable === null ? [...current, item] : current.map((existing, index) => index === editingDeliverable ? item : existing)); dialogRef.current?.close(); }}>
+          <h2 id="deliverable-dialog-title" className="text-xl font-semibold">{editingDeliverable === null ? "Add deliverable" : "Edit deliverable"}</h2><p className={`${hint} mt-2`}>Describe what creators need to produce.</p>
+          <div className="mt-5 space-y-5"><label className={label}>Title <span className="text-red-500">*</span><input required className={input} value={deliverable.title} onChange={event => setDeliverable({ ...deliverable, title: event.target.value })} placeholder="e.g. Short-form video" /></label><label className={label}>Description<textarea className={`${input} min-h-24 resize-y`} value={deliverable.description} onChange={event => setDeliverable({ ...deliverable, description: event.target.value })} placeholder="Describe the content to create" /></label><div className="grid gap-5 sm:grid-cols-2"><label className={label}>Quantity <span className="text-red-500">*</span><input required type="number" min="1" step="1" className={input} value={deliverable.quantity} onChange={event => setDeliverable({ ...deliverable, quantity: Number(event.target.value) })} /></label><label className={label}>Platform <span className="text-red-500">*</span><input required className={input} value={deliverable.platform} onChange={event => setDeliverable({ ...deliverable, platform: event.target.value })} placeholder="e.g. Instagram Reels" /></label></div><label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={deliverable.required} onChange={event => setDeliverable({ ...deliverable, required: event.target.checked })} className="accent-[var(--hype-pink)]" />Required deliverable</label></div>
+          <div className="mt-6 flex justify-end gap-3"><button type="button" onClick={() => dialogRef.current?.close()} className="rounded-lg border border-[var(--hype-line)] px-5 py-2.5 text-sm">Cancel</button><button type="submit" className="rounded-lg bg-[var(--hype-pink)] px-5 py-2.5 text-sm font-semibold text-white">{editingDeliverable === null ? "Add deliverable" : "Save changes"}</button></div>
+        </form>
+      </dialog>
+    </div>
+  );
+}

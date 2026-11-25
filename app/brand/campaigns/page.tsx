@@ -1,9 +1,5 @@
+﻿import CampaignsPage from "@/features/brand/pages/CampaignsPage";
 
-
-export default function Campaign() {
-  return (
-    <div className="flex flex-col items-center justify-center min-h-screen py-2">
-      <h1>Campaign Page Section</h1>
-    </div>
-  )
+export default function Campaigns() {
+  return <CampaignsPage />;
 }
