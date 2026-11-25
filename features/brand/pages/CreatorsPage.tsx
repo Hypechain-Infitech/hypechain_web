@@ -172,7 +172,7 @@ export default function CreatorsPage() {
               onChange={(event) => setLocation(event.target.value)}
             >
               <option value="">All locations</option>
-              <option>United States</option>
+              {Array.from(new Set(creators.map((creator) => creator.location))).sort().map((place) => <option key={place}>{place}</option>)}
             </select>
             <select
               aria-label="Filter by followers"
