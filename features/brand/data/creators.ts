@@ -15,6 +15,9 @@ export const creatorRelationships = [
 
 export const creatorContracts: { creatorId: string; campaign: string; status: "active" | "terminated" }[] = [
   ...creatorRelationships.filter(item => item.status === "working").map(item => ({ creatorId: item.creatorId, campaign: item.campaign, status: "active" as const })),
+  // Additional sample contracts for the collaboration workspace.
+  ...["creator-demo-001", "2", "3", "4", "5"].map((creatorId) => ({ creatorId, campaign: "Everyday Rituals", status: "active" as const })),
+  ...["2", "3", "4", "5", "6"].map((creatorId) => ({ creatorId, campaign: "Move Together", status: "active" as const })),
   { creatorId: "10", campaign: "Summer in Motion", status: "terminated" },
   { creatorId: "11", campaign: "Everyday Rituals", status: "terminated" },
   { creatorId: "12", campaign: "The Weekend Table", status: "terminated" },

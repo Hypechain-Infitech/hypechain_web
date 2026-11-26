@@ -15,10 +15,8 @@ export default function CreatorPerformance({
   const selected =
     contracts.find((item) => item.campaign === selectedCampaign) ??
     contracts[0];
-  const index = Math.max(
-    0,
-    contracts.findIndex((item) => item.campaign === selected?.campaign),
-  );
+  // Keep preview figures stable when the contract list is filtered to a campaign.
+  const index = Array.from(selected?.campaign ?? "").reduce((sum, character) => sum + character.charCodeAt(0), 0);
   const daily = Array.from(
     { length: 24 },
     (_, day) => 110 + day * 14 + ((day * 37 + index * 29) % 105),

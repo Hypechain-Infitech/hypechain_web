@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import Image from "next/image";
@@ -17,15 +17,19 @@ const panel =
 
 export default function ManageCreatorPage({
   creator,
+  campaignScope,
+  collaborationId,
 }: {
   creator: CreatorPreview;
+  campaignScope?: string;
+  collaborationId?: string;
 }) {
   const [tab, setTab] = useState<"overview" | "performance" | "payments">(
     "overview",
   );
-  const [selectedCampaign, setSelectedCampaign] = useState<string | null>(null);
+  const [selectedCampaign, setSelectedCampaign] = useState<string | null>(campaignScope ?? null);
   const brandContracts = creatorContracts.filter(
-    (item) => item.creatorId === creator.id,
+    (item) => item.creatorId === creator.id && (!campaignScope || item.campaign === campaignScope),
   );
   brandContracts.sort(
     (a, b) =>
@@ -35,7 +39,8 @@ export default function ManageCreatorPage({
     brandContracts.find((item) => item.campaign === selectedCampaign) ??
     brandContracts[0] ??
     null;
-  const creatorTransactions = transactions.filter((transaction) => String(transaction.user_id) === creator.id);
+  // Sample transactions have no campaign association; do not attribute them to a scoped campaign.
+  const creatorTransactions = campaignScope ? [] : transactions.filter((transaction) => String(transaction.user_id) === creator.id);
   return (
     <div className="mx-auto min-h-screen max-w-[1500px] p-5 text-[var(--hype-text)] md:p-8">
       <header className="flex flex-wrap items-start justify-between gap-5">
@@ -54,12 +59,13 @@ export default function ManageCreatorPage({
           </p>
         </div>
         <Link
-          href="/brand/creators"
+          href={collaborationId ? `/brand/collaborations/${encodeURIComponent(collaborationId)}` : "/brand/creators"}
           className="rounded-lg border border-[var(--hype-line)] px-5 py-2.5 text-sm font-semibold text-[var(--hype-muted)] hover:text-[var(--hype-text)]"
         >
-          ← Back to creators
+          {collaborationId ? "Back to collaboration" : "Back to creators"}
         </Link>
       </header>
+      {campaignScope && <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] px-4 py-3 text-sm"><p>Campaign: <span className="font-semibold">{campaignScope}</span></p></div>}
       <nav
         aria-label="Creator management sections"
         className="mt-8 flex gap-7 overflow-x-auto border-b border-[var(--hype-line)] sm:gap-10"
@@ -110,7 +116,7 @@ export default function ManageCreatorPage({
                   </p>
                 </div>
                 <span className="rounded-full bg-[var(--hype-green)]/10 px-3 py-1.5 text-xs font-medium text-[var(--hype-green)]">
-                  Sample active collaboration
+                  {selectedContract?.status === "terminated" ? "Sample ended collaboration" : "Sample active collaboration"}
                 </span>
               </div>
             </section>
@@ -260,7 +266,7 @@ export default function ManageCreatorPage({
           <div className="mt-6 overflow-x-auto">
             <table className="w-full min-w-[620px] text-left text-sm">
               <thead className="bg-[var(--hype-surface2)] text-xs text-[var(--hype-muted)]"><tr><th scope="col" className="px-4 py-3 font-medium">Reference</th><th scope="col" className="px-4 py-3 font-medium">Type</th><th scope="col" className="px-4 py-3 font-medium">Method</th><th scope="col" className="px-4 py-3 font-medium">Amount</th><th scope="col" className="px-4 py-3 font-medium">Status</th></tr></thead>
-              <tbody>{creatorTransactions.length ? creatorTransactions.map((transaction, index) => <tr key={transaction.reference ?? index} className="border-t border-[var(--hype-line)]"><td className="px-4 py-4 font-medium">{transaction.reference ?? "—"}</td><td className="px-4 py-4 capitalize text-[var(--hype-muted)]">{transaction.type}</td><td className="px-4 py-4 capitalize text-[var(--hype-muted)]">{transaction.method}</td><td className="px-4 py-4">{transaction.amount_eth != null ? `${transaction.amount_eth} ETH` : transaction.amount_fiat != null ? `${transaction.amount_fiat} ${transaction.currency ?? ""}` : "—"}</td><td className="px-4 py-4"><span className={`rounded-full px-2.5 py-1 text-xs capitalize ${transaction.status === "completed" ? "bg-[var(--hype-green)]/10 text-[var(--hype-green)]" : transaction.status === "failed" ? "bg-red-500/10 text-red-400" : "bg-[var(--hype-amber)]/10 text-[var(--hype-amber)]"}`}>{transaction.status}</span></td></tr>) : <tr className="border-t border-[var(--hype-line)]"><td colSpan={5} className="px-4 py-10 text-center text-sm text-[var(--hype-muted)]">No sample transactions for this creator.</td></tr>}</tbody>
+              <tbody>{creatorTransactions.length ? creatorTransactions.map((transaction, index) => <tr key={transaction.reference ?? index} className="border-t border-[var(--hype-line)]"><td className="px-4 py-4 font-medium">{transaction.reference ?? "—"}</td><td className="px-4 py-4 capitalize text-[var(--hype-muted)]">{transaction.type}</td><td className="px-4 py-4 capitalize text-[var(--hype-muted)]">{transaction.method}</td><td className="px-4 py-4">{transaction.amount_eth != null ? `${transaction.amount_eth} ETH` : transaction.amount_fiat != null ? `${transaction.amount_fiat} ${transaction.currency ?? ""}` : "—"}</td><td className="px-4 py-4"><span className={`rounded-full px-2.5 py-1 text-xs capitalize ${transaction.status === "completed" ? "bg-[var(--hype-green)]/10 text-[var(--hype-green)]" : transaction.status === "failed" ? "bg-red-500/10 text-red-400" : "bg-[var(--hype-amber)]/10 text-[var(--hype-amber)]"}`}>{transaction.status}</span></td></tr>) : <tr className="border-t border-[var(--hype-line)]"><td colSpan={5} className="px-4 py-10 text-center text-sm text-[var(--hype-muted)]">{campaignScope ? "Campaign-specific payment data is unavailable; sample transactions do not identify a campaign." : "No sample transactions for this creator."}</td></tr>}</tbody>
             </table>
           </div>
         </section>
