@@ -1,9 +1,5 @@
-import React from 'react'
+﻿import HyperTagPage from "@/features/creator/pages/HyperTagPage";
 
 export default function HypeTag() {
-  return (
-    <div className="flex flex-col items-center justify-center min-h-screen py-2">
-       <h1>Hypetag Page Section</h1>
-    </div>
-  )
+  return <HyperTagPage />;
 }
