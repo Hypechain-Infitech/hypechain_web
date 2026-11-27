@@ -1,0 +1,248 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { Eye } from "lucide-react";
+import {
+  campaignBudgets,
+  financeSummary,
+  financeTransactions,
+} from "@/features/brand/data/finances";
+
+const filters = ["All transactions", "Payments", "Deposits"] as const;
+const money = (amount: number) =>
+  new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+    maximumFractionDigits: 0,
+  }).format(amount);
+
+export default function FinancesPage() {
+  const [filter, setFilter] =
+    useState<(typeof filters)[number]>("All transactions");
+  const transactions = financeTransactions.filter(
+    (item) => filter === "All transactions" || item.type === filter,
+  );
+  const csv = [
+    ["Transaction", "Campaign", "Date", "Status", "Amount (USD)"],
+    ...financeTransactions.map((item) => [
+      item.transaction,
+      item.campaign,
+      item.date,
+      item.status,
+      String(item.amount),
+    ]),
+  ]
+    .map((row) =>
+      row.map((cell) => `"${cell.replaceAll('"', '""')}"`).join(","),
+    )
+    .join("\n");
+
+  return (
+    <div className="min-h-[calc(100vh-72px)] bg-[var(--hype-bg)] px-5 pb-20 pt-9 text-[var(--hype-text)] md:px-9">
+      <div className="mx-auto max-w-[1400px]">
+        <header className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p className="text-[10px] font-bold uppercase text-[var(--hype-pink2)]">
+              Every dollar, accounted for
+            </p>
+            <h1 className="mt-3 text-[30px] font-semibold leading-tight tracking-[-0.02em]">
+              Finances
+            </h1>
+            <p className="mt-3 text-sm text-[var(--hype-muted)]">
+              Stay on top of budgets, creator payments and transactions.
+            </p>
+          </div>
+          <Link
+            href="/brand/finances/add-funds"
+            className="rounded-lg bg-[var(--hype-pink)] px-10 py-3 text-[13px] font-semibold text-white hover:bg-[var(--hype-pink2)]"
+          >
+            + Add funds
+          </Link>
+        </header>
+        <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
+          <span className="rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] px-8 py-3 text-[13px] font-semibold text-[var(--hype-muted)]">
+            This month
+          </span>
+          <a
+            href={`data:text/csv;charset=utf-8,${encodeURIComponent(csv)}`}
+            download="brand-transactions-preview.csv"
+            className="rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] px-8 py-3 text-[13px] font-semibold text-[var(--hype-muted)] hover:border-[var(--hype-pink)]"
+          >
+            Download statement
+          </a>
+        </div>
+        <div className="mt-5 grid gap-6 md:grid-cols-3">
+          {financeSummary.map((item) => (
+            <section
+              key={item.label}
+              className="rounded-xl border border-[var(--hype-line)] bg-[var(--hype-surface)] p-5"
+            >
+              <h2 className="text-[13px] text-[var(--hype-muted)]">
+                {item.label}
+              </h2>
+              <p className="mt-3 text-[30px] font-semibold leading-tight">
+                {item.value}
+              </p>
+              <p className="mt-3 text-[11px] text-[var(--hype-green)]">
+                {item.note}
+              </p>
+            </section>
+          ))}
+        </div>
+        <div className="mt-6 grid gap-6 lg:grid-cols-[2fr_1fr]">
+          <section className="rounded-xl border border-[var(--hype-line)] bg-[var(--hype-surface)] p-5">
+            <h2 className="text-base font-semibold">Campaign budgets</h2>
+            <div className="mt-4 space-y-1">
+              {campaignBudgets.map((item) => (
+                <Link
+                  key={item.id}
+                  href={`/brand/finances/campaign/${item.id}`}
+                  aria-label={`View budget for ${item.name}`}
+                  className="group block rounded-lg p-3 transition-colors hover:bg-[var(--hype-surface2)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--hype-pink)]"
+                >
+                  <div className="flex items-center justify-between gap-3 text-xs">
+                    <span className="font-medium">{item.name}</span>
+                    <span className="flex items-center gap-3 text-[var(--hype-muted)]">
+                      {money(item.spent)} / {money(item.total)}{" "}
+                      <Eye
+                        aria-hidden="true"
+                        size={16}
+                        className="transition-colors group-hover:text-[var(--hype-pink2)]"
+                      />
+                    </span>
+                  </div>
+                  <div
+                    role="progressbar"
+                    aria-label={`${item.name} budget spent`}
+                    aria-valuemin={0}
+                    aria-valuemax={item.total}
+                    aria-valuenow={item.spent}
+                    className="mt-2 h-1.5 overflow-hidden rounded-full bg-[var(--hype-soft)]"
+                  >
+                    <div
+                      className="h-full rounded-full bg-[var(--hype-pink)]"
+                      style={{ width: `${(item.spent / item.total) * 100}%` }}
+                    />
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </section>
+          <section className="rounded-xl bg-[var(--hype-soft)] p-6">
+            <h2 className="text-base font-semibold">Upcoming payments</h2>
+            <p className="mt-4 text-[30px] font-semibold">$2,450</p>
+            <p className="mt-2 text-xs">3 creator payments · Due this week</p>
+            <p className="mt-4 text-xs text-[var(--hype-muted)]">
+              Funds are reserved in your balance.
+            </p>
+            <button
+              type="button"
+              disabled
+              className="mt-4 w-full cursor-not-allowed rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] px-5 py-3 text-[13px] font-semibold text-[var(--hype-muted)] opacity-60"
+            >
+              Review payments
+            </button>
+            <p className="mt-2 text-xs text-[var(--hype-muted)]">
+              Payment details are unavailable in this preview.
+            </p>
+          </section>
+        </div>
+        <section className="mt-9">
+          <h2 className="text-lg font-semibold">Transactions</h2>
+          <div
+            aria-label="Filter transactions"
+            className="mt-4 flex flex-wrap gap-4"
+          >
+            {filters.map((item) => (
+              <button
+                key={item}
+                type="button"
+                aria-pressed={filter === item}
+                onClick={() => setFilter(item)}
+                className="text-xs font-medium text-[var(--hype-pink2)] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--hype-pink)]"
+              >
+                {item}
+              </button>
+            ))}
+          </div>
+          <div className="mt-6 overflow-x-auto rounded-xl border border-[var(--hype-line)] bg-[var(--hype-surface)]">
+            <table className="w-full min-w-[800px] text-left text-[13px]">
+              <thead className="bg-[var(--hype-surface2)] text-[10px] uppercase text-[var(--hype-muted)]">
+                <tr>
+                  {[
+                    "Transaction",
+                    "Campaign",
+                    "Date",
+                    "Status",
+                    "Amount",
+                    "Action",
+                  ].map((heading) => (
+                    <th
+                      key={heading}
+                      scope="col"
+                      className={
+                        heading === "Action"
+                          ? "sticky right-0 bg-[var(--hype-surface2)] px-5 py-4 font-medium"
+                          : "px-5 py-4 font-medium"
+                      }
+                    >
+                      {heading}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {transactions.map((item) => (
+                  <tr
+                    key={item.id}
+                    className="border-t border-[var(--hype-line)]"
+                  >
+                    <th scope="row" className="px-5 py-5 font-medium">
+                      {item.transaction}
+                    </th>
+                    <td className="px-5 py-5 text-[var(--hype-muted)]">
+                      {item.campaignId ? (
+                        <Link
+                          href={`/brand/finances/campaign/${item.campaignId}`}
+                          className="underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--hype-pink)]"
+                        >
+                          {item.campaign}
+                        </Link>
+                      ) : (
+                        item.campaign
+                      )}
+                    </td>
+                    <td className="px-5 py-5 text-[var(--hype-muted)]">
+                      {item.date}
+                    </td>
+                    <td className="px-5 py-5 text-[var(--hype-muted)]">
+                      {item.status}
+                    </td>
+                    <td className="px-5 py-5 text-[var(--hype-green)]">
+                      {item.amount > 0 ? "+" : "-"}
+                      {money(Math.abs(item.amount))}
+                    </td>
+                    <td className="sticky right-0 bg-[var(--hype-surface)] px-5 py-5">
+                      <Link
+                        href={`/brand/finances/transaction/${item.id}`}
+                        aria-label={`View details for ${item.transaction}`}
+                        className="whitespace-nowrap text-[13px] font-medium text-[var(--hype-muted)] hover:text-[var(--hype-pink2)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--hype-pink)]"
+                      >
+                        View details
+                      </Link>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <p className="mt-5 text-xs text-[var(--hype-muted)]">
+          Sample finance data and statement for preview only. Adding funds is
+          not connected.
+        </p>
+      </div>
+    </div>
+  );
+}

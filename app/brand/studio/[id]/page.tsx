@@ -1,7 +1,16 @@
-﻿import { notFound } from "next/navigation";
+import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { studioSubmissions } from "@/features/brand/data/studio";
 import StudioDetails from "@/features/brand/pages/StudioDetails";
-export default async function Page({
+export default function Page({ params }: { params: Promise<{ id: string }> }) {
+  return (
+    <Suspense fallback={<div role="status" className="p-8 text-sm text-[var(--hype-muted)]">Loading submission...</div>}>
+      <SubmissionDetails params={params} />
+    </Suspense>
+  );
+}
+
+async function SubmissionDetails({
   params,
 }: {
   params: Promise<{ id: string }>;
