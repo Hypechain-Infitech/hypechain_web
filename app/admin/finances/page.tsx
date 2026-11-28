@@ -1,9 +1,7 @@
 
 
+import FinancePage from "@/features/admin/pages/FinancePage";
+
 export default function Finances() {
-  return (
-    <div className="flex flex-col items-center justify-center min-h-screen py-2">
-      <h1>Finances Page Section</h1>
-    </div>
-  )
+  return <FinancePage />;
 }
