@@ -95,7 +95,7 @@ export default function CreatorsSections({
                   </td>
                   <td className="px-5 py-5">
                     <Link
-                      href={`/brand/creators/${encodeURIComponent(creator.id)}/manage-creator?campaign=${collaboration.campaign.id}&collaboration=${encodeURIComponent(collaboration.id)}`}
+                      href={`/brand/collaborations/${encodeURIComponent(collaboration.id)}/collab?creator=${encodeURIComponent(creator.id)}`}
                       aria-label={`View ${creator.name}`}
                       className="inline-block whitespace-nowrap rounded-lg border border-[var(--hype-line)] px-3 py-2 font-medium text-[var(--hype-pink2)] hover:border-[var(--hype-pink)]"
                     >

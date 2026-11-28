@@ -137,14 +137,12 @@ export default function CampaignDetailsPage() {
                 </tbody>
               </table>
             </div>
-            <button
-              type="button"
-              disabled
-              title="Collaboration details are not available yet"
+            <Link
+              href="/admin/collaborations"
               className="mt-5 inline-block rounded-lg border border-[var(--hype-line)] px-6 py-2 text-sm text-[var(--hype-muted)]"
             >
               View all collaborations
-            </button>
+            </Link>
           </section>
         </div>
       </div>
