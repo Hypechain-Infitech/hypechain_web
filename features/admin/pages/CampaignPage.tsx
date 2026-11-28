@@ -1,0 +1,175 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+
+import { campaigns, stats } from "../data/campaign";
+
+const control =
+  "h-10 rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] px-5 text-sm text-[var(--hype-muted)]";
+
+export default function CampaignPage() {
+  const [search, setSearch] = useState("");
+  const [status, setStatus] = useState("All");
+  const results = campaigns.filter(
+    (campaign) =>
+      `${campaign.name} ${campaign.brand}`
+        .toLowerCase()
+        .includes(search.trim().toLowerCase()) &&
+      (status === "All" || campaign.status === status),
+  );
+
+  return (
+    <div className="mx-auto min-h-screen max-w-[1500px] p-5 text-[var(--hype-text)] md:p-8">
+      <header>
+        <p className="mb-3 text-xs font-bold uppercase text-[var(--hype-pink2)]">
+          Admin workspace / 04
+        </p>
+        <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">
+          Campaigns
+        </h1>
+        <p className="mt-3 text-sm text-[var(--hype-muted)]">
+          Oversee campaign health, approvals and marketplace activity.
+        </p>
+      </header>
+
+      <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4 md:gap-6">
+        {stats.map((item) => (
+          <section
+            key={item.label}
+            className="rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] p-5"
+          >
+            <h2 className="text-sm text-[var(--hype-muted)]">{item.label}</h2>
+            <p className="mt-2 text-3xl font-semibold">{item.value}</p>
+            <p className={`mt-2 text-xs ${item.tone}`}>{item.detail}</p>
+          </section>
+        ))}
+      </div>
+
+      <section className="mt-6 rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] p-5">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <label className="block w-full max-w-xs text-xs font-medium">
+            Search campaigns
+            <input
+              type="search"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              placeholder="Search by name or brand..."
+              className="mt-3 h-11 w-full rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface2)] px-3 text-sm outline-none focus:border-[var(--hype-pink)]"
+            />
+            <span className="mt-2 block text-xs font-normal text-[var(--hype-muted)]">
+              Keyword search
+            </span>
+          </label>
+          <div className="flex flex-wrap gap-3">
+            <select
+              aria-label="Filter by status"
+              value={status}
+              onChange={(event) => setStatus(event.target.value)}
+              className={control}
+            >
+              <option value="All">Status: All</option>
+              <option>Active</option>
+              <option>Review</option>
+              <option>Pending</option>
+              <option>Completed</option>
+            </select>
+            <button
+              type="button"
+              disabled
+              title="Additional filters are not available yet"
+              className={control}
+            >
+              Filters
+            </button>
+            <button
+              type="button"
+              disabled
+              title="Export is not available yet"
+              className={control}
+            >
+              Export
+            </button>
+          </div>
+        </div>
+
+        <div className="mt-5 overflow-x-auto">
+          <table className="w-full min-w-[760px] text-left text-sm">
+            <thead className="bg-[var(--hype-surface2)] text-xs uppercase text-[var(--hype-muted)]">
+              <tr>
+                {[
+                  "Campaign",
+                  "Brand",
+                  "Budget",
+                  "Creators",
+                  "Status",
+                  "Action",
+                ].map((heading) => (
+                  <th
+                    key={heading}
+                    scope="col"
+                    className="px-3 py-3 font-medium"
+                  >
+                    {heading}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {results.map((campaign) => (
+                <tr
+                  key={campaign.name}
+                  className="border-b border-[var(--hype-line)]"
+                >
+                  <td className="px-3 py-4 font-medium">{campaign.name}</td>
+                  <td className="px-3 py-4">{campaign.brand}</td>
+                  <td className="px-3 py-4">{campaign.budget}</td>
+                  <td className="px-3 py-4">{campaign.creators}</td>
+                  <td className="px-3 py-4">
+                    <span
+                      className={`inline-block min-w-24 rounded-md px-3 py-1 text-xs ${campaign.status === "Active" || campaign.status === "Completed" ? "bg-[var(--hype-green)]/10 text-[var(--hype-green)]" : "bg-[var(--hype-amber)]/10 text-[var(--hype-amber)]"}`}
+                    >
+                      {campaign.status}
+                    </span>
+                  </td>
+                  <td className="px-3 py-4">
+                    {campaign.name === "Everyday Rituals" ? <Link href="/admin/campaigns/everyday-rituals" className="font-medium text-[var(--hype-pink2)] hover:underline">Review →<span className="sr-only"> {campaign.name}</span></Link> : <button
+                      type="button"
+                      disabled
+                      title="Campaign review is not available yet"
+                      className="font-medium text-[var(--hype-pink2)]"
+                    >
+                      Review →<span className="sr-only"> {campaign.name}</span>
+                    </button>}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {results.length === 0 && (
+            <p className="p-8 text-center text-sm text-[var(--hype-muted)]">
+              No campaigns match your filters.
+            </p>
+          )}
+        </div>
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
+          <p className="text-xs text-[var(--hype-muted)]">
+            Showing {results.length} of {campaigns.length} sample records
+          </p>
+          <div className="flex gap-3">
+            <button type="button" disabled className={`${control} opacity-50`}>
+              Previous
+            </button>
+            <button type="button" disabled className={`${control} opacity-50`}>
+              Next
+            </button>
+          </div>
+        </div>
+      </section>
+      <footer className="mt-8 flex flex-wrap justify-between gap-2 text-xs text-[var(--hype-muted)]">
+        <span>Hypechain administration · Wireframe / example data</span>
+        <span>All times UTC</span>
+      </footer>
+    </div>
+  );
+}
