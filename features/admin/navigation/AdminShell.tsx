@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import Sidebar from "./adminsidebar";
 import Topbar from "./admintopbar";
 
@@ -34,11 +34,13 @@ export default function AdminShell({
       <div
         className={`${mobileOpen ? "translate-x-0" : "-translate-x-full"} fixed inset-y-0 left-0 z-40 transition-transform md:sticky md:top-0 md:h-screen md:translate-x-0`}
       >
-        <Sidebar
-          collapsed={mobileOpen ? false : collapsed}
-          setCollapsed={setCollapsed}
-          onCloseMobile={() => setMobileOpen(false)}
-        />
+        <Suspense fallback={<div aria-hidden="true" className={`h-screen border-r border-[var(--hype-line)] bg-[var(--hype-surface)] ${mobileOpen || !collapsed ? "w-[242px]" : "w-[76px]"}`} />}>
+          <Sidebar
+            collapsed={mobileOpen ? false : collapsed}
+            setCollapsed={setCollapsed}
+            onCloseMobile={() => setMobileOpen(false)}
+          />
+        </Suspense>
       </div>
       <div className="min-w-0 flex-1">
         <Topbar onMenu={() => setMobileOpen(true)} />
