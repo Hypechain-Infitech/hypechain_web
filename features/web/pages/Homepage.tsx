@@ -1,32 +1,26 @@
-import Link from "next/link";
+﻿import Link from "next/link";
+import HomeHeroSection from "../components/HomeHeroSection";
 
 export default function Homepage() {
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen py-2">
-      <h1>Hypechain Homepage Section</h1>
-
-      <Link
-        href="/signup"
-        className="block mt-10 rounded-[6px] bg-[var(--hype-pink)] px-3.5 py-2.5 text-center font-bold"
-      >
-        Get Started
-      </Link>
-      <div className="flex flex-row items-center justify-center mt-10">
+    <div className="min-h-screen bg-[#090909]">
+      <HomeHeroSection />
+      <div className="flex flex-wrap items-center justify-center gap-4 px-6 py-10">
         <Link
           href="/admin"
-          className="block mt-4 rounded-[6px] bg-[var(--hype-blue)] px-3.5 py-2.5 text-center font-bold"
+          className="rounded-[6px] bg-[#171717] px-3.5 py-2.5 font-bold text-white"
         >
           Admin Dashboard
         </Link>
         <Link
           href="/brand"
-          className="block mt-4 rounded-[6px] bg-[var(--hype-blue)] px-3.5 py-2.5 text-center font-bold"
+          className="rounded-[6px] bg-[#171717] px-3.5 py-2.5 font-bold text-white"
         >
           Brand Dashboard
         </Link>
         <Link
           href="/creator"
-          className="block mt-4 rounded-[6px] bg-[var(--hype-blue)] px-3.5 py-2.5 text-center font-bold"
+          className="rounded-[6px] bg-[#171717] px-3.5 py-2.5 font-bold text-white"
         >
           Creator Dashboard
         </Link>
@@ -34,3 +28,4 @@ export default function Homepage() {
     </div>
   );
 }
+

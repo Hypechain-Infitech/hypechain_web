@@ -17,8 +17,8 @@
 @theme inline {
   --color-background: var(--hype-bg);
   --color-foreground: var(--hype-text);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -31,7 +31,98 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+/* Web-only typography defaults; component utilities can override these. */
+@layer base {
+  .web-typography {
+    --font-size-hero: clamp(2.5rem, 5vw, 3.25rem);
+    --font-size-section: clamp(2rem, 3.5vw, 3rem);
+    --font-size-card: clamp(1.3125rem, 2vw, 1.75rem);
+    --font-size-subheading: clamp(1rem, 1.4vw, 1.25rem);
+    --font-size-small-heading: clamp(0.9375rem, 1.2vw, 1.125rem);
+    --font-size-intro: clamp(1.125rem, 1.4vw, 1.25rem);
+    --font-size-body: clamp(1rem, 1.1vw, 1.125rem);
+    --font-size-label: clamp(0.75rem, 0.8vw, 0.8125rem);
+
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+
+    --line-height-tight: 1.05;
+    --line-height-heading: 1.1;
+    --line-height-body: 1.6;
+    --line-height-relaxed: 1.7;
+
+    --letter-spacing-tight: -0.03em;
+    --letter-spacing-heading: -0.02em;
+    --letter-spacing-normal: 0;
+    --letter-spacing-label: 0.08em;
+
+    --content-width: 1200px;
+    --text-width: 65ch;
+    --text-width-small: 55ch;
+
+    --space-xs: 0.5rem;
+    --space-sm: 0.75rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2rem;
+    --space-2xl: 3rem;
+    --space-3xl: 4rem;
+    --space-4xl: 6rem;
+    --space-section: clamp(4rem, 8vw, 8rem);
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: var(--font-size-body);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-body);
+  }
+
+  .web-typography :where(h1, h2, h3, p) {
+    margin: 0;
+  }
+
+  .web-typography :where(h1) {
+    font-size: var(--font-size-hero);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--letter-spacing-tight);
+  }
+
+  .web-typography :where(h2) {
+    font-size: var(--font-size-section);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-heading);
+    letter-spacing: var(--letter-spacing-heading);
+  }
+
+  .web-typography :where(h3) {
+    font-size: var(--font-size-card);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.2;
+  }
+
+  .web-typography :where(h4) {
+    font-size: var(--font-size-subheading);
+    font-weight: var(--font-weight-regular);
+    line-height: 1.25;
+    letter-spacing: var(--letter-spacing-heading);
+  }
+
+  .web-typography :where(h5) {
+    font-size: var(--font-size-small-heading);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.3;
+    letter-spacing: var(--letter-spacing-normal);
+  }
+
+  .web-typography :where(p, .sm-text) {
+    font-size: var(--font-size-body);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-body);
+  }
 }
 
 .sidebar {
