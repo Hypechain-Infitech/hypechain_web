@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { creators } from "@/features/brand/data/creators";
 import { asterApplicationDetails } from "@/features/creator/data/applicationDetails";
 import { useState } from "react";
 import {
@@ -25,7 +27,6 @@ export default function ApplicationPage() {
   const [selectedId, setSelectedId] = useState("maya");
   const [notice, setNotice] = useState("");
   const [offerOpen, setOfferOpen] = useState(false);
-  const [profileOpen, setProfileOpen] = useState(false);
   const visible = applications
     .filter(
       (item) =>
@@ -36,6 +37,7 @@ export default function ApplicationPage() {
       sort === "Best match" ? b.match - a.match : a.name.localeCompare(b.name),
     );
   const selected = visible.find((item) => item.id === selectedId) ?? visible[0];
+  const creatorProfile = creators.find((creator) => creator.name === selected?.name);
   const csv = [
     "Name,Campaign,Followers,Engagement,Match,Status",
     ...applications.map((item) =>
@@ -95,7 +97,6 @@ export default function ApplicationPage() {
                 setTab(item);
                 setNotice("");
                 setOfferOpen(false);
-                setProfileOpen(false);
               }}
               aria-pressed={tab === item}
               className={`border-b-2 pb-4 text-sm font-medium ${tab === item ? "border-[var(--hype-pink)] text-[var(--hype-pink2)]" : "border-transparent text-[var(--hype-muted)]"}`}
@@ -152,7 +153,7 @@ export default function ApplicationPage() {
                   <button
                     type="button"
                     key={item.id}
-                    onClick={() => { setSelectedId(item.id); setOfferOpen(false); setProfileOpen(false); }}
+                    onClick={() => { setSelectedId(item.id); setOfferOpen(false); }}
                     aria-pressed={selected?.id === item.id}
                     className={`flex w-full items-center gap-4 rounded-lg p-4 text-left ${selected?.id === item.id ? "bg-[var(--hype-soft)]" : "hover:bg-[var(--hype-surface2)]"}`}
                   >
@@ -263,16 +264,9 @@ export default function ApplicationPage() {
                   >
                     Shortlist
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => setProfileOpen(true)}
-                    className="flex-[2] rounded-lg bg-[var(--hype-pink)] px-4 py-3 text-sm font-semibold text-white hover:bg-[var(--hype-pink2)]"
-                  >
-                    View creator profile
-                  </button>
+                  {creatorProfile ? <Link href={`/brand/creators/${creatorProfile.id}`} className="flex-[2] rounded-lg bg-[var(--hype-pink)] px-4 py-3 text-center text-sm font-semibold text-white hover:bg-[var(--hype-pink2)]">View creator profile</Link> : <button type="button" disabled className="flex-[2] cursor-not-allowed rounded-lg bg-[var(--hype-pink)] px-4 py-3 text-sm font-semibold text-white opacity-60" title="Creator profile unavailable">Profile unavailable</button>}
                 </div>
               )}
-              {profileOpen && <div className="mt-6 rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface2)] p-4" role="region" aria-label={`Creator profile for ${selected.name}`}><div className="flex items-center justify-between gap-4"><h3 className="font-semibold">{selected.name}&apos;s profile</h3><button type="button" onClick={() => setProfileOpen(false)} className="text-sm text-[var(--hype-pink2)] hover:underline">Close</button></div><p className="mt-3 text-sm text-[var(--hype-muted)]">{[selected.handle, selected.location].filter(Boolean).join(" ? ") || "Profile details unavailable"}</p><p className="mt-3 text-sm">{selected.followers} followers ? {selected.engagement} engagement</p><p className="mt-3 text-xs text-[var(--hype-muted)]">Audience: {selected.audience ?? "Not available"}</p></div>}
               {tab === "Shortlisted" && (
                 <div className="mt-8">
                   <button type="button" onClick={() => setOfferOpen(!offerOpen)} aria-expanded={offerOpen} className="w-full rounded-lg bg-[var(--hype-pink)] px-4 py-3 text-sm font-semibold text-white hover:bg-[var(--hype-pink2)]">Send offer letter</button>

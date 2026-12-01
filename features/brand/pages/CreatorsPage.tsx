@@ -1,11 +1,10 @@
 ﻿"use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { Bookmark, UserRound } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { creators, creatorRelationships } from "../data/creators";
-import { campaigns } from "../data/campaings";
 
 const selectClass =
   "h-11 min-w-0 flex-1 rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] px-4 text-sm text-[var(--hype-muted)] outline-none focus:border-[var(--hype-pink)]";
@@ -20,10 +19,7 @@ export default function CreatorsPage() {
   const [sort, setSort] = useState("match");
   const [saved, setSaved] = useState<string[]>([]);
   const [savedOnly, setSavedOnly] = useState(false);
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const [inviteCreator, setInviteCreator] = useState("");
-  const [inviteCampaign, setInviteCampaign] = useState("");
-  const [inviteMessage, setInviteMessage] = useState("");
+  
   const [cancelledInvites, setCancelledInvites] = useState<string[]>([]);
   const [view, setView] = useState<"discover" | "invited" | "working">(
     "discover",
@@ -287,13 +283,7 @@ export default function CreatorsPage() {
                         .filter(Boolean)
                         .join(" · ")}
                     </p>
-                    <button
-                      type="button"
-                      onClick={() => { setInviteCreator(creator.name); setInviteCampaign(""); setInviteMessage(""); dialogRef.current?.showModal(); }}
-                      className="mt-7 w-full rounded-lg bg-[var(--hype-pink)] px-4 py-3 text-sm font-semibold text-white hover:opacity-90"
-                    >
-                      Invite to campaign
-                    </button>
+                    <Link href={`/brand/creators/${creator.id}`} className="mt-6 block rounded-lg border border-[var(--hype-line)] px-4 py-3 text-center text-sm font-semibold text-[var(--hype-muted)] hover:border-[var(--hype-pink)]">View profile</Link>
                   </div>
                 </article>
               ))}
@@ -369,14 +359,7 @@ export default function CreatorsPage() {
           {view === "invited" && creatorRelationships.filter(item => item.status === "invited").every(item => cancelledInvites.includes(item.creatorId)) && <p className="mt-5 rounded-xl border border-[var(--hype-line)] bg-[var(--hype-surface)] p-8 text-center text-sm text-[var(--hype-muted)]">No sample invitations remain.</p>}
         </section>
       )}
-      <dialog ref={dialogRef} aria-labelledby="invite-title" className="m-auto w-[calc(100%-2rem)] max-w-lg rounded-xl border border-[var(--hype-line)] bg-[var(--hype-surface)] p-6 text-[var(--hype-text)] backdrop:bg-black/70">
-        <h2 id="invite-title" className="text-xl font-semibold">Invite {inviteCreator}</h2>
-        <p className="mt-2 text-sm text-[var(--hype-muted)]">Choose a campaign and prepare a message for this creator.</p>
-        <label className="mt-6 block text-sm font-medium">Campaign<select value={inviteCampaign} onChange={event => setInviteCampaign(event.target.value)} className="mt-2 h-11 w-full rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface2)] px-3 text-sm"><option value="">Select a campaign</option>{campaigns.filter(campaign => campaign.status === "ACTIVE").map(campaign => <option key={campaign.id} value={campaign.id}>{campaign.name}</option>)}</select></label>
-        <label className="mt-5 block text-sm font-medium">Message <span className="text-[var(--hype-muted)]">(optional)</span><textarea value={inviteMessage} onChange={event => setInviteMessage(event.target.value)} className="mt-2 min-h-24 w-full resize-y rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface2)] p-3 text-sm outline-none focus:border-[var(--hype-pink)]" placeholder="Introduce your campaign" /></label>
-        <p className="mt-4 text-xs text-[var(--hype-muted)]">Invitations are not connected yet; this message will not be sent.</p>
-        <div className="mt-6 flex justify-end gap-3"><button type="button" onClick={() => dialogRef.current?.close()} className="rounded-lg border border-[var(--hype-line)] px-5 py-2.5 text-sm">Close</button><button type="button" disabled title="Invitation sending is not connected yet" className="cursor-not-allowed rounded-lg bg-[var(--hype-pink)] px-5 py-2.5 text-sm font-semibold text-white opacity-60">Send invitation</button></div>
-      </dialog>
+      
     </div>
   );
 }

@@ -1,4 +1,4 @@
-﻿export type InvitationStatus = "Pending" | "Accepted";
+﻿export type InvitationStatus = "Pending" | "Accepted" | "Cancelled";
 export const brandInvitations: { id: string; creator: string; image: string; campaign: string; offer: number; status: InvitationStatus; sent: string }[] = [
   { id: "maya", creator: "Maya Chen", image: "/creators/maya.png", campaign: "Everyday Rituals", offer: 650, status: "Pending", sent: "Nov 12" },
   { id: "jasmine", creator: "Jasmine Brooks", image: "/creators/jasmine.png", campaign: "Everyday Rituals", offer: 800, status: "Accepted", sent: "Nov 10" },
