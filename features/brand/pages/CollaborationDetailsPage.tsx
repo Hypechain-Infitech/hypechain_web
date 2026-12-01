@@ -8,6 +8,7 @@ import CollaboratorDeliverables from "../components/CollaboratorDeliverables";
 import CollaboratorConversation from "../components/CollaboratorConversetion";
 import CollaboratorPerformance from "../components/CollaboratorPerformance";
 import CreatorsSections from "../components/CreatorsSections";
+import CollaboratorVideos from "../components/CollaboratorVideos";
 
 const tabs = [
   "Overview",
@@ -15,6 +16,7 @@ const tabs = [
   "Deliverables",
   "Conversation",
   "Creators",
+  "Published",
   "Performance",
 ] as const;
 type Tab = (typeof tabs)[number];
@@ -25,14 +27,14 @@ export default function CollaborationDetailsPage({
 }) {
   const [tab, setTab] = useState<Tab>("Overview");
   return (
-    <div className="min-h-[calc(100vh-72px)] bg-[var(--hype-bg)] px-5 pb-20 pt-9 text-[var(--hype-text)] md:px-9">
-      <div className="mx-auto max-w-[1400px]">
+    <div className="min-h-[calc(100vh-72px)] min-w-0 bg-[var(--hype-bg)] px-4 pb-16 pt-6 text-[var(--hype-text)] sm:px-6 md:px-9 md:pb-20 md:pt-9">
+      <div className="mx-auto min-w-0 max-w-[1400px]">
         <header className="flex flex-wrap items-start justify-between gap-4">
-          <div>
+          <div className="min-w-0">
             <p className="text-[10px] font-bold uppercase text-[var(--hype-pink2)]">
               Collaborations
             </p>
-            <h1 className="mt-3 text-3xl font-semibold">
+            <h1 className="mt-3 break-words text-2xl font-semibold sm:text-3xl">
               {collaboration.brand} · {collaboration.title}
             </h1>
             <p className="mt-3 text-[13px] text-[var(--hype-muted)]">
@@ -41,7 +43,7 @@ export default function CollaborationDetailsPage({
           </div>
           <Link
             href="/brand/collaborations"
-            className="rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] px-4 py-3 text-sm font-semibold text-[var(--hype-muted)] hover:border-[var(--hype-pink)]"
+            className="w-full rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] px-4 py-3 text-center text-sm font-semibold text-[var(--hype-muted)] hover:border-[var(--hype-pink)] sm:w-auto"
           >
             Back to collaborations
           </Link>
@@ -51,7 +53,7 @@ export default function CollaborationDetailsPage({
         </span>
         <nav
           aria-label="Collaboration sections"
-          className="mt-8 flex flex-wrap gap-x-8 gap-y-3"
+          className="mt-6 flex max-w-full gap-6 overflow-x-auto border-b border-[var(--hype-line)] sm:mt-8 sm:gap-8"
         >
           {tabs.map((item) => (
             <button
@@ -59,7 +61,7 @@ export default function CollaborationDetailsPage({
               type="button"
               aria-pressed={tab === item}
               onClick={() => setTab(item)}
-              className={`text-sm text-[var(--hype-pink2)] hover:underline ${tab === item ? "font-semibold" : "font-medium"}`}
+              className={`shrink-0 border-b-2 px-1 pb-3 pt-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--hype-pink2)] ${tab === item ? "border-[var(--hype-pink2)] font-semibold text-[var(--hype-pink2)]" : "border-transparent font-medium text-[var(--hype-muted)] hover:text-[var(--hype-pink2)]"}`}
             >
               {item}
             </button>
@@ -78,7 +80,12 @@ export default function CollaborationDetailsPage({
         {tab === "Conversation" && (
           <CollaboratorConversation collaboration={collaboration} />
         )}
-        {tab === "Creators" && <CreatorsSections collaboration={collaboration} />}
+        {tab === "Creators" && (
+          <CreatorsSections collaboration={collaboration} />
+        )}
+        {tab === "Published" && (
+          <CollaboratorVideos collaboration={collaboration} />
+        )}
         {tab === "Performance" && (
           <CollaboratorPerformance collaboration={collaboration} />
         )}

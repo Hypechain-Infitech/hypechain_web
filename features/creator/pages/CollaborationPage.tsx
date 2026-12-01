@@ -91,13 +91,6 @@ export default function CollaborationPage() {
             {tab} collaboration details are not available in this preview.
           </p>
         )}
-        <p className="mt-12 text-[13px] text-[var(--hype-muted)]">
-          Accepted offers create a collaboration workspace and activate its
-          HypeTag. Archived work stays available to you.
-        </p>
-        <p className="mt-4 text-xs text-[var(--hype-muted)]">
-          Sample collaborations for preview only.
-        </p>
       </div>
     </div>
   );

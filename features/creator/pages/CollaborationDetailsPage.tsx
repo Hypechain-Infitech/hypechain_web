@@ -7,15 +7,19 @@ import CollaboratorBrief from "@/features/creator/components/CollaboratorBrief";
 import CollaboratorDeliverables from "@/features/creator/components/CollaboratorDeliverables";
 import CollaboratorConversation from "@/features/creator/components/CollaboratorConversetion";
 import CollaboratorPerformance from "@/features/creator/components/CollaboratorPerformance";
+import CollaboratorVideos from "../components/CollaboratorVideos";
 
 const tabs = [
   "Overview",
   "Brief",
   "Deliverables",
   "Conversation",
+  "Published",
   "Performance",
 ] as const;
+
 type Tab = (typeof tabs)[number];
+
 export default function CollaborationDetailsPage({
   collaboration,
 }: {
@@ -31,10 +35,10 @@ export default function CollaborationDetailsPage({
               Collaborations
             </p>
             <h1 className="mt-3 text-3xl font-semibold">
-              {collaboration.brand} · {collaboration.title}
+              {collaboration.brand} Â· {collaboration.title}
             </h1>
             <p className="mt-3 text-[13px] text-[var(--hype-muted)]">
-              Creator workspace · All times in UTC
+              Creator workspace Â· All times in UTC
             </p>
           </div>
           <Link
@@ -49,7 +53,7 @@ export default function CollaborationDetailsPage({
         </span>
         <nav
           aria-label="Collaboration sections"
-          className="mt-8 flex flex-wrap gap-x-8 gap-y-3"
+          className="mt-8 flex flex-wrap gap-x-8 gap-y-3 border-b border-[var(--hype-line)]"
         >
           {tabs.map((item) => (
             <button
@@ -57,7 +61,8 @@ export default function CollaborationDetailsPage({
               type="button"
               aria-pressed={tab === item}
               onClick={() => setTab(item)}
-              className={`text-sm text-[var(--hype-pink2)] hover:underline ${tab === item ? "font-semibold" : "font-medium"}`}
+  
+              className={`border-b-2 pb-4 text-sm font-medium ${tab === item ? "border-[var(--hype-pink)] text-[var(--hype-pink2)]" : "border-transparent text-[var(--hype-muted)]"}`}
             >
               {item}
             </button>
@@ -76,12 +81,12 @@ export default function CollaborationDetailsPage({
         {tab === "Conversation" && (
           <CollaboratorConversation collaboration={collaboration} />
         )}
+        {tab === "Published" && (
+          <CollaboratorVideos collaboration={collaboration} />
+        )}
         {tab === "Performance" && (
           <CollaboratorPerformance collaboration={collaboration} />
         )}
-        <p className="mt-8 text-xs text-[var(--hype-muted)]">
-          Sample collaboration for preview only.
-        </p>
       </div>
     </div>
   );
