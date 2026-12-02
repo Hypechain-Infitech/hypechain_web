@@ -52,7 +52,7 @@ export default function CollaborationPage() {
                   {item.brand}
                 </p>
                 <span
-                  className={`mt-7 w-fit rounded-md px-3 py-1.5 text-[11px] ${item.status === "Changes requested" ? "bg-[var(--hype-soft)] text-[var(--hype-amber)]" : "bg-[#10291d] text-[var(--hype-green)]"}`}
+                  className={`mt-7 w-fit rounded-md px-3 py-1.5 text-[11px] ${item.status === "Changes requested" ? "bg-[var(--hype-soft)] text-[var(--hype-amber)]" : "bg-[var(--hype-green-soft)] text-[var(--hype-green)]"}`}
                 >
                   {item.status}
                 </span>

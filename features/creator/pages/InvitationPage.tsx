@@ -23,7 +23,7 @@ export default function InvitationPage() {
         {activeStatus === "Pending" ? <div className="mt-11 space-y-6">
           {invitations.map((invitation) => <article key={invitation.id} className="rounded-xl border border-[var(--hype-line)] bg-[var(--hype-surface)] p-5">
             <div className="flex flex-col gap-6 sm:flex-row sm:items-center md:gap-7">
-              <div className={`flex min-h-[150px] flex-col justify-between rounded-xl p-5 sm:h-[182px] sm:w-[202px] sm:shrink-0 ${invitation.accent === "green" ? "bg-[#10291d]" : "bg-[var(--hype-soft)]"}`}>
+              <div className={`flex min-h-[150px] flex-col justify-between rounded-xl p-5 sm:h-[182px] sm:w-[202px] sm:shrink-0 ${invitation.accent === "green" ? "bg-[var(--hype-green-soft)]" : "bg-[var(--hype-soft)]"}`}>
                 <p className="text-xl font-semibold">{invitation.brand}</p><p className="text-[10px] font-semibold uppercase text-[var(--hype-pink2)]">Invitation only</p>
               </div>
               <div className="min-w-0 flex-1 self-start sm:py-2">

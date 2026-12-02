@@ -173,26 +173,26 @@ export default function Overview() {
                 </defs>
                 <CartesianGrid
                   strokeDasharray="3 3"
-                  stroke="#1E2228"
+                  stroke="var(--hype-line)"
                   vertical={false}
                 />
                 <XAxis
                   dataKey="name"
-                  stroke="#8E9BAE"
-                  tick={{ fill: "#8E9BAE", fontSize: 12 }}
+                  stroke="var(--hype-muted)"
+                  tick={{ fill: "var(--hype-muted)", fontSize: 12 }}
                   axisLine={false}
                   tickLine={false}
                 />
                 <YAxis
-                  stroke="#8E9BAE"
-                  tick={{ fill: "#8E9BAE", fontSize: 12 }}
+                  stroke="var(--hype-muted)"
+                  tick={{ fill: "var(--hype-muted)", fontSize: 12 }}
                   axisLine={false}
                   tickLine={false}
                 />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: "#0D0F12",
-                    borderColor: "#1E2228",
+                    backgroundColor: "var(--hype-surface)",
+                    borderColor: "var(--hype-line)",
                     borderRadius: "8px",
                   }}
                   itemStyle={{ color: "#4285F4" }}
@@ -228,8 +228,8 @@ export default function Overview() {
                 </Pie>
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: "#0D0F12",
-                    borderColor: "#1E2228",
+                    backgroundColor: "var(--hype-surface)",
+                    borderColor: "var(--hype-line)",
                     borderRadius: "8px",
                   }}
                 />

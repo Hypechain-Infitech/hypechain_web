@@ -185,7 +185,7 @@ export default function ApplicationPage() {
                         engagement
                       </span>
                     </span>
-                    <span className="rounded-md bg-[#10291d] px-3 py-1.5 text-xs text-[var(--hype-green)]">
+                    <span className="rounded-md bg-[var(--hype-green-soft)] px-3 py-1.5 text-xs text-[var(--hype-green)]">
                       {item.match}% fit
                     </span>
                   </button>
@@ -225,7 +225,7 @@ export default function ApplicationPage() {
                   </p>
                 </div>
               </div>
-              <p className="mt-7 inline-block rounded-md bg-[#10291d] px-3 py-1.5 text-xs text-[var(--hype-green)]">
+              <p className="mt-7 inline-block rounded-md bg-[var(--hype-green-soft)] px-3 py-1.5 text-xs text-[var(--hype-green)]">
                 {selected.match}% brand match
               </p>
               <p className="mt-8 text-[10px] font-semibold uppercase text-[var(--hype-muted)]">

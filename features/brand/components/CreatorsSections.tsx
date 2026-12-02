@@ -88,7 +88,7 @@ export default function CreatorsSections({
                   </td>
                   <td className="px-5 py-5">
                     <span
-                      className={`rounded-md px-2.5 py-1.5 text-xs ${status === "active" ? "bg-[#10291d] text-[var(--hype-green)]" : "bg-[var(--hype-surface2)] text-[var(--hype-muted)]"}`}
+                      className={`rounded-md px-2.5 py-1.5 text-xs ${status === "active" ? "bg-[var(--hype-green-soft)] text-[var(--hype-green)]" : "bg-[var(--hype-surface2)] text-[var(--hype-muted)]"}`}
                     >
                       {status === "active" ? "Active" : "Ended"}
                     </span>

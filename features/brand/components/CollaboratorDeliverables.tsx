@@ -12,7 +12,7 @@ export default function CollaboratorDeliverables({
       : [];
   return (
     <div className="mt-8">
-      <span className="inline-block rounded-md bg-[#10291d] px-3 py-1.5 text-xs text-[var(--hype-green)]">
+      <span className="inline-block rounded-md bg-[var(--hype-green-soft)] px-3 py-1.5 text-xs text-[var(--hype-green)]">
         {collaboration.approved} of {collaboration.total} approved
       </span>
       {items.length ? (

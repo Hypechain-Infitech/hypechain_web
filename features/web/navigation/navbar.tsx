@@ -16,7 +16,7 @@ export default function NavBar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="w-full border-b border-white/10 bg-[#090909] text-white">
+    <header className="w-full border-b border-[var(--hype-line)] bg-[var(--hype-bg)] text-[var(--hype-text)]">
       <nav aria-label="Main navigation" className="mx-auto max-w-[1060px] px-5 sm:px-6">
         <div className="flex min-h-[72px] items-center justify-between gap-6 lg:min-h-[90px]">
           <Link href="/" onClick={() => setMenuOpen(false)} className="shrink-0 text-[21px] font-bold tracking-[-0.04em]">
@@ -39,21 +39,21 @@ export default function NavBar() {
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
             onClick={() => setMenuOpen(!menuOpen)}
-            className="grid h-11 w-11 place-items-center rounded-lg border border-white/15 transition-colors hover:border-[var(--hype-pink2)] hover:text-[var(--hype-pink2)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--hype-pink2)] lg:hidden"
+            className="grid h-11 w-11 place-items-center rounded-lg border border-[var(--hype-line)] transition-colors hover:border-[var(--hype-pink2)] hover:text-[var(--hype-pink2)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--hype-pink2)] lg:hidden"
           >
             {menuOpen ? <X size={21} aria-hidden="true" /> : <Menu size={21} aria-hidden="true" />}
           </button>
         </div>
-        <div id="mobile-navigation" hidden={!menuOpen} className="border-t border-white/10 pb-5 pt-2 lg:!hidden">
+        <div id="mobile-navigation" hidden={!menuOpen} className="border-t border-[var(--hype-line)] pb-5 pt-2 lg:!hidden">
           <div className="flex flex-col">
             {links.map((link) => (
-              <Link key={link.label} href={link.href} onClick={() => setMenuOpen(false)} className="rounded-md px-2 py-3 text-sm text-neutral-200 transition-colors hover:bg-white/5 hover:text-[var(--hype-pink2)]">
+              <Link key={link.label} href={link.href} onClick={() => setMenuOpen(false)} className="rounded-md px-2 py-3 text-sm text-[var(--hype-text)] transition-colors hover:bg-[var(--hype-surface2)] hover:text-[var(--hype-pink2)]">
                 {link.label}
               </Link>
             ))}
           </div>
-          <div className="mt-3 flex items-center gap-3 border-t border-white/10 pt-4 text-sm">
-            <Link href="/signin" onClick={() => setMenuOpen(false)} className="flex-1 rounded-lg border border-white/15 px-4 py-3 text-center transition-colors hover:border-[var(--hype-pink2)]">Sign in</Link>
+          <div className="mt-3 flex items-center gap-3 border-t border-[var(--hype-line)] pt-4 text-sm">
+            <Link href="/signin" onClick={() => setMenuOpen(false)} className="flex-1 rounded-lg border border-[var(--hype-line)] px-4 py-3 text-center transition-colors hover:border-[var(--hype-pink2)]">Sign in</Link>
             <Link href="/signup" onClick={() => setMenuOpen(false)} className="flex-1 rounded-lg bg-[var(--hype-pink)] px-4 py-3 text-center font-semibold text-white transition-colors hover:bg-[var(--hype-pink2)]">Get Started</Link>
           </div>
         </div>

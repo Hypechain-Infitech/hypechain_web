@@ -60,25 +60,25 @@ export default function AdminOverview() {
                 <CartesianGrid stroke="var(--hype-line)" vertical={false} />
                 <XAxis
                   dataKey="month"
-                  tick={{ fill: "#8d8d8d", fontSize: 12 }}
+                  tick={{ fill: "var(--hype-muted)", fontSize: 12 }}
                   axisLine={false}
                   tickLine={false}
                 />
                 <YAxis
-                  tick={{ fill: "#8d8d8d", fontSize: 12 }}
+                  tick={{ fill: "var(--hype-muted)", fontSize: 12 }}
                   axisLine={false}
                   tickLine={false}
                   width={40}
                 />
                 <Tooltip
                   contentStyle={{
-                    background: "#111",
-                    border: "1px solid #292929",
+                    background: "var(--hype-surface)",
+                    border: "1px solid var(--hype-line)",
                     borderRadius: 8,
                   }}
                   labelStyle={{ color: "var(--hype-pink2)" }}
                   itemStyle={{ color: "var(--hype-pink2)" }}
-                  cursor={{ fill: "#171717" }}
+                  cursor={{ fill: "var(--hype-surface2)" }}
                 />
                 <Bar
                   dataKey="value"

@@ -27,7 +27,7 @@ function DashboardPreview() {
           <div className="mx-auto grid h-10 w-10 place-items-center rounded-full bg-[var(--hype-soft)] text-[var(--hype-pink2)]">
             <UserRound size={20} />
           </div>
-          <p className="mt-2 text-center text-xs font-semibold text-white">
+          <p className="mt-2 text-center text-xs font-semibold text-[var(--hype-text)]">
             Maya Chen
           </p>
           <p className="mt-1 text-center text-[9px] text-[var(--hype-muted)]">
@@ -55,7 +55,7 @@ function DashboardPreview() {
                 <p className="truncate text-[9px] text-[var(--hype-muted)]">
                   {metric.label}
                 </p>
-                <p className="mt-1 text-sm font-semibold text-white sm:text-base">
+                <p className="mt-1 text-sm font-semibold text-[var(--hype-text)] sm:text-base">
                   {metric.value}
                 </p>
                 <p className="mt-1 truncate text-[8px] text-[var(--hype-green)]">
@@ -66,7 +66,7 @@ function DashboardPreview() {
           </div>
           <div className="mt-3 grid grid-cols-2 gap-2 sm:gap-3">
             <div className="min-w-0 rounded-md border border-[var(--hype-line)] bg-[var(--hype-surface)] p-3">
-              <p className="text-[10px] font-semibold text-white">
+              <p className="text-[10px] font-semibold text-[var(--hype-text)]">
                 Marketplace activity
               </p>
               <p className="mt-1 text-[8px] text-[var(--hype-muted)]">
@@ -88,7 +88,7 @@ function DashboardPreview() {
               </div>
             </div>
             <div className="min-w-0 rounded-md border border-[var(--hype-line)] bg-[var(--hype-surface)] p-3">
-              <p className="text-[10px] font-semibold text-white">
+              <p className="text-[10px] font-semibold text-[var(--hype-text)]">
                 Audience sources
               </p>
               <p className="mt-1 text-[8px] text-[var(--hype-muted)]">
@@ -124,12 +124,12 @@ function DashboardPreview() {
       <div className="relative z-10 -mt-2 flex gap-2 sm:static sm:mt-0 sm:block">
         <div className="w-1/2 rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] p-3 shadow-xl sm:absolute sm:left-0 sm:top-12 sm:w-[155px] sm:p-4">
           <Clapperboard size={19} className="text-[var(--hype-pink2)]" />
-          <p className="mt-3 text-[10px] font-semibold text-white">
+          <p className="mt-3 text-[10px] font-semibold text-[var(--hype-text)]">
             Operations queue
           </p>
           {adminOverview.queue.slice(0, 2).map((item) => (
             <div key={item.title} className="mt-3">
-              <p className="text-[9px] text-white">{item.title}</p>
+              <p className="text-[9px] text-[var(--hype-text)]">{item.title}</p>
               <p className="mt-1 text-[8px] text-[var(--hype-muted)]">
                 {item.detail}
               </p>
@@ -140,14 +140,14 @@ function DashboardPreview() {
           <div className="mx-auto grid h-10 w-10 place-items-center rounded-full bg-[var(--hype-soft)] text-[var(--hype-pink2)]">
             <UserRound size={19} />
           </div>
-          <p className="mt-2 text-center text-[10px] font-semibold text-white">
+          <p className="mt-2 text-center text-[10px] font-semibold text-[var(--hype-text)]">
             Maya Chen
           </p>
           <p className="mt-1 text-center text-[9px] text-[var(--hype-muted)]">
             Creator profile
           </p>
           <div className="mt-3 border-t border-[var(--hype-line)] pt-3 text-center">
-            <p className="text-sm font-semibold text-white">
+            <p className="text-sm font-semibold text-[var(--hype-text)]">
               ${creator.earnings.toLocaleString()}
             </p>
             <p className="mt-1 text-[8px] text-[var(--hype-muted)]">
@@ -162,7 +162,7 @@ function DashboardPreview() {
 
 export default function HomeHeroSection() {
   return (
-    <main className="w-full overflow-hidden bg-[radial-gradient(ellipse_at_top,#28121f_0%,#090909_55%)] px-[var(--space-lg)] pt-[var(--space-section)] text-center text-white">
+    <main className="w-full overflow-hidden bg-[radial-gradient(ellipse_at_top,var(--hype-soft)_0%,var(--hype-bg)_55%)] px-[var(--space-lg)] pt-[var(--space-section)] text-center text-[var(--hype-text)]">
       <p className="mb-[var(--space-lg)] text-[length:var(--font-size-label)] font-semibold uppercase tracking-[var(--letter-spacing-label)] text-[var(--hype-pink2)]">
         The creator marketing platform
       </p>
@@ -171,11 +171,11 @@ export default function HomeHeroSection() {
         <br className="hidden sm:block" /> with best{" "}
         <span className="text-[var(--hype-pink2)]">Content creators</span>
       </h1>
-      <p className="mx-auto mt-[var(--space-lg)] max-w-[var(--text-width-small)] text-[length:var(--font-size-intro)] text-neutral-400">
+      <p className="mx-auto mt-[var(--space-lg)] max-w-[var(--text-width-small)] text-[length:var(--font-size-intro)] text-[var(--hype-muted)]">
         Get consumers talking about your brand and buying your products with
         creator marketing. Let your brand choose best influencers.
       </p>
-      <ul className="mt-[var(--space-xl)] flex flex-wrap justify-center gap-x-5 gap-y-2 text-[length:var(--font-size-label)] text-neutral-400">
+      <ul className="mt-[var(--space-xl)] flex flex-wrap justify-center gap-x-5 gap-y-2 text-[length:var(--font-size-label)] text-[var(--hype-muted)]">
         {[
           "Quickly launch campaigns",
           "Match with creators",

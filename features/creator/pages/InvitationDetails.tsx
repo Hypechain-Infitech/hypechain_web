@@ -19,7 +19,7 @@ export default function InvitationDetails({ invitation }: { invitation: Invitati
         <h1 className="mt-3 text-[30px] font-semibold leading-tight tracking-[-0.02em]">An invitation, just for you.</h1>
         <p className="mt-3 text-[13px] text-[var(--hype-muted)]">Creator workspace · All times in UTC</p>
       </header>
-      <span className="mt-8 inline-block rounded-md bg-[#10291d] px-3 py-1.5 text-[11px] text-[var(--hype-green)]">Authorized invitation</span>
+      <span className="mt-8 inline-block rounded-md bg-[var(--hype-green-soft)] px-3 py-1.5 text-[11px] text-[var(--hype-green)]">Authorized invitation</span>
       <div className="mt-7 grid items-start gap-6 lg:grid-cols-[2fr_1fr]">
         <section className="rounded-xl border border-[var(--hype-line)] bg-[var(--hype-surface)] p-7 lg:min-h-[650px]">
           <p className="text-xs font-semibold text-[var(--hype-pink2)]">{invitation.brand}</p>

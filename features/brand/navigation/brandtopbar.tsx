@@ -1,12 +1,13 @@
 "use client";
 
 import NotificationBell from "@/features/shared/NotificationBell";
+import ThemeToggle from "@/features/shared/ThemeToggle";
 import { useEffect, useState } from "react";
 import CommandPalette, {
   type PaletteItem,
 } from "@/features/shared/CommandPallete";
 
-import { Menu, Search, Sun, Moon, LogOut } from "lucide-react";
+import { Menu, Search, LogOut } from "lucide-react";
 
 const actions: PaletteItem[] = [
   {
@@ -119,14 +120,7 @@ export default function BrandTopbar({
           </kbd>
         </button>
         <div className="ml-auto flex shrink-0 items-center gap-1.5 md:gap-2.5">
-          <button
-            className="grid h-[34px] w-[34px] place-items-center rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface2)] text-[var(--hype-muted)] transition-colors hover:border-[var(--hype-pink)] hover:text-[var(--hype-pink2)] disabled:opacity-50 [&_svg]:h-4 [&_svg]:w-4"
-            disabled={!onTheme}
-            onClick={onTheme}
-            aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
-          >
-            {dark ? <Sun /> : <Moon />}
-          </button>
+          <ThemeToggle dark={dark} onTheme={onTheme} />
           <NotificationBell />
           <button
             className="inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-[var(--hype-line)] px-3 py-2 text-xs text-[var(--hype-muted)] hover:text-[var(--hype-text)] disabled:opacity-50"

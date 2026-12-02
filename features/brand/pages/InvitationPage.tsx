@@ -172,7 +172,7 @@ export default function InvitationPage() {
                     </td>
                     <td className="px-5 py-4">
                       <span
-                        className={`rounded-md px-3 py-1.5 text-xs ${item.status === "Pending" ? "bg-[var(--hype-soft)] text-[var(--hype-amber)]" : "bg-[#10291d] text-[var(--hype-green)]"}`}
+                        className={`rounded-md px-3 py-1.5 text-xs ${item.status === "Pending" ? "bg-[var(--hype-soft)] text-[var(--hype-amber)]" : "bg-[var(--hype-green-soft)] text-[var(--hype-green)]"}`}
                       >
                         {item.status}
                       </span>

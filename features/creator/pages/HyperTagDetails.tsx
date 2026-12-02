@@ -40,7 +40,7 @@ export default function HyperTagDetails({ tag }: { tag: HypeTag }) {
         </header>
 
         <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
-          <span className="rounded-md bg-[#10291d] px-3 py-1.5 text-xs text-[var(--hype-green)]">
+          <span className="rounded-md bg-[var(--hype-green-soft)] px-3 py-1.5 text-xs text-[var(--hype-green)]">
             Active · {tag.brand} collaboration
           </span>
           <Link

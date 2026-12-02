@@ -48,7 +48,7 @@ export default function CollaborationDetailsPage({
             Back to collaborations
           </Link>
         </header>
-        <span className="mt-8 inline-block rounded-md bg-[#10291d] px-3 py-1.5 text-xs text-[var(--hype-green)]">
+        <span className="mt-8 inline-block rounded-md bg-[var(--hype-green-soft)] px-3 py-1.5 text-xs text-[var(--hype-green)]">
           Active collaboration
         </span>
         <nav
