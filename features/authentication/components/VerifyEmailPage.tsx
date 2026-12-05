@@ -173,7 +173,7 @@ export default function VerifyEmailPage() {
                 dashboard.
               </p>
               <Link
-                href={`/${details.role}/overview`}
+                href={`/${details.role}`}
                 className="block rounded-[9px] bg-[var(--hype-pink)] px-3.5 py-2.5 text-center font-bold"
               >
                 Continue to dashboard(Demo)
@@ -185,7 +185,7 @@ export default function VerifyEmailPage() {
                 Check your email
               </h1>
               <p className="text-sm leading-relaxed text-[var(--hype-muted)]">
-                We&apos;ve sent a 6-digit verification code to {" "}
+                We&apos;ve sent a 6-digit verification code to{" "}
                 <strong className="text-[var(--hype-text)]">
                   {details.email}
                 </strong>

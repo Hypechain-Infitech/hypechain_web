@@ -1,7 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState, type ClipboardEvent, type FormEvent, type KeyboardEvent } from "react";
+import {
+  useRef,
+  useState,
+  type ClipboardEvent,
+  type FormEvent,
+  type KeyboardEvent,
+} from "react";
+import { Eye, EyeOff } from "lucide-react";
 
 export default function ForgotPasswordPage() {
   const [step, setStep] = useState<"email" | "otp" | "reset" | "done">("email");
@@ -10,19 +17,27 @@ export default function ForgotPasswordPage() {
   const inputs = useRef<(HTMLInputElement | null)[]>([]);
   const [password, setPassword] = useState("");
   const [confirmation, setConfirmation] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmation, setShowConfirmation] = useState(false);
   const [error, setError] = useState("");
-  const inputClass = "mt-[7px] w-full rounded-[9px] border border-[var(--hype-line)] bg-[var(--hype-surface2)] p-3 text-sm text-[var(--hype-text)] focus:border-[var(--hype-pink)] focus:outline-none";
-  const buttonClass = "w-full rounded-[9px] bg-[var(--hype-pink)] px-3.5 py-2.5 font-bold text-[var(--hype-text)]";
+  const inputClass =
+    "mt-[7px] w-full rounded-[9px] border border-[var(--hype-line)] bg-[var(--hype-surface2)] p-3 text-sm text-[var(--hype-text)] focus:border-[var(--hype-pink)] focus:outline-none";
+  const buttonClass =
+    "w-full rounded-[9px] bg-[var(--hype-pink)] px-3.5 py-2.5 font-bold text-[var(--hype-text)]";
 
   function updateDigit(value: string, index: number) {
     if (value && !/^\d$/.test(value)) return;
-    setOtp((digits) => digits.map((digit, i) => i === index ? value : digit));
+    setOtp((digits) => digits.map((digit, i) => (i === index ? value : digit)));
     setError("");
     if (value && index < 5) inputs.current[index + 1]?.focus();
   }
 
-  function handleKeyDown(event: KeyboardEvent<HTMLInputElement>, index: number) {
-    if (event.key === "Backspace" && !otp[index] && index > 0) inputs.current[index - 1]?.focus();
+  function handleKeyDown(
+    event: KeyboardEvent<HTMLInputElement>,
+    index: number,
+  ) {
+    if (event.key === "Backspace" && !otp[index] && index > 0)
+      inputs.current[index - 1]?.focus();
   }
 
   function handlePaste(event: ClipboardEvent<HTMLInputElement>, index: number) {
@@ -30,7 +45,11 @@ export default function ForgotPasswordPage() {
     if (!/^\d+$/.test(value)) return;
     event.preventDefault();
     const digits = value.slice(0, 6 - index).split("");
-    setOtp((current) => current.map((digit, i) => i >= index && i < index + digits.length ? digits[i - index] : digit));
+    setOtp((current) =>
+      current.map((digit, i) =>
+        i >= index && i < index + digits.length ? digits[i - index] : digit,
+      ),
+    );
     setError("");
     inputs.current[Math.min(index + digits.length, 5)]?.focus();
   }
@@ -98,28 +117,74 @@ export default function ForgotPasswordPage() {
       </div>
       <div className="grid place-items-center bg-[var(--hype-surface)] p-[35px] min-[981px]:border-l min-[981px]:border-[var(--hype-line)]">
         <div className="w-full max-w-[430px]">
-          <Link href="/" className="mb-10 flex items-center gap-2.5 font-black tracking-[0.09em] min-[981px]:hidden">
-            <span className="grid h-[31px] w-[31px] place-items-center rounded-[9px] bg-[var(--hype-pink)] tracking-normal">H</span> HYPECHAIN
+          <Link
+            href="/"
+            className="mb-10 flex items-center gap-2.5 font-black tracking-[0.09em] min-[981px]:hidden"
+          >
+            <span className="grid h-[31px] w-[31px] place-items-center rounded-[9px] bg-[var(--hype-pink)] tracking-normal">
+              H
+            </span>{" "}
+            HYPECHAIN
           </Link>
           {step === "email" && (
             <>
-              <h1 className="my-2.5 text-[31px] font-bold tracking-[-0.04em]">Forgot your password?</h1>
-              <p className="text-[var(--hype-muted)]">Enter the email address associated with your account to reset your password.</p>
-              <form onSubmit={(event) => { event.preventDefault(); setStep("otp"); }}>
-                <label className="my-[13px] block text-[10px] text-[var(--hype-muted)]">Email
-                  <input className={inputClass} type="email" placeholder="your.email@example.com" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} required />
+              <h1 className="my-2.5 text-[31px] font-bold tracking-[-0.04em]">
+                Forgot your password?
+              </h1>
+              <p className="text-[var(--hype-muted)]">
+                Enter the email address associated with your account to reset
+                your password.
+              </p>
+              <form
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  setStep("otp");
+                }}
+              >
+                <label className="my-[13px] block text-[10px] text-[var(--hype-muted)]">
+                  Email
+                  <input
+                    className={inputClass}
+                    type="email"
+                    placeholder="your.email@example.com"
+                    autoComplete="email"
+                    value={email}
+                    onChange={(event) => setEmail(event.target.value)}
+                    required
+                  />
                 </label>
-                <button type="submit" className={buttonClass}>Send reset code</button>
+                <button type="submit" className={buttonClass}>
+                  Send reset code
+                </button>
               </form>
             </>
           )}
           {step === "otp" && (
             <>
-              <h1 className="my-2.5 text-[31px] font-bold tracking-[-0.04em]">Enter reset code</h1>
-              <p className="text-[var(--hype-muted)]"> We&apos;ve sent a 6-digit verification code to {" "} {email}.</p>
-              <form onSubmit={(event) => { event.preventDefault(); if (otp.join("") !== "123456") { setError("Enter the demo code 123456."); return; } setError(""); setStep("reset"); }}>
-                <div role="group" aria-label="6-digit reset code" className="my-[13px] flex gap-2">
-                {otp.map((digit, index) => (
+              <h1 className="my-2.5 text-[31px] font-bold tracking-[-0.04em]">
+                Enter reset code
+              </h1>
+              <p className="text-[var(--hype-muted)]">
+                {" "}
+                We&apos;ve sent a 6-digit verification code to {email}.
+              </p>
+              <form
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  if (otp.join("") !== "123456") {
+                    setError("Enter the demo code 123456.");
+                    return;
+                  }
+                  setError("");
+                  setStep("reset");
+                }}
+              >
+                <div
+                  role="group"
+                  aria-label="6-digit reset code"
+                  className="my-[13px] flex gap-2"
+                >
+                  {otp.map((digit, index) => (
                     <input
                       key={index}
                       ref={(element) => {
@@ -141,35 +206,140 @@ export default function ForgotPasswordPage() {
                     />
                   ))}
                 </div>
-                {error && <p role="alert" className="mb-3 text-sm text-red-400">{error}</p>}
-                <button type="submit" className={buttonClass}>Continue</button>
+                {error && (
+                  <p role="alert" className="mb-3 text-sm text-red-400">
+                    {error}
+                  </p>
+                )}
+                <button type="submit" className={buttonClass}>
+                  Continue
+                </button>
               </form>
-              <button type="button" onClick={() => { setError(""); setOtp(Array(6).fill("")); setStep("email"); }} className="mt-3 text-[var(--hype-pink2)] hover:underline">Try another email</button>
+              <button
+                type="button"
+                onClick={() => {
+                  setError("");
+                  setOtp(Array(6).fill(""));
+                  setStep("email");
+                }}
+                className="mt-3 text-[var(--hype-pink2)] hover:underline"
+              >
+                Try another email
+              </button>
             </>
           )}
           {step === "reset" && (
             <>
-              <h1 className="my-2.5 text-[31px] font-bold tracking-[-0.04em]">Set new password</h1>
-              <p className="text-[var(--hype-muted)]">Create a new password of at least 8 characters.</p>
+              <h1 className="my-2.5 text-[31px] font-bold tracking-[-0.04em]">
+                Set new password
+              </h1>
+              <p className="text-[var(--hype-muted)]">
+                Create a new password of at least 8 characters.
+              </p>
               <form onSubmit={handleReset}>
-                <label className="my-[13px] block text-[10px] text-[var(--hype-muted)]">New password
-                  <input className={inputClass} type="password" autoComplete="new-password" minLength={8} value={password} onChange={(event) => setPassword(event.target.value)} required />
-                </label>
-                <label className="my-[13px] block text-[10px] text-[var(--hype-muted)]">Confirm password
-                  <input className={inputClass} type="password" autoComplete="new-password" value={confirmation} onChange={(event) => setConfirmation(event.target.value)} required />
-                </label>
-                {error && <p role="alert" className="mb-3 text-sm text-red-400">{error}</p>}
-                <button type="submit" className={buttonClass}>Reset password</button>
+                <div className="my-[13px]">
+                  <label
+                    htmlFor="forgot-new-password"
+                    className="block text-[10px] text-[var(--hype-muted)]"
+                  >
+                    New password
+                  </label>
+                  <div className="relative mt-[7px]">
+                    <input
+                      id="forgot-new-password"
+                      className={`${inputClass} pr-11`}
+                      type={showPassword ? "text" : "password"}
+                      autoComplete="new-password"
+                      minLength={8}
+                      value={password}
+                      onChange={(event) => setPassword(event.target.value)}
+                      required
+                    />
+                    <button
+                      type="button"
+                      className="absolute inset-y-0 right-0 flex items-center px-3 text-[var(--hype-muted)] hover:text-[var(--hype-text)]"
+                      onClick={() => setShowPassword((isVisible) => !isVisible)}
+                      aria-label={
+                        showPassword ? "Hide new password" : "Show new password"
+                      }
+                      aria-pressed={showPassword}
+                    >
+                      {showPassword ? (
+                        <EyeOff size={16} aria-hidden="true" />
+                      ) : (
+                        <Eye size={16} aria-hidden="true" />
+                      )}
+                    </button>
+                  </div>
+                </div>
+                <div className="my-[13px]">
+                  <label
+                    htmlFor="forgot-confirm-password"
+                    className="block text-[10px] text-[var(--hype-muted)]"
+                  >
+                    Confirm password
+                  </label>
+                  <div className="relative mt-[7px]">
+                    <input
+                      id="forgot-confirm-password"
+                      className={`${inputClass} pr-11`}
+                      type={showConfirmation ? "text" : "password"}
+                      autoComplete="new-password"
+                      value={confirmation}
+                      onChange={(event) => setConfirmation(event.target.value)}
+                      required
+                    />
+                    <button
+                      type="button"
+                      className="absolute inset-y-0 right-0 flex items-center px-3 text-[var(--hype-muted)] hover:text-[var(--hype-text)]"
+                      onClick={() =>
+                        setShowConfirmation((isVisible) => !isVisible)
+                      }
+                      aria-label={
+                        showConfirmation
+                          ? "Hide confirm password"
+                          : "Show confirm password"
+                      }
+                      aria-pressed={showConfirmation}
+                    >
+                      {showConfirmation ? (
+                        <EyeOff size={16} aria-hidden="true" />
+                      ) : (
+                        <Eye size={16} aria-hidden="true" />
+                      )}
+                    </button>
+                  </div>
+                </div>
+                {error && (
+                  <p role="alert" className="mb-3 text-sm text-red-400">
+                    {error}
+                  </p>
+                )}
+                <button type="submit" className={buttonClass}>
+                  Reset password
+                </button>
               </form>
             </>
           )}
           {step === "done" && (
             <>
-              <h1 className="my-2.5 text-[31px] font-bold tracking-[-0.04em]">Password reset complete</h1>
-              <p className="text-[var(--hype-muted)]">Password reset is complete. You can now sign in with your new password.</p>
+              <h1 className="my-2.5 text-[31px] font-bold tracking-[-0.04em]">
+                Password reset complete
+              </h1>
+              <p className="text-[var(--hype-muted)]">
+                Password reset is complete. You can now sign in with your new
+                password.
+              </p>
             </>
           )}
-          <p className="mt-6 text-center text-[var(--hype-muted)]"><Link href="/signin" className="text-[var(--hype-pink2)] hover:underline">? Back to sign in</Link></p>
+          <p className="mt-6 text-center text-[var(--hype-muted)]">
+            <Link
+              href="/signin"
+              className="text-[var(--hype-pink2)] hover:underline"
+            >
+              ? Back to sign in
+            </Link>
+          </p>
         </div>
       </div>
     </section>

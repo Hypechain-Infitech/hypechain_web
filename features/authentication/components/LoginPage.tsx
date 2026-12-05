@@ -1,7 +1,13 @@
-﻿import Link from "next/link";
+"use client";
+
+import Link from "next/link";
 import { socialLinks } from "../constants/socialLinks";
+import { useState } from "react";
+import { Eye, EyeOff } from "lucide-react";
 
 export default function LoginPage() {
+  const [showPassword, setShowPassword] = useState(false);
+
   return (
     <section
       id="auth"
@@ -78,17 +84,41 @@ export default function LoginPage() {
               autoComplete="email"
             />
           </label>
-          <label className="my-[13px] block text-[10px] text-[var(--hype-muted)]">
-            Password
-            <input
-              className="mt-[7px] w-full rounded-[9px] border border-[var(--hype-line)] bg-[var(--hype-surface2)] p-3 text-sm text-[var(--hype-text)] focus:border-[var(--hype-pink)] focus:outline-none"
-              type="password"
-              placeholder="Enter your password"
-              autoComplete="new-password"
-            />
-          </label>
+          <div className="my-[13px]">
+            <label
+              htmlFor="signin-password"
+              className="block text-[10px] text-[var(--hype-muted)]"
+            >
+              Password
+            </label>
+            <div className="relative mt-[7px]">
+              <input
+                id="signin-password"
+                className="w-full rounded-[9px] border border-[var(--hype-line)] bg-[var(--hype-surface2)] p-3 pr-11 text-sm text-[var(--hype-text)] focus:border-[var(--hype-pink)] focus:outline-none"
+                type={showPassword ? "text" : "password"}
+                placeholder="Enter your password"
+                autoComplete="new-password"
+              />
+              <button
+                type="button"
+                className="absolute inset-y-0 right-0 flex items-center px-3 text-[var(--hype-muted)] hover:text-[var(--hype-text)]"
+                onClick={() => setShowPassword((isVisible) => !isVisible)}
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                aria-pressed={showPassword}
+              >
+                {showPassword ? (
+                  <EyeOff size={16} aria-hidden="true" />
+                ) : (
+                  <Eye size={16} aria-hidden="true" />
+                )}
+              </button>
+            </div>
+          </div>
           <div className="mb-5 text-right">
-            <Link href="/forgot-password" className="text-[var(--hype-pink2)] hover:underline">
+            <Link
+              href="/forgot-password"
+              className="text-[var(--hype-pink2)] hover:underline"
+            >
               Forgot password?
             </Link>
           </div>
@@ -100,7 +130,9 @@ export default function LoginPage() {
             Sign in <span>→</span>
           </button>
           <div className="mt-8 border-t border-[var(--hype-line)] pt-6">
-            <p className="mb-4 text-center text-[var(--hype-muted)]">Or continue with</p>
+            <p className="mb-4 text-center text-[var(--hype-muted)]">
+              Or continue with
+            </p>
             <div className="grid grid-cols-2 gap-3">
               {socialLinks.map((provider) => (
                 <button
@@ -116,7 +148,11 @@ export default function LoginPage() {
             </div>
           </div>
           <small className="mt-3.5 block text-center text-[13px] text-[var(--hype-muted)]">
-            Don&apos;t have an account? <Link href="/signup" className="text-[var(--hype-pink)] hover:underline">
+            Don&apos;t have an account?{" "}
+            <Link
+              href="/signup"
+              className="text-[var(--hype-pink)] hover:underline"
+            >
               Register
             </Link>
           </small>
