@@ -10,7 +10,7 @@ export default function DisputesDetailsPage() {
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <p className="mb-3 text-xs font-bold uppercase text-[var(--hype-pink2)]">
-            Admin workspace / 15
+            Admin workspace / 07
           </p>
           <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">
             {dispute.reference} · {dispute.subject}
@@ -21,7 +21,7 @@ export default function DisputesDetailsPage() {
         </div>
         <Link
           href="/admin/disputes"
-          className="rounded-lg border border-[var(--hype-line)] px-5 py-2.5 text-sm font-semibold text-[var(--hype-muted)] hover:text-[var(--hype-text)]"
+          className="rounded-lg text-center border border-[var(--hype-line)] px-5 py-2.5 text-sm font-semibold text-[var(--hype-muted)] hover:text-[var(--hype-text)]"
         >
           ← Back to disputes
         </Link>

@@ -123,7 +123,7 @@ export default function AdminOverview() {
           </div>
         </section>
       </div>
-      <section className={`${card} p-5`}>
+      <section>
         <div className="mb-5 flex items-center justify-between gap-4">
           <h2 className="text-lg font-semibold">Recent platform activity</h2>
           <Link
@@ -133,7 +133,21 @@ export default function AdminOverview() {
             View all
           </Link>
         </div>
-        <div className="overflow-x-auto">
+        <div className="space-y-4 sm:hidden">
+          {adminOverview.events.map((row) => (
+            <article key={row.event} className={`${card} p-4`}>
+              <div className="flex items-start justify-between gap-3">
+                <h3 className="font-medium">{row.event}</h3>
+                <span className={`shrink-0 rounded-md px-2.5 py-1 text-xs ${row.outcome === "Escalated" ? "bg-[var(--hype-amber)]/10 text-[var(--hype-amber)]" : "bg-[var(--hype-green)]/10 text-[var(--hype-green)]"}`}>{row.outcome}</span>
+              </div>
+              <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
+                <div><dt className="text-[var(--hype-muted)]">Account / Reference</dt><dd className="mt-1 break-words">{row.reference}</dd></div>
+                <div><dt className="text-[var(--hype-muted)]">Time</dt><dd className="mt-1">{row.time}</dd></div>
+              </dl>
+            </article>
+          ))}
+        </div>
+        <div className={`hidden overflow-x-auto p-5 sm:block ${card}`}>
           <table className="w-full min-w-[680px] text-left text-sm">
             <thead className="bg-[var(--hype-surface2)] text-xs uppercase text-[var(--hype-muted)]">
               <tr>

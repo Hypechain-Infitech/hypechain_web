@@ -8,7 +8,7 @@ export default function AnalyticsPage() {
     <div className="mx-auto w-full max-w-[1500px] p-5 text-[var(--hype-text)] md:p-8">
       <header className="mb-8">
         <p className="mb-3 text-xs font-bold uppercase tracking-wide text-[var(--hype-pink2)]">
-          Admin workspace / 09
+          Admin workspace / 08
         </p>
         <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">
           Analytics
@@ -55,7 +55,7 @@ export default function AnalyticsPage() {
                 <span>400</span>
                 <span>0</span>
               </div>
-              <div className="relative flex min-w-0 flex-1 items-end justify-around gap-3 border-b border-[var(--hype-line)]">
+              <div className="relative flex min-w-0 flex-1 items-end justify-around gap-1 border-b border-[var(--hype-line)] sm:gap-3">
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 flex flex-col justify-between"
@@ -73,7 +73,7 @@ export default function AnalyticsPage() {
                 ))}
               </div>
             </div>
-            <div className="ml-10 mt-4 flex justify-around gap-3 text-xs text-[var(--hype-muted)]">
+            <div className="ml-10 mt-4 flex justify-around gap-1 text-[10px] text-[var(--hype-muted)] sm:gap-3 sm:text-xs">
               {adminAnalytics.acquisition.map((item) => (
                 <span key={item.month}>{item.month}</span>
               ))}
@@ -113,9 +113,12 @@ export default function AnalyticsPage() {
         </section>
       </div>
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
-        <section className={`${card} p-5`}>
+        <section className="sm:rounded-lg sm:border sm:border-[var(--hype-line)] sm:bg-[var(--hype-surface)] sm:p-5">
           <h2 className="text-lg font-semibold">Marketplace conversion</h2>
-          <div className="mt-7 overflow-x-auto">
+          <div className="mt-7 space-y-4 sm:hidden">
+            {adminAnalytics.conversion.map((item) => <article key={item.label} className={`${card} p-4`}><h3 className="font-medium">{item.label}</h3><dl className="mt-4 grid grid-cols-2 gap-3 text-sm"><div><dt className="text-[var(--hype-muted)]">Count</dt><dd className="mt-1">{item.count}</dd></div><div><dt className="text-[var(--hype-muted)]">Share of applications</dt><dd className="mt-1">{item.share}</dd></div></dl></article>)}
+          </div>
+          <div className="mt-7 hidden overflow-x-auto sm:block">
             <table className="w-full min-w-[350px] text-left text-[13px]">
               <thead className="sr-only">
                 <tr>
@@ -143,9 +146,12 @@ export default function AnalyticsPage() {
             Percentages are shown as a share of applications submitted.
           </p>
         </section>
-        <section className={`${card} p-5`}>
+        <section className="sm:rounded-lg sm:border sm:border-[var(--hype-line)] sm:bg-[var(--hype-surface)] sm:p-5">
           <h2 className="text-lg font-semibold">Top campaign categories</h2>
-          <div className="mt-6 overflow-x-auto">
+          <div className="mt-6 space-y-4 sm:hidden">
+            {adminAnalytics.categories.map((item) => <article key={item.name} className={`${card} p-4`}><h3 className="font-medium">{item.name}</h3><dl className="mt-4 grid grid-cols-2 gap-3 text-sm"><div><dt className="text-[var(--hype-muted)]">GMV</dt><dd className="mt-1">{item.gmv}</dd></div><div><dt className="text-[var(--hype-muted)]">Share</dt><dd className="mt-1">{item.share}</dd></div></dl></article>)}
+          </div>
+          <div className="mt-6 hidden overflow-x-auto sm:block">
             <table className="w-full min-w-[350px] text-left text-[13px]">
               <thead className="text-xs uppercase text-[var(--hype-muted)]">
                 <tr>
@@ -177,13 +183,6 @@ export default function AnalyticsPage() {
           </div>
         </section>
       </div>
-      <footer className="mt-8 flex flex-wrap justify-between gap-3 text-xs text-[var(--hype-muted)]">
-        <p>
-          Hypechain administration · Example data; acquisition bars are
-          illustrative.
-        </p>
-        <p>All times UTC</p>
-      </footer>
     </div>
   );
 }

@@ -10,10 +10,10 @@ export default function CollaborationDetailsPage() {
   ).length;
   return (
     <div className="mx-auto min-h-screen max-w-[1500px] p-5 text-[var(--hype-text)] md:p-8">
-      <header className="flex flex-wrap items-start justify-between gap-4">
+      <header className="flex flex-col items-stretch justify-between gap-4 sm:flex-row sm:items-start">
         <div>
           <p className="mb-3 text-xs font-bold uppercase text-[var(--hype-pink2)]">
-            Admin workspace / 13
+            Admin workspace / 04
           </p>
           <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">
             {collaboration.creator} · {collaboration.campaign}
@@ -24,7 +24,7 @@ export default function CollaborationDetailsPage() {
         </div>
         <Link
           href="/admin/collaborations"
-          className="rounded-lg border border-[var(--hype-line)] px-5 py-2.5 text-sm font-semibold text-[var(--hype-muted)] hover:text-[var(--hype-text)]"
+          className="rounded-lg border border-[var(--hype-line)] px-5 py-2.5 text-center text-sm font-semibold text-[var(--hype-muted)] hover:text-[var(--hype-text)]"
         >
           ← Back to collaborations
         </Link>
@@ -86,7 +86,7 @@ export default function CollaborationDetailsPage() {
           </div>
         </aside>
         <div className="space-y-6 lg:col-span-2">
-          <section className={card}>
+          <section className="sm:rounded-lg sm:border sm:border-[var(--hype-line)] sm:bg-[var(--hype-surface)] sm:p-6">
             <h2 className="text-lg font-semibold">
               Deliverables &amp; agreement
             </h2>
@@ -94,7 +94,32 @@ export default function CollaborationDetailsPage() {
               {collaboration.deliverables.length} deliverables · {approved}{" "}
               approved · Usage rights: {collaboration.usageRights}
             </p>
-            <div className="mt-5 overflow-x-auto">
+            <div className="mt-5 space-y-4 sm:hidden">
+              {collaboration.deliverables.map((item) => (
+                <article
+                  key={item.name}
+                  className="rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] p-4"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <h3 className="font-medium">{item.name}</h3>
+                    <span className="text-right text-xs text-[var(--hype-pink2)]">
+                      {item.status}
+                    </span>
+                  </div>
+                  <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
+                    <div>
+                      <dt className="text-[var(--hype-muted)]">Due date</dt>
+                      <dd className="mt-1">{item.due}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-[var(--hype-muted)]">Version</dt>
+                      <dd className="mt-1">{item.version}</dd>
+                    </div>
+                  </dl>
+                </article>
+              ))}
+            </div>
+            <div className="mt-5 hidden overflow-x-auto sm:block">
               <table className="w-full min-w-[520px] text-left text-sm">
                 <thead className="text-xs uppercase text-[var(--hype-muted)]">
                   <tr>

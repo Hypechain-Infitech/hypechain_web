@@ -23,7 +23,7 @@ export default function CampaignPage() {
     <div className="mx-auto min-h-screen max-w-[1500px] p-5 text-[var(--hype-text)] md:p-8">
       <header>
         <p className="mb-3 text-xs font-bold uppercase text-[var(--hype-pink2)]">
-          Admin workspace / 04
+          Admin workspace / 03
         </p>
         <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">
           Campaigns
@@ -46,9 +46,9 @@ export default function CampaignPage() {
         ))}
       </div>
 
-      <section className="mt-6 rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] p-5">
+      <section className="mt-6 sm:rounded-lg sm:border sm:border-[var(--hype-line)] sm:bg-[var(--hype-surface)] sm:p-5">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <label className="block w-full max-w-xs text-xs font-medium">
+          <label className="block w-full text-xs font-medium sm:max-w-xs">
             Search campaigns
             <input
               type="search"
@@ -61,12 +61,12 @@ export default function CampaignPage() {
               Keyword search
             </span>
           </label>
-          <div className="flex flex-wrap gap-3">
+          <div className="flex w-full flex-wrap gap-3 sm:w-auto">
             <select
               aria-label="Filter by status"
               value={status}
               onChange={(event) => setStatus(event.target.value)}
-              className={control}
+              className={`${control} w-full sm:w-auto`}
             >
               <option value="All">Status: All</option>
               <option>Active</option>
@@ -93,7 +93,24 @@ export default function CampaignPage() {
           </div>
         </div>
 
-        <div className="mt-5 overflow-x-auto">
+        <div className="mt-5 space-y-4 sm:hidden">
+          {results.map((campaign) => (
+            <article key={campaign.name} className="rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] p-4">
+              <div className="flex items-start justify-between gap-3">
+                <h2 className="font-medium">{campaign.name}</h2>
+                <span className={`shrink-0 rounded-md px-3 py-1 text-xs ${campaign.status === "Active" || campaign.status === "Completed" ? "bg-[var(--hype-green)]/10 text-[var(--hype-green)]" : "bg-[var(--hype-amber)]/10 text-[var(--hype-amber)]"}`}>{campaign.status}</span>
+              </div>
+              <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
+                <div><dt className="text-[var(--hype-muted)]">Brand</dt><dd className="mt-1">{campaign.brand}</dd></div>
+                <div><dt className="text-[var(--hype-muted)]">Budget</dt><dd className="mt-1">{campaign.budget}</dd></div>
+                <div><dt className="text-[var(--hype-muted)]">Creators</dt><dd className="mt-1">{campaign.creators}</dd></div>
+              </dl>
+              {campaign.name === "Everyday Rituals" ? <Link href="/admin/campaigns/everyday-rituals" aria-label={`Review ${campaign.name}`} className="mt-4 block w-full rounded-lg border border-[var(--hype-line)] px-3 py-2 text-center text-sm font-medium text-[var(--hype-pink2)] hover:border-[var(--hype-pink)]">Review</Link> : <button type="button" disabled title="Campaign review is not available yet" className="mt-4 block w-full rounded-lg border border-[var(--hype-line)] px-3 py-2 text-center text-sm font-medium text-[var(--hype-pink2)] opacity-50">Review<span className="sr-only"> {campaign.name}</span></button>}
+            </article>
+          ))}
+          {results.length === 0 && <p className="p-8 text-center text-sm text-[var(--hype-muted)]">No campaigns match your filters.</p>}
+        </div>
+        <div className="mt-5 hidden overflow-x-auto sm:block">
           <table className="w-full min-w-[760px] text-left text-sm">
             <thead className="bg-[var(--hype-surface2)] text-xs uppercase text-[var(--hype-muted)]">
               <tr>
