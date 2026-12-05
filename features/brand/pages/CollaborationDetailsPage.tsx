@@ -53,7 +53,7 @@ export default function CollaborationDetailsPage({
         </span>
         <nav
           aria-label="Collaboration sections"
-          className="mt-6 flex max-w-full gap-6 overflow-x-auto border-b border-[var(--hype-line)] sm:mt-8 sm:gap-8"
+          className="mt-6 flex flex-wrap gap-x-6 gap-y-1 border-b border-[var(--hype-line)] sm:mt-8 sm:gap-x-8"
         >
           {tabs.map((item) => (
             <button

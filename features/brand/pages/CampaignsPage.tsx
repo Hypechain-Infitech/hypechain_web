@@ -61,13 +61,13 @@ export default function CampaignsPage() {
           </div>
           <Link
             href="/brand/campaigns/create"
-            className="rounded-lg bg-[var(--hype-pink)] px-8 py-3 text-sm font-semibold text-white hover:opacity-90"
+            className="w-full rounded-lg bg-[var(--hype-pink)] px-8 py-3 text-center text-sm font-semibold text-white hover:opacity-90 sm:w-auto"
           >
             + Create campaign
           </Link>
         </header>
         <div
-          className="mt-8 flex gap-7 overflow-x-auto sm:gap-10"
+          className="mt-8 flex flex-wrap gap-x-7 gap-y-1 sm:gap-x-10"
           aria-label="Campaign categories"
         >
           {tabs.map((item) => {
@@ -85,7 +85,7 @@ export default function CampaignsPage() {
                 type="button"
                 aria-pressed={tab === item.label}
                 onClick={() => setTab(item.label)}
-                className={`shrink-0 border-b-[3px] px-0 pb-5 pt-3 text-sm font-semibold ${tab === item.label ? "border-[var(--hype-pink)] text-[var(--hype-pink2)]" : "border-transparent text-[var(--hype-muted)]"}`}
+                className={`border-b-[3px] px-0 pb-3 pt-3 text-sm font-semibold sm:pb-5 ${tab === item.label ? "border-[var(--hype-pink)] text-[var(--hype-pink2)]" : "border-transparent text-[var(--hype-muted)]"}`}
               >
                 {item.label}<sup className="ml-1.5 inline-flex min-w-4 items-center justify-center rounded-full bg-[var(--hype-surface2)] px-1 text-[10px] leading-4">{count}</sup>
               </button>

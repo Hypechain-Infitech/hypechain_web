@@ -188,7 +188,20 @@ export default function AnalyticsPage() {
               </select>
             </label>
           </div>
-          <div className="mt-4 overflow-x-auto rounded-xl border border-[var(--hype-line)] bg-[var(--hype-surface)]">
+          <div className="mt-4 space-y-4 sm:hidden">
+            {visible.map((item) => (
+              <article key={item.name} className="rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] p-4">
+                <h3 className="font-medium">{item.name}</h3>
+                <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
+                  <div><dt className="text-[var(--hype-muted)]">Spend</dt><dd className="mt-1">{money(item.spend)}</dd></div>
+                  <div><dt className="text-[var(--hype-muted)]">Revenue</dt><dd className="mt-1">{money(item.revenue)}</dd></div>
+                  <div><dt className="text-[var(--hype-muted)]">Conversions</dt><dd className="mt-1">{item.conversions.toLocaleString("en-US")}</dd></div>
+                  <div><dt className="text-[var(--hype-muted)]">ROAS</dt><dd className="mt-1 text-[var(--hype-green)]">{item.roas}</dd></div>
+                </dl>
+              </article>
+            ))}
+          </div>
+          <div className="mt-4 hidden overflow-x-auto rounded-xl border border-[var(--hype-line)] bg-[var(--hype-surface)] sm:block">
             <table className="w-full min-w-[650px] text-left text-[13px]">
               <thead className="bg-[var(--hype-surface2)] text-[10px] uppercase text-[var(--hype-muted)]">
                 <tr>

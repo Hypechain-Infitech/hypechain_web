@@ -16,7 +16,11 @@ export default function CollaboratorDeliverables({
         {collaboration.approved} of {collaboration.total} approved
       </span>
       {items.length ? (
-        <div className="mt-7 overflow-x-auto rounded-xl border border-[var(--hype-line)] bg-[var(--hype-surface)]">
+        <>
+        <div className="mt-7 space-y-4 sm:hidden">
+          {items.map((item) => <article key={item.title} className="rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] p-4"><h2 className="font-medium">{item.title}{item.title === "Story frame set" && " (2 frames)"}</h2><dl className="mt-4 grid grid-cols-2 gap-3 text-sm"><div><dt className="text-[var(--hype-muted)]">Due</dt><dd className="mt-1">{item.due}, 23:59 UTC</dd></div><div><dt className="text-[var(--hype-muted)]">Latest version</dt><dd className="mt-1">{item.version} · {item.status}</dd></div><div className="col-span-2"><dt className="text-[var(--hype-muted)]">Next step</dt><dd className="mt-1">{item.nextStep}</dd></div></dl></article>)}
+        </div>
+        <div className="mt-7 hidden overflow-x-auto rounded-xl border border-[var(--hype-line)] bg-[var(--hype-surface)] sm:block">
           <table className="w-full min-w-[700px] text-left text-[13px]">
             <thead className="text-[10px] uppercase text-[var(--hype-muted)]">
               <tr>
@@ -54,6 +58,7 @@ export default function CollaboratorDeliverables({
             </tbody>
           </table>
         </div>
+        </>
       ) : (
         <p className="mt-7 rounded-xl border border-[var(--hype-line)] bg-[var(--hype-surface)] p-6 text-sm text-[var(--hype-muted)]">
           Deliverable details are not available in this preview.

@@ -36,16 +36,16 @@ export default function CollaboratorVideos({
             {videos.map((video) => (
               <article
                 key={video.id}
-                className="grid min-w-0 gap-6 border-b border-[var(--hype-line)] pb-8 last:border-0 last:pb-0 md:grid-cols-[minmax(0,200px)_minmax(0,1fr)] lg:grid-cols-[240px_minmax(0,1fr)]"
+                className="grid min-w-0 gap-6 border-b border-[var(--hype-line)] pb-8 last:border-0 last:pb-0 md:grid-cols-[minmax(0,260px)_minmax(0,1fr)] lg:grid-cols-[320px_minmax(0,1fr)]"
               >
-                <div className="mx-auto w-full max-w-[240px] overflow-hidden rounded-xl bg-black md:mx-0 md:max-w-none">
+                <div className="mx-auto w-full max-w-[320px] overflow-hidden rounded-xl bg-black md:mx-0 md:max-w-none">
                   {video.videoUrl ? (
                     <video
                       controls
                       preload="metadata"
                       src={video.videoUrl}
                       aria-label={`Preview ${video.title}`}
-                      className="aspect-[9/16] h-full max-h-[427px] w-full object-cover"
+                      className="aspect-[9/16] w-full object-contain"
                     >
                       Your browser does not support video playback.
                     </video>

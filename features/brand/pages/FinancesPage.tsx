@@ -55,19 +55,19 @@ export default function FinancesPage() {
           </div>
           <Link
             href="/brand/finances/add-funds"
-            className="rounded-lg bg-[var(--hype-pink)] px-10 py-3 text-[13px] font-semibold text-white hover:bg-[var(--hype-pink2)]"
+            className="rounded-lg w-full bg-[var(--hype-pink)] px-10 py-3 text-[13px] font-semibold text-white hover:bg-[var(--hype-pink2)]"
           >
             + Add funds
           </Link>
         </header>
         <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
-          <span className="rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] px-8 py-3 text-[13px] font-semibold text-[var(--hype-muted)]">
+          <span className="rounded-lg w-full border border-[var(--hype-line)] bg-[var(--hype-surface)] px-8 py-3 text-[13px] font-semibold text-[var(--hype-muted)]">
             This month
           </span>
           <a
             href={`data:text/csv;charset=utf-8,${encodeURIComponent(csv)}`}
             download="brand-transactions-preview.csv"
-            className="rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] px-8 py-3 text-[13px] font-semibold text-[var(--hype-muted)] hover:border-[var(--hype-pink)]"
+            className="rounded-lg w-full border border-[var(--hype-line)] bg-[var(--hype-surface)] px-8 py-3 text-[13px] font-semibold text-[var(--hype-muted)] hover:border-[var(--hype-pink)]"
           >
             Download statement
           </a>
@@ -166,7 +166,23 @@ export default function FinancesPage() {
               </button>
             ))}
           </div>
-          <div className="mt-6 overflow-x-auto rounded-xl border border-[var(--hype-line)] bg-[var(--hype-surface)]">
+          <div className="mt-6 space-y-4 sm:hidden">
+            {transactions.map((item) => (
+              <article key={item.id} className="rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] p-4">
+                <div className="flex items-start justify-between gap-3">
+                  <h3 className="font-medium">{item.transaction}</h3>
+                  <span className="text-right text-xs text-[var(--hype-muted)]">{item.status}</span>
+                </div>
+                <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
+                  <div><dt className="text-[var(--hype-muted)]">Campaign</dt><dd className="mt-1">{item.campaignId ? <Link href={`/brand/finances/campaign/${item.campaignId}`} className="underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--hype-pink)]">{item.campaign}</Link> : item.campaign}</dd></div>
+                  <div><dt className="text-[var(--hype-muted)]">Date</dt><dd className="mt-1">{item.date}</dd></div>
+                  <div><dt className="text-[var(--hype-muted)]">Amount</dt><dd className="mt-1 text-[var(--hype-green)]">{item.amount > 0 ? "+" : "-"}{money(Math.abs(item.amount))}</dd></div>
+                </dl>
+                <Link href={`/brand/finances/transaction/${item.id}`} aria-label={`View details for ${item.transaction}`} className="mt-4 block w-full rounded-lg border border-[var(--hype-line)] px-3 py-2 text-center text-sm font-medium text-[var(--hype-pink2)] hover:border-[var(--hype-pink)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--hype-pink)]">View details</Link>
+              </article>
+            ))}
+          </div>
+          <div className="mt-6 hidden overflow-x-auto rounded-xl border border-[var(--hype-line)] bg-[var(--hype-surface)] sm:block">
             <table className="w-full min-w-[800px] text-left text-[13px]">
               <thead className="bg-[var(--hype-surface2)] text-[10px] uppercase text-[var(--hype-muted)]">
                 <tr>

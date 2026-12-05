@@ -32,7 +32,7 @@ export default function CollaboratorOverview({
         </div>
         <Link
           href="/brand/studio"
-          className="rounded-lg bg-[var(--hype-pink)] px-10 py-3 text-center text-[13px] font-semibold text-white hover:bg-[var(--hype-pink2)]"
+          className="w-full rounded-lg bg-[var(--hype-pink)] px-10 py-3 text-center text-[13px] font-semibold text-white hover:bg-[var(--hype-pink2)] sm:w-auto"
         >
           View in Studio
         </Link>
@@ -85,7 +85,11 @@ export default function CollaboratorOverview({
       <section className="mt-10">
         <h2 className="text-lg font-semibold">Deliverables</h2>
         {aster ? (
-          <div className="mt-4 overflow-x-auto rounded-xl border border-[var(--hype-line)] bg-[var(--hype-surface)]">
+          <>
+          <div className="mt-4 space-y-4 sm:hidden">
+            {aster.deliverables.map((item) => <article key={item.title} className="rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] p-4"><div className="flex items-start justify-between gap-3"><h3 className="font-medium">{item.title}</h3><span className="text-right text-xs text-[var(--hype-muted)]">{item.status}</span></div><dl className="mt-4 grid grid-cols-2 gap-3 text-sm"><div><dt className="text-[var(--hype-muted)]">Due</dt><dd className="mt-1">{item.due}</dd></div><div><dt className="text-[var(--hype-muted)]">Version</dt><dd className="mt-1">{item.version}</dd></div></dl></article>)}
+          </div>
+          <div className="mt-4 hidden overflow-x-auto rounded-xl border border-[var(--hype-line)] bg-[var(--hype-surface)] sm:block">
             <table className="w-full min-w-[650px] text-left text-[13px]">
               <thead className="text-[10px] uppercase text-[var(--hype-muted)]">
                 <tr>
@@ -122,6 +126,7 @@ export default function CollaboratorOverview({
               </tbody>
             </table>
           </div>
+          </>
         ) : (
           <p className="mt-4 rounded-xl border border-[var(--hype-line)] bg-[var(--hype-surface)] p-6 text-sm text-[var(--hype-muted)]">
             Deliverable details are not available in this preview.

@@ -248,7 +248,7 @@ export default function BrandOverview() {
           ))}
         </div>
       </section>
-      <section className={`${card} overflow-hidden`}>
+      <section>
         <div className="mb-6 flex items-center justify-between gap-4">
           <h2 className="text-lg font-medium">Live Campaigns</h2>
           <Link
@@ -258,7 +258,24 @@ export default function BrandOverview() {
             View all
           </Link>
         </div>
-        <div className="overflow-x-auto">
+        <div className="space-y-4 sm:hidden">
+          {brandOverview.campaigns.map((row) => (
+            <article key={row.name} className="rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] p-4">
+              <div className="flex items-start justify-between gap-3">
+                <h3 className="font-medium">{row.name}</h3>
+                <span className={`shrink-0 rounded-full px-3 py-1 text-xs ${row.status === "Active" ? "bg-[var(--hype-green)]/10 text-[var(--hype-green)]" : "bg-[#8b5cf6]/10 text-[#8b5cf6]"}`}>{row.status}</span>
+              </div>
+              <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
+                <div><dt className="text-[var(--hype-muted)]">Total reach</dt><dd className="mt-1">{row.reach}</dd></div>
+                <div><dt className="text-[var(--hype-muted)]">Spend to date</dt><dd className="mt-1">{row.spend}</dd></div>
+                <div><dt className="text-[var(--hype-muted)]">Net ROI</dt><dd className="mt-1 text-[var(--hype-green)]">{row.roi}</dd></div>
+                {row.status === "Active" && <div><dt className="text-[var(--hype-muted)]">Funding</dt><dd className="mt-1">Funded</dd></div>}
+              </dl>
+              {row.status !== "Active" && <button type="button" disabled title="Campaign funding is not available yet" className="mt-4 flex w-full cursor-not-allowed items-center justify-center gap-1 rounded-lg border border-[var(--hype-line)] px-3 py-2 text-sm text-[var(--hype-muted)]"><Wallet size={14} /> Base Escrow</button>}
+            </article>
+          ))}
+        </div>
+        <div className="hidden overflow-x-auto rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] px-6 sm:block">
           <table className="w-full min-w-[700px] text-left text-sm">
             <thead>
               <tr className="border-b border-[var(--hype-line)] text-[var(--hype-muted)]">

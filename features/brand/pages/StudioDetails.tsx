@@ -19,7 +19,7 @@ export default function StudioDetails({
   return (
     <div className="min-h-[calc(100vh-72px)] bg-[var(--hype-bg)] px-5 pb-20 pt-9 text-[var(--hype-text)] md:px-8">
       <div className="mx-auto max-w-[1500px]">
-        <header className="flex flex-wrap items-start justify-between gap-4">
+        <header className="flex flex-col items-stretch justify-between gap-4 sm:flex-row sm:items-start">
           <div>
             <p className="text-[10px] font-bold uppercase text-[var(--hype-pink2)]">
               Keep the story on brand
@@ -31,19 +31,19 @@ export default function StudioDetails({
           </div>
           <Link
             href="/brand/studio"
-            className="rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] px-4 py-3 text-sm font-semibold text-[var(--hype-muted)] hover:border-[var(--hype-pink)]"
+            className="rounded-lg w-full border border-[var(--hype-line)] bg-[var(--hype-surface)] px-4 py-3 text-center text-sm font-semibold text-[var(--hype-muted)] hover:border-[var(--hype-pink)]"
           >
             Back to studio
           </Link>
         </header>
         <div className="mt-10 grid items-start gap-5 lg:grid-cols-[190px_minmax(0,0.9fr)_minmax(0,1fr)]">
-          <nav aria-label="Version history" className="rounded-xl border border-[var(--hype-line)] bg-[var(--hype-surface)] p-3">
+          <nav aria-label="Version history" className="min-w-0 rounded-xl border border-[var(--hype-line)] bg-[var(--hype-surface)] p-3">
             <h2 className="px-2 pb-3 pt-1 text-sm font-semibold">Version history</h2>
-            <div className="flex gap-2 overflow-x-auto lg:flex-col">{versions.map((version, index) => <button key={version.version} type="button" aria-pressed={versionIndex === index} onClick={() => { setVersionIndex(index); setImageIndex(0); setFeedback(""); setResult(""); }} className={`min-w-[155px] rounded-lg p-3 text-left transition-colors lg:min-w-0 ${versionIndex === index ? "bg-[var(--hype-soft)] text-[var(--hype-pink2)]" : "text-[var(--hype-text)] hover:bg-[var(--hype-surface2)]"}`}><span className="block text-sm font-semibold">{version.version}</span><span className="mt-1 block text-[11px] text-[var(--hype-muted)]">{version.submitted.split(" at ")[0]}</span></button>)}</div>
+            <div className="flex gap-2 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible lg:pb-0">{versions.map((version, index) => <button key={version.version} type="button" aria-pressed={versionIndex === index} onClick={() => { setVersionIndex(index); setImageIndex(0); setFeedback(""); setResult(""); }} className={`w-32 shrink-0 rounded-lg p-3 text-left transition-colors lg:w-full ${versionIndex === index ? "bg-[var(--hype-soft)] text-[var(--hype-pink2)]" : "text-[var(--hype-text)] hover:bg-[var(--hype-surface2)]"}`}><span className="block text-sm font-semibold">{version.version}</span><span className="mt-1 block break-words text-[11px] text-[var(--hype-muted)]">{version.submitted.split(" at ")[0]}</span></button>)}</div>
           </nav>
           <section className="min-w-0">
             <div className="overflow-hidden rounded-xl border border-[var(--hype-line)] bg-[var(--hype-surface2)]">
-              {media?.urls.length ? (media.type === "video" ? <video key={media.urls[0]} controls className="max-h-[650px] w-full" src={media.urls[0]}>Your browser does not support video playback.</video> : <div><div className="relative flex min-h-[350px] items-center justify-center"><Image src={media.urls[imageIndex] ?? media.urls[0]} alt={`${submission.title}, image ${imageIndex + 1}`} width={900} height={900} unoptimized className="max-h-[650px] w-full object-contain" /></div>{media.type === "carousel" && media.urls.length > 1 && <div className="flex items-center justify-center gap-5 p-4"><button type="button" disabled={imageIndex === 0} onClick={() => setImageIndex(imageIndex - 1)} className="text-sm text-[var(--hype-pink2)] disabled:opacity-40">Previous</button><span className="text-xs text-[var(--hype-muted)]">{imageIndex + 1} / {media.urls.length}</span><button type="button" disabled={imageIndex === media.urls.length - 1} onClick={() => setImageIndex(imageIndex + 1)} className="text-sm text-[var(--hype-pink2)] disabled:opacity-40">Next</button></div>}</div>) : <div className="flex min-h-[440px] flex-col items-center justify-center p-8 text-center"><p className="font-semibold">{submission.title}</p><p className="mt-2 text-sm text-[var(--hype-muted)]">Media preview is not available in this sample.</p></div>}
+              {media?.urls.length ? (media.type === "video" ? <video key={media.urls[0]} controls className="min-h-[400px] max-h-[650px] w-full bg-black sm:min-h-[340px]" src={media.urls[0]}>Your browser does not support video playback.</video> : <div><div className="relative flex min-h-[350px] items-center justify-center"><Image src={media.urls[imageIndex] ?? media.urls[0]} alt={`${submission.title}, image ${imageIndex + 1}`} width={900} height={900} unoptimized className="max-h-[650px] w-full object-contain" /></div>{media.type === "carousel" && media.urls.length > 1 && <div className="flex items-center justify-center gap-5 p-4"><button type="button" disabled={imageIndex === 0} onClick={() => setImageIndex(imageIndex - 1)} className="text-sm text-[var(--hype-pink2)] disabled:opacity-40">Previous</button><span className="text-xs text-[var(--hype-muted)]">{imageIndex + 1} / {media.urls.length}</span><button type="button" disabled={imageIndex === media.urls.length - 1} onClick={() => setImageIndex(imageIndex + 1)} className="text-sm text-[var(--hype-pink2)] disabled:opacity-40">Next</button></div>}</div>) : <div className="flex min-h-[240px] flex-col items-center justify-center p-6 text-center sm:min-h-[440px]"><p className="font-semibold">{submission.title}</p><p className="mt-2 text-sm text-[var(--hype-muted)]">Media preview is not available in this sample.</p></div>}
             </div>
             <div className="mt-6 rounded-xl border border-[var(--hype-line)] bg-[var(--hype-surface)] p-5">
               <p className="text-sm font-medium">
@@ -55,7 +55,7 @@ export default function StudioDetails({
               </p>
             </div>
           </section>
-          <aside className="rounded-xl border border-[var(--hype-line)] bg-[var(--hype-surface)] p-6">
+          <aside className="min-w-0 rounded-xl border border-[var(--hype-line)] bg-[var(--hype-surface)] p-4 sm:p-6">
             <div className="flex items-center gap-4">
               <Image
                 src={submission.image}
@@ -120,7 +120,7 @@ export default function StudioDetails({
                     placeholder="Leave clear, actionable feedback..."
                     className="mt-3 min-h-24 w-full rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface2)] p-3 text-sm outline-none focus:border-[var(--hype-pink)]"
                   />
-                  <div className="mt-6 flex flex-wrap gap-3">
+                  <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                     <button
                       type="button"
                       disabled={!feedback.trim()}

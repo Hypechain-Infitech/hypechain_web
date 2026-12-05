@@ -43,7 +43,7 @@ export default function InvitationPage() {
           </div>
           <Link
             href="/brand/creators"
-            className="rounded-lg bg-[var(--hype-pink)] px-8 py-3 text-center text-[13px] font-semibold text-white hover:bg-[var(--hype-pink2)]"
+            className="w-full rounded-lg bg-[var(--hype-pink)] px-8 py-3 text-center text-[13px] font-semibold text-white hover:bg-[var(--hype-pink2)] sm:w-auto"
           >
             + Invite creator
           </Link>
@@ -111,7 +111,7 @@ export default function InvitationPage() {
             onChange={(event) => {
               setCampaign(event.target.value);
             }}
-            className="rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] px-5 py-3 text-[13px] text-[var(--hype-muted)]"
+            className="w-full rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] px-5 py-3 text-[13px] text-[var(--hype-muted)] sm:w-auto"
           >
             <option value="">All campaigns</option>
             {Array.from(
@@ -123,7 +123,26 @@ export default function InvitationPage() {
             ))}
           </select>
         </div>
-        <div className="mt-5 overflow-x-auto rounded-xl border border-[var(--hype-line)] bg-[var(--hype-surface)]">
+        <div className="mt-5 space-y-4 sm:hidden">
+          {visible.length ? visible.map((item) => (
+            <article key={item.id} className="rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] p-4">
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex min-w-0 items-center gap-3">
+                  <Image src={item.image} alt="" width={44} height={44} className="h-11 w-11 shrink-0 rounded-lg object-cover" />
+                  <h2 className="font-semibold">{item.creator}</h2>
+                </div>
+                <span className={`shrink-0 rounded-md px-3 py-1.5 text-xs ${item.status === "Pending" ? "bg-[var(--hype-soft)] text-[var(--hype-amber)]" : "bg-[var(--hype-green-soft)] text-[var(--hype-green)]"}`}>{item.status}</span>
+              </div>
+              <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
+                <div><dt className="text-[var(--hype-muted)]">Campaign</dt><dd className="mt-1">{item.campaign}</dd></div>
+                <div><dt className="text-[var(--hype-muted)]">Offer</dt><dd className="mt-1">${item.offer.toLocaleString()}</dd></div>
+                <div><dt className="text-[var(--hype-muted)]">Sent</dt><dd className="mt-1">{item.sent}</dd></div>
+              </dl>
+              <Link href={`/brand/invitations/${item.id}`} aria-label={`View invitation for ${item.creator}`} className="mt-4 block w-full rounded-lg border border-[var(--hype-line)] px-3 py-2 text-center text-sm font-medium text-[var(--hype-pink2)] hover:border-[var(--hype-pink)]">View invitation</Link>
+            </article>
+          )) : <p className="rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] p-6 text-center text-sm text-[var(--hype-muted)]">No invitations match these filters.</p>}
+        </div>
+        <div className="mt-5 hidden overflow-x-auto rounded-xl border border-[var(--hype-line)] bg-[var(--hype-surface)] sm:block">
           <table className="w-full min-w-[750px] text-left text-[13px]">
             <thead className="text-[10px] uppercase text-[var(--hype-muted)]">
               <tr>
