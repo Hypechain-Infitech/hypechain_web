@@ -255,7 +255,7 @@ export default function Overview() {
           </div>
         </section>
       </div>
-      <section className={`${card} overflow-hidden`}>
+      <section>
         <div className="mb-6 flex items-center justify-between gap-4">
           <h2 className="text-lg font-medium">Recent Campaigns</h2>
           <Link
@@ -265,21 +265,32 @@ export default function Overview() {
             View all
           </Link>
         </div>
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[620px] text-left text-sm">
+        <div className="space-y-4 sm:hidden">
+          {overviewData.campaigns.map((row) => (
+            <article key={row.name} className="rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] p-4">
+              <div className="flex items-start justify-between gap-3">
+                <h3 className="font-medium">{row.name}</h3>
+                <span className={`shrink-0 rounded-full px-3 py-1 text-xs ${row.status === "Active" ? "bg-[var(--hype-green)]/10 text-[var(--hype-green)]" : "bg-[var(--hype-amber)]/10 text-[var(--hype-amber)]"}`}>
+                  {row.status}
+                </span>
+              </div>
+              <dl className="mt-4 grid grid-cols-3 gap-3 text-sm">
+                <div><dt className="text-[var(--hype-muted)]">Reach</dt><dd className="mt-1">{row.reach}</dd></div>
+                <div><dt className="text-[var(--hype-muted)]">Engagement</dt><dd className="mt-1">{row.engagement}</dd></div>
+                <div><dt className="text-[var(--hype-muted)]">Earnings</dt><dd className="mt-1">{row.earnings}</dd></div>
+              </dl>
+            </article>
+          ))}
+        </div>
+        <div className="hidden overflow-x-auto rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] px-6 sm:block">
+          <table className="w-full text-left text-sm">
             <thead>
               <tr className="border-b border-[var(--hype-line)] text-[var(--hype-muted)]">
-                {[
-                  "Campaign Name",
-                  "Reach",
-                  "Engagement",
-                  "Earnings",
-                  "Status",
-                ].map((label) => (
-                  <th key={label} className="py-4 pr-4 font-medium">
-                    {label}
-                  </th>
-                ))}
+                <th scope="col" className="py-4 pr-4 font-medium">Campaign Name</th>
+                <th scope="col" className="hidden py-4 pr-4 font-medium sm:table-cell">Reach</th>
+                <th scope="col" className="hidden py-4 pr-4 font-medium md:table-cell">Engagement</th>
+                <th scope="col" className="py-4 pr-4 font-medium">Earnings</th>
+                <th scope="col" className="py-4 font-medium">Status</th>
               </tr>
             </thead>
             <tbody>
@@ -289,10 +300,10 @@ export default function Overview() {
                   className="border-b border-[var(--hype-line)] last:border-0"
                 >
                   <td className="py-4 pr-4 font-medium">{row.name}</td>
-                  <td className="py-4 pr-4 text-[var(--hype-muted)]">
+                  <td className="hidden py-4 pr-4 text-[var(--hype-muted)] sm:table-cell">
                     {row.reach}
                   </td>
-                  <td className="py-4 pr-4 text-[var(--hype-muted)]">
+                  <td className="hidden py-4 pr-4 text-[var(--hype-muted)] md:table-cell">
                     {row.engagement}
                   </td>
                   <td className="py-4 pr-4">{row.earnings}</td>

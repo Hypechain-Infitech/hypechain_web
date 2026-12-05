@@ -43,7 +43,23 @@ export default function HyperTagPage() {
         </div>
 
         {filter === "Active" ? (
-          <div className="mt-10 overflow-x-auto rounded-t-xl border border-[var(--hype-line)] bg-[var(--hype-surface)]">
+          <>
+          <div className="mt-10 space-y-4 sm:hidden">
+            {activeTags.map((tag) => (
+              <article key={tag.id} className="rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] p-4">
+                <div className="flex items-start justify-between gap-3">
+                  <h2 className="font-medium">{tag.campaign}</h2>
+                  <span className="text-xs text-[var(--hype-muted)]">Active</span>
+                </div>
+                <dl className="mt-4 space-y-3 text-sm">
+                  <div><dt className="text-[var(--hype-muted)]">HypeTag ID</dt><dd className="mt-1 break-all">{tag.id}</dd></div>
+                  <div><dt className="text-[var(--hype-muted)]">Link</dt><dd className="mt-1 break-all">{tag.link}</dd></div>
+                </dl>
+                <Link href={`/creator/hypetag/${tag.slug}`} aria-label={`View HypeTag details for ${tag.campaign}`} className="mt-4 block w-full rounded-lg border border-[var(--hype-line)] px-3 py-2 text-center text-sm font-medium text-[var(--hype-pink2)] hover:border-[var(--hype-pink)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--hype-pink)]">View details</Link>
+              </article>
+            ))}
+          </div>
+          <div className="mt-10 hidden overflow-x-auto rounded-t-xl border border-[var(--hype-line)] bg-[var(--hype-surface)] sm:block">
             <table className="w-full min-w-[750px] text-left text-[13px]">
               <thead className="text-[10px] uppercase text-[var(--hype-muted)]">
                 <tr>
@@ -98,6 +114,7 @@ export default function HyperTagPage() {
               </tbody>
             </table>
           </div>
+          </>
         ) : (
           <p className="mt-10 rounded-xl border border-[var(--hype-line)] bg-[var(--hype-surface)] p-6 text-sm text-[var(--hype-muted)]">
             Archived HypeTag details are not available in this preview.

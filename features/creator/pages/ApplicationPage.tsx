@@ -60,7 +60,30 @@ export default function ApplicationPage() {
             </button>
           ))}
         </div>
-        <div className="mt-10 overflow-x-auto rounded-t-xl border border-[var(--hype-line)] bg-[var(--hype-surface)]">
+        <div className="mt-10 space-y-4 sm:hidden">
+          {visible.map((application) => (
+            <article key={application.id} className="rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] p-4">
+              <div className="flex items-start justify-between gap-3">
+                <h2 className="font-medium">{application.campaign}</h2>
+                <span className="text-right text-xs text-[var(--hype-muted)]">{application.status}</span>
+              </div>
+              <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
+                <div>
+                  <dt className="text-[var(--hype-muted)]">Submitted</dt>
+                  <dd className="mt-1">{application.submitted}</dd>
+                </div>
+                <div>
+                  <dt className="text-[var(--hype-muted)]">Compensation</dt>
+                  <dd className="mt-1">{application.compensation}</dd>
+                </div>
+              </dl>
+              <Link href={`/creator/applications/${application.id}`} aria-label={`View application for ${application.campaign}`} className="mt-4 block w-full rounded-lg border border-[var(--hype-line)] px-3 py-2 text-center text-sm font-medium text-[var(--hype-pink2)] hover:border-[var(--hype-pink)]">
+                View application
+              </Link>
+            </article>
+          ))}
+        </div>
+        <div className="mt-10 hidden overflow-x-auto rounded-t-xl border border-[var(--hype-line)] bg-[var(--hype-surface)] sm:block">
           <table className="w-full min-w-[650px] text-left text-[13px]">
             <thead className="text-[10px] uppercase text-[var(--hype-muted)]">
               <tr>

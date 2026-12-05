@@ -79,10 +79,10 @@ export default function CollaboratorVideos({
                         className="rounded-xl bg-[var(--hype-bg)] p-4"
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <p className="text-3xl font-semibold">{metric.value}</p>
+                          <p className="text-xl font-semibold sm:text-2xl">{metric.value}</p>
                           {Icon && <Icon aria-hidden="true" className="h-5 w-5 shrink-0 text-[var(--hype-muted)]" />}
                         </div>
-                        <p className="mt-3 text-xs text-[var(--hype-muted)]">
+                        <p className="mt-3 text-[11px] text-[var(--hype-muted)]">
                           {metric.label}
                         </p>
                       </div>

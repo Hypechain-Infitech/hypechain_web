@@ -58,7 +58,22 @@ export default function CreatorStudioPage() {
             </button>
           ))}
         </div>
-        <div className="mt-10 overflow-x-auto rounded-t-xl border border-[var(--hype-line)] bg-[var(--hype-surface)]">
+        <div className="mt-10 space-y-4 sm:hidden">
+          {visible.map((item) => (
+            <article key={item.id} className="rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] p-4">
+              <div className="flex items-start justify-between gap-3">
+                <h2 className="font-medium">{item.title}</h2>
+                <span className="text-right text-xs text-[var(--hype-muted)]">{item.status}</span>
+              </div>
+              <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
+                <div><dt className="text-[var(--hype-muted)]">Campaign</dt><dd className="mt-1">{item.campaign}</dd></div>
+                <div><dt className="text-[var(--hype-muted)]">Version</dt><dd className="mt-1">{item.version}</dd></div>
+              </dl>
+              <Link href={`/creator/studio/${item.id}`} aria-label={`View details for ${item.title}`} className="mt-4 block w-full rounded-lg border border-[var(--hype-line)] px-3 py-2 text-center text-sm font-medium text-[var(--hype-pink2)] hover:border-[var(--hype-pink)]">View details</Link>
+            </article>
+          ))}
+        </div>
+        <div className="mt-10 hidden overflow-x-auto rounded-t-xl border border-[var(--hype-line)] bg-[var(--hype-surface)] sm:block">
           <table className="w-full min-w-[650px] text-left text-[13px]">
             <thead className="text-[10px] uppercase text-[var(--hype-muted)]">
               <tr>
