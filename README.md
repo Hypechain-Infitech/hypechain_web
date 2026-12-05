@@ -1,36 +1,96 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+﻿# Hypechain Frontend
 
-## Getting Started
+Hypechain is a creator collaboration platform for managing campaigns, partnerships, content review, performance and payments. This repository contains a Next.js frontend with public pages and separate creator, brand and administrator workspaces.
 
-First, run the development server:
+![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=000000)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
+![pnpm](https://img.shields.io/badge/pnpm-11-F69220?logo=pnpm&logoColor=white)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Workspaces
+
+- **Public site**: product information, pricing and authentication screens.
+- **Creator**: campaign discovery, applications, invitations, offers, collaborations, Studio, HypeTags, performance and earnings.
+- **Brand**: campaigns, creator discovery, invitations, applications, collaborations, content review, finances and analytics.
+- **Admin**: users, verification, campaigns, collaborations, finances, disputes, analytics, audit history and settings.
+
+These screens currently use sample data and preview interactions. Authentication, payments and many submission or administrative actions are not connected to a backend; unavailable actions are generally marked or disabled in the interface. Do not treat the displayed data as live platform records.
+
+## Repository Layout
+
+```text
+frontend/
+  app/                    Next.js App Router routes and layouts
+    (web)/                Public information pages
+    (auth)/               Sign-in, sign-up and verification pages
+    creator/              Creator workspace routes
+    brand/                Brand workspace routes
+    admin/                Admin workspace routes
+  features/               Workspace pages, components, navigation and sample data
+    authentication/       Authentication screens
+    creator/              Creator features
+    brand/                Brand features
+    admin/                Administrator features
+    shared/               Shared interface components
+    web/                  Public site components
+  services/types/         Shared domain type definitions
+  public/                 Images, videos and static assets
+  next.config.ts          Next.js configuration
+  package.json            Scripts and dependencies
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Prerequisites
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Node.js 24 (the project was inspected with Node.js 24.14.0). The installed Next.js package requires Node.js 20.9 or later.
+- pnpm `11.10.0`, as specified in `package.json`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+On PowerShell, use `pnpm.cmd` if the `pnpm.ps1` shim is blocked by execution policy.
 
-## Learn More
+## Environment
 
-To learn more about Next.js, take a look at the following resources:
+No environment variables are currently referenced by the frontend, and no database is required to run the sample application. Theme and some preview interactions use browser storage; sign-up verification details are held in session storage.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Install
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+From the frontend directory:
 
-## Deploy on Vercel
+```powershell
+pnpm ci
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Development
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Start the development server:
+
+```powershell
+pnpm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000). The workspace entry points are `/creator`, `/brand` and `/admin`; authentication screens are available at `/signin` and `/signup`.
+
+Pages are routed from `app/` and generally render components in `features/`. Sample content is maintained in each workspace's `data/` directory. Shared styling and theme variables are in `app/globals.css`.
+
+## Build And Verify
+
+```powershell
+pnpm run lint
+pnpm run build
+pnpm run start
+```
+
+Run `start` after a successful production build. To lint a specific file during development:
+
+```powershell
+pnpm run exec eslint features/creator/pages/Overview.tsx
+```
+
+There is currently no test script in `package.json`.
+
+## Notes
+
+- The sign-in screen is a preview and does not establish an authenticated session. Workspace routes can be opened directly for review.
+- Some preview state is stored locally in the browser; it is not shared across devices or a substitute for backend persistence.
+- `next.config.ts` contains local development origin settings and enables React Compiler, cache components and partial prefetching. Review these settings for your environment.
+- Follow [AGENTS.md](AGENTS.md) when changing the project: consult the relevant documentation bundled in `node_modules/next/dist/docs/` before writing Next.js code.
+- Keep generated folders such as `.next/` and `node_modules/`, as well as local `.env` files, out of version control.
