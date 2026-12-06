@@ -1,4 +1,4 @@
-﻿import { BarChart3, Building2, Clapperboard, FileCheck, Handshake, LayoutDashboard, Mail, Megaphone, Settings, UserRound, UsersRound, Wallet } from "lucide-react";
+﻿import { BarChart3, Building2, Clapperboard, FileCheck, Handshake, Headset, LayoutDashboard, Mail, Megaphone, Settings, UserRound, UsersRound, Wallet } from "lucide-react";
 
 export const brandNavGroups = [
   { label: "Workspace", items: [
@@ -16,5 +16,6 @@ export const brandNavGroups = [
     ["Profile", UserRound, "/brand/profile"],
     ["Organization & Team", Building2, "/brand/organization"],
     ["Settings", Settings, "/brand/settings"],
+    ["Support", Headset, "/brand/support"],
   ] },
 ] as const;

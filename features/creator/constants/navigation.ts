@@ -1,4 +1,4 @@
-﻿import { BarChart3, Clapperboard, Compass, Handshake, LayoutDashboard, Mail, Send, Settings, Tag, UserRound, Wallet } from "lucide-react";
+﻿import { BarChart3, Clapperboard, Compass, Handshake, Headset, LayoutDashboard, Mail, Send, Settings, Tag, UserRound, Wallet } from "lucide-react";
 
 export const creatorNavGroups = [
   { label: "Workspace", items: [
@@ -16,5 +16,6 @@ export const creatorNavGroups = [
   { label: "Workspace Settings", items: [
     ["My Profile", UserRound, "/creator/profile"],
     ["Settings", Settings, "/creator/settings"],
+    ["Support", Headset, "/creator/support"],
   ] },
 ] as const;
