@@ -13,7 +13,7 @@ export interface FinanceTransaction {
   network: string | null;
   tx_hash: string | null;
   status: "pending" | "processing" | "completed" | "failed";
-  reference: string | null;
+  reference: string;
   provider: string | null;
   provider_reference: string | null;
   notes: string | null;

@@ -15,7 +15,7 @@ export interface FinanceTransaction {
   network: string | null;
   tx_hash: string | null;
   status: FinanceTransactionStatus;
-  reference: string | null;
+  reference: string;
   provider: string | null;
   provider_reference: string | null;
   notes: string | null;
