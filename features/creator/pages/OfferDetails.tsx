@@ -17,6 +17,13 @@ const termsText = [
   offerDetails.approval,
 ].join("\n");
 
+const collaborationTerms = [
+  { title: "1. Collaboration terms", text: "The Brand and Creator agree to the deliverables specified in the Campaign Brief. All content must be original and produced specifically for this campaign." },
+  { title: "2. Payment & escrow", text: "Payments are held in a secure Base L2 Smart Contract. Compensation is released only after content verification and approval by the Brand. HypeChain takes a 5% platform fee for escrow & verification services." },
+  { title: "3. Intellectual property", text: "The Brand is granted a 12-month non-exclusive license to use the content for promotional purposes. Creator retains the right to display content in their portfolio." },
+  { title: "4. Compliance", text: "All content must follow local advertising regulations (e.g., FTC #ad disclosures). No offensive or copyrighted material without permission." },
+];
+
 export default function OfferDetails({
   acceptedOffer,
 }: {
@@ -39,7 +46,7 @@ export default function OfferDetails({
   const downloadText = acceptedOffer
     ? [
         acceptedOffer.campaign,
-        `Accepted ${acceptedOffer.accepted} ? ${acceptedOffer.status}`,
+        `Accepted ${acceptedOffer.accepted} · ${acceptedOffer.status}`,
         "",
         ...displayedTerms.map(({ label, value }) => `${label}: ${value}`),
       ].join("\n")
@@ -74,14 +81,27 @@ export default function OfferDetails({
                 ? `Offer ${decision}`
                 : "Decision required"}
           </span>
+          <div className="flex flex-wrap gap-3">
           <a
             href={`data:text/plain;charset=utf-8,${encodeURIComponent(downloadText)}`}
             download={`${acceptedOffer?.id ?? pendingOffer.id}-terms.txt`}
-            className="rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] px-12 py-3 text-center text-[13px] font-semibold text-[var(--hype-muted)] hover:border-[var(--hype-pink)] hover:text-[var(--hype-text)]"
+            className="rounded-lg border border-[var(--hype-pink)] bg-[var(--hype-surface)] px-6 py-3 text-center text-[13px] font-semibold text-[var(--hype-pink2)] hover:bg-[var(--hype-soft)]"
           >
             Download terms
           </a>
+          <button
+            type="button"
+            disabled
+            title="A signed contract is not available in this preview"
+            className="cursor-not-allowed rounded-lg bg-[var(--hype-pink)] px-6 py-3 text-[13px] font-semibold text-white opacity-50"
+          >
+            Download Signed Contract
+          </button>
+          </div>
         </div>
+        <p className="mt-2 text-right text-xs text-[var(--hype-muted)]">
+          Signed contract download is not available in this preview.
+        </p>
 
         <div className="mt-5 grid items-start gap-6 lg:grid-cols-[2fr_1fr]">
           <section className="rounded-xl border border-[var(--hype-line)] bg-[var(--hype-surface)] p-6 lg:min-h-[666px]">
@@ -110,16 +130,17 @@ export default function OfferDetails({
             </p>
           </section>
 
-          <aside className="rounded-xl border border-[var(--hype-line)] bg-[var(--hype-surface)] p-6 lg:min-h-[547px]">
+          <div className="space-y-6">
+          <aside className="rounded-xl border border-[var(--hype-line)] bg-[var(--hype-surface)] p-6">
             <h2 className="text-[30px] font-semibold">
               {acceptedOffer?.fee ?? pendingOffer.fee} USD
             </h2>
             <p className="mt-3 text-[13px] text-[var(--hype-muted)]">
               {acceptedOffer
-                ? `Accepted ${acceptedOffer.accepted} ? ${acceptedOffer.status}`
+                ? `Accepted ${acceptedOffer.accepted} · ${acceptedOffer.status}`
                 : "A clear agreement. A shared next step."}
             </p>
-            <p className="mt-14 text-sm leading-5">
+            <p className="mt-6 text-sm leading-5">
               {acceptedOffer
                 ? "This offer has been accepted. Your agreement is shown for reference."
                 : "By accepting, you agree to these deliverables, rights, dates, and compensation terms."}
@@ -128,7 +149,7 @@ export default function OfferDetails({
               (decision ? (
                 <div
                   role="status"
-                  className="mt-16 rounded-lg bg-[var(--hype-soft)] p-4 text-sm"
+                  className="mt-6 rounded-lg bg-[var(--hype-soft)] p-4 text-sm"
                 >
                   You {decision} this sample offer in the preview. No decision
                   was submitted.
@@ -141,7 +162,7 @@ export default function OfferDetails({
                 </div>
               ) : (
                 <>
-                  <label className="mt-16 flex items-start gap-2 text-[13px] font-medium">
+                  <label className="mt-6 flex items-start gap-2 text-[13px] font-medium">
                     <input
                       type="checkbox"
                       checked={acceptedTerms}
@@ -156,25 +177,36 @@ export default function OfferDetails({
                     type="button"
                     disabled={!acceptedTerms}
                     onClick={() => setDecision("accepted")}
-                    className="mt-12 w-full rounded-lg bg-[var(--hype-pink)] px-4 py-3 text-[13px] font-semibold text-white hover:bg-[var(--hype-pink2)] disabled:cursor-not-allowed disabled:opacity-50"
+                    className="mt-6 w-full rounded-lg bg-[var(--hype-pink)] px-4 py-3 text-[13px] font-semibold text-white hover:bg-[var(--hype-pink2)] disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     Accept offer
                   </button>
                   <button
                     type="button"
                     onClick={() => setDecision("declined")}
-                    className="mt-4 w-full rounded-lg border border-[var(--hype-line)] px-4 py-3 text-[13px] font-semibold text-[var(--hype-muted)] hover:border-[var(--hype-pink)] hover:text-[var(--hype-text)]"
+                    className="mt-4 w-full rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface2)] px-4 py-3 text-[13px] font-semibold text-[var(--hype-text)] hover:border-[var(--hype-pink)] hover:bg-[var(--hype-soft)]"
                   >
                     Decline offer
                   </button>
                 </>
               ))}
-            <p className="mt-10 text-xs text-[var(--hype-amber)]">
+            <p className="mt-6 text-xs text-[var(--hype-amber)]">
               {acceptedOffer
                 ? `Accepted ${acceptedOffer.accepted}`
                 : `Expires ${offerDetails.expiry}`}
             </p>
           </aside>
+          <section className="rounded-xl border border-[var(--hype-line)] bg-[var(--hype-surface)] p-6" aria-label="Collaboration terms">
+            <div className="space-y-6">
+              {collaborationTerms.map((term) => (
+                <div key={term.title}>
+                  <h2 className="text-xs font-semibold uppercase tracking-wide">{term.title}</h2>
+                  <p className="mt-2 text-[13px] leading-6 text-[var(--hype-muted)]">{term.text}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+          </div>
         </div>
       </div>
     </div>
