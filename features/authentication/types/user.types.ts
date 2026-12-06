@@ -30,7 +30,7 @@ export interface User {
 
   // Wallet
   wallet_address?: string | null;
-  eth_balance?: string | number;
+  eth_balance?: string;
 
   // Social media handles
   instagram?: string | null;

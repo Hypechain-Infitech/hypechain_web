@@ -4,9 +4,34 @@ import Link from "next/link";
 import { socialLinks } from "../constants/socialLinks";
 import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
+import { SubmitErrorHandler, SubmitHandler, useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { LoginFormData, loginSchema } from "@/services/zod/auth.schema";
 
 export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<LoginFormData>({
+    mode: "onBlur",
+    reValidateMode: "onChange",
+    resolver: zodResolver(loginSchema),
+    defaultValues: { email: "", password: "" },
+  });
+
+  // const onSubmit: SubmitHandler<LoginFormData> = async (values) =>
+  //   console.log("Form submitted with values:", values);
+
+  const onSubmit: SubmitHandler<LoginFormData> = async (values) => {
+    console.log("✅ Form submitted successfully:", values);
+  };
+
+  const onInvalid: SubmitErrorHandler<LoginFormData> = (formErrors) => {
+    console.log("❌ Form validation failed:", formErrors);
+  };
 
   return (
     <section
@@ -75,60 +100,95 @@ export default function LoginPage() {
           <p className="text-[var(--hype-muted)]">
             Please sign in to your account
           </p>
-          <label className="my-[13px] block text-[10px] text-[var(--hype-muted)]">
-            Email
-            <input
-              className="mt-[7px] w-full rounded-[9px] border border-[var(--hype-line)] bg-[var(--hype-surface2)] p-3 text-sm text-[var(--hype-text)] focus:border-[var(--hype-pink)] focus:outline-none"
-              type="email"
-              placeholder="your.email@example.com"
-              autoComplete="email"
-            />
-          </label>
-          <div className="my-[13px]">
-            <label
-              htmlFor="signin-password"
-              className="block text-[10px] text-[var(--hype-muted)]"
-            >
-              Password
-            </label>
-            <div className="relative mt-[7px]">
+          {/* <form onSubmit={handleSubmit(onSubmit)} noValidate> */}
+          <form onSubmit={handleSubmit(onSubmit, onInvalid)} noValidate>
+            <label className="my-[13px] block text-[10px] text-[var(--hype-muted)]">
+              Email
               <input
-                id="signin-password"
-                className="w-full rounded-[9px] border border-[var(--hype-line)] bg-[var(--hype-surface2)] p-3 pr-11 text-sm text-[var(--hype-text)] focus:border-[var(--hype-pink)] focus:outline-none"
-                type={showPassword ? "text" : "password"}
-                placeholder="Enter your password"
-                autoComplete="new-password"
+                className="mt-[7px] w-full rounded-[9px] border border-[var(--hype-line)] bg-[var(--hype-surface2)] p-3 text-sm text-[var(--hype-text)] focus:border-[var(--hype-pink)] focus:outline-none"
+                type="email"
+                placeholder="your.email@example.com"
+                autoComplete="email"
+                aria-invalid={Boolean(errors.email)}
+                aria-describedby={
+                  errors.email ? "signin-email-error" : undefined
+                }
+                {...register("email")}
               />
-              <button
-                type="button"
-                className="absolute inset-y-0 right-0 flex items-center px-3 text-[var(--hype-muted)] hover:text-[var(--hype-text)]"
-                onClick={() => setShowPassword((isVisible) => !isVisible)}
-                aria-label={showPassword ? "Hide password" : "Show password"}
-                aria-pressed={showPassword}
+            </label>
+            {errors.email && (
+              <p
+                id="signin-email-error"
+                role="alert"
+                className="text-xs text-red-500"
               >
-                {showPassword ? (
-                  <EyeOff size={16} aria-hidden="true" />
-                ) : (
-                  <Eye size={16} aria-hidden="true" />
-                )}
-              </button>
+                {errors.email.message}
+              </p>
+            )}
+            <div className="my-[13px]">
+              <label
+                htmlFor="signin-password"
+                className="block text-[10px] text-[var(--hype-muted)]"
+              >
+                Password
+              </label>
+              <div className="relative mt-[7px]">
+                <input
+                  id="signin-password"
+                  className="w-full rounded-[9px] border border-[var(--hype-line)] bg-[var(--hype-surface2)] p-3 pr-11 text-sm text-[var(--hype-text)] focus:border-[var(--hype-pink)] focus:outline-none"
+                  type={showPassword ? "text" : "password"}
+                  placeholder="Enter your password"
+                  autoComplete="current-password"
+                  aria-invalid={Boolean(errors.password)}
+                  aria-describedby={
+                    errors.password ? "signin-password-error" : undefined
+                  }
+                  {...register("password")}
+                />
+                <button
+                  type="button"
+                  className="absolute inset-y-0 right-0 flex items-center px-3 text-[var(--hype-muted)] hover:text-[var(--hype-text)]"
+                  onClick={() => setShowPassword((isVisible) => !isVisible)}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  aria-pressed={showPassword}
+                >
+                  {showPassword ? (
+                    <EyeOff size={16} aria-hidden="true" />
+                  ) : (
+                    <Eye size={16} aria-hidden="true" />
+                  )}
+                </button>
+              </div>
+              {errors.password && (
+                <p
+                  id="signin-password-error"
+                  role="alert"
+                  className="mt-1 text-xs text-red-500"
+                >
+                  {errors.password.message}
+                </p>
+              )}
             </div>
-          </div>
-          <div className="mb-5 text-right">
-            <Link
-              href="/forgot-password"
-              className="text-[var(--hype-pink2)] hover:underline"
+            <div className="mb-5 text-right">
+              <Link
+                href="/forgot-password"
+                className="text-[var(--hype-pink2)] hover:underline"
+              >
+                Forgot password?
+              </Link>
+            </div>
+
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              id="enter"
+              className="w-full rounded-[9px] bg-[var(--hype-pink)] px-3.5 py-2.5 font-bold text-[var(--hype-text)] transition duration-200 hover:-translate-y-px hover:shadow-[0_8px_26px_color-mix(in_srgb,var(--hype-pink)_18%,transparent)]"
             >
-              Forgot password?
-            </Link>
-          </div>
-          <button
-            type="button"
-            id="enter"
-            className="w-full rounded-[9px] bg-[var(--hype-pink)] px-3.5 py-2.5 font-bold text-[var(--hype-text)] transition duration-200 hover:-translate-y-px hover:shadow-[0_8px_26px_color-mix(in_srgb,var(--hype-pink)_18%,transparent)]"
-          >
-            Sign in <span>→</span>
-          </button>
+              {isSubmitting ? "Signing in..." : "Sign in"}
+              <span>→</span>
+            </button>
+          </form>
+
           <div className="mt-8 border-t border-[var(--hype-line)] pt-6">
             <p className="mb-4 text-center text-[var(--hype-muted)]">
               Or continue with

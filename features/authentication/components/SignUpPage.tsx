@@ -5,14 +5,46 @@ import { socialLinks } from "../constants/socialLinks";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Eye, EyeOff } from "lucide-react";
+import { RegisterFormData, registerSchema } from "@/services/zod/auth.schema";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { SubmitErrorHandler, SubmitHandler, useForm } from "react-hook-form";
 
 export default function SignUpPage() {
   const router = useRouter();
-  const [email, setEmail] = useState("");
   const [role, setRole] = useState<"brand" | "creator">("creator");
   const [showEmailForm, setShowEmailForm] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<RegisterFormData>({
+    mode: "onBlur",
+    reValidateMode: "onChange",
+    resolver: zodResolver(registerSchema),
+    defaultValues: {
+      name: "",
+      email: "",
+      role: role,
+      password: "",
+      confirm_password: "",
+    },
+  });
+
+  const onSubmit: SubmitHandler<RegisterFormData> = async (values) => {
+    console.log("✅ Form submitted successfully:", values);
+    const searchParams = new URLSearchParams({
+      email: values.email,
+      role,
+    });
+    router.push(`/verify-email?${searchParams.toString()}`);
+  };
+
+  const onInvalid: SubmitErrorHandler<RegisterFormData> = (formErrors) => {
+    console.log("❌ Form validation failed:", formErrors);
+  };
   return (
     <section
       id="auth"
@@ -98,16 +130,7 @@ export default function SignUpPage() {
               </button>
 
               {/* Sign up form for email */}
-              <form
-                onSubmit={(event) => {
-                  event.preventDefault();
-                  sessionStorage.setItem(
-                    "hypechain-verification",
-                    JSON.stringify({ email, role }),
-                  );
-                  router.push("/verify-email");
-                }}
-              >
+              <form onSubmit={handleSubmit(onSubmit, onInvalid)} noValidate>
                 <label className="my-[13px] block text-[10px] text-[var(--hype-muted)]">
                   Full name
                   <input
@@ -115,7 +138,21 @@ export default function SignUpPage() {
                     autoComplete="name"
                     placeholder="Your full name"
                     required
+                    aria-invalid={Boolean(errors.name)}
+                    aria-describedby={
+                      errors.name ? "signin-name-error" : undefined
+                    }
+                    {...register("name")}
                   />
+                  {errors.name && (
+                    <p
+                      id="signin-name-error"
+                      role="alert"
+                      className="text-xs text-red-500"
+                    >
+                      {errors.name.message}
+                    </p>
+                  )}
                 </label>
                 <label className="my-[13px] block text-[10px] text-[var(--hype-muted)]">
                   Email
@@ -124,11 +161,23 @@ export default function SignUpPage() {
                     type="email"
                     placeholder="your.email@example.com"
                     autoComplete="email"
-                    value={email}
-                    onChange={(event) => setEmail(event.target.value)}
+                    aria-invalid={Boolean(errors.email)}
+                    aria-describedby={
+                      errors.email ? "signin-email-error" : undefined
+                    }
                     required
+                    {...register("email")}
                   />
                 </label>
+                {errors.email && (
+                  <p
+                    id="signin-email-error"
+                    role="alert"
+                    className="text-xs text-red-500"
+                  >
+                    {errors.email.message}
+                  </p>
+                )}
                 <div className="my-[13px]">
                   <label
                     htmlFor="signup-password"
@@ -143,7 +192,11 @@ export default function SignUpPage() {
                       type={showPassword ? "text" : "password"}
                       placeholder="Enter your password"
                       autoComplete="new-password"
-                      required
+                      aria-invalid={Boolean(errors.password)}
+                      aria-describedby={
+                        errors.password ? "signin-password-error" : undefined
+                      }
+                      {...register("password")}
                     />
                     <button
                       type="button"
@@ -161,6 +214,15 @@ export default function SignUpPage() {
                       )}
                     </button>
                   </div>
+                  {errors.password && (
+                    <p
+                      id="signin-password-error"
+                      role="alert"
+                      className="mt-1 text-xs text-red-500"
+                    >
+                      {errors.password.message}
+                    </p>
+                  )}
                 </div>
                 <div className="my-[13px]">
                   <label
@@ -176,7 +238,13 @@ export default function SignUpPage() {
                       type={showConfirmPassword ? "text" : "password"}
                       placeholder="Confirm your password"
                       autoComplete="new-password"
-                      required
+                      aria-invalid={Boolean(errors.confirm_password)}
+                      aria-describedby={
+                        errors.confirm_password
+                          ? "signin-confirm-password-error"
+                          : undefined
+                      }
+                      {...register("confirm_password")}
                     />
                     <button
                       type="button"
@@ -198,13 +266,24 @@ export default function SignUpPage() {
                       )}
                     </button>
                   </div>
+                  {errors.confirm_password && (
+                    <p
+                      id="signin-confirm-password-error"
+                      role="alert"
+                      className="mt-1 text-xs text-red-500"
+                    >
+                      {errors.confirm_password.message}
+                    </p>
+                  )}
                 </div>
                 <button
                   type="submit"
                   id="enter"
+                  disabled={isSubmitting}
                   className="w-full rounded-[9px] bg-[var(--hype-pink)] px-3.5 py-2.5 font-bold text-[var(--hype-text)] transition duration-200 hover:-translate-y-px hover:shadow-[0_8px_26px_color-mix(in_srgb,var(--hype-pink)_18%,transparent)]"
                 >
-                  Create account <span>→</span>
+                  {isSubmitting ? "Creating Account..." : "Create Account"}
+                  <span>→</span>
                 </button>
               </form>
               <small className="mt-3.5 block text-center text-[13px] text-[var(--hype-muted)]">

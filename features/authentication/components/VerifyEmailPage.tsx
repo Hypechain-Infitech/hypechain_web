@@ -1,50 +1,53 @@
 "use client";
 
+import {
+  VerifyEmailFormData,
+  verifyEmailSchema,
+} from "@/services/zod/auth.schema";
+import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
 import {
   useRef,
   useState,
-  useSyncExternalStore,
   type ClipboardEvent,
-  type FormEvent,
   type KeyboardEvent,
 } from "react";
+import { SubmitHandler, useForm } from "react-hook-form";
 
-type Details = { email: string; role: "brand" | "creator" };
+type VerifyEmailPageProps = {
+  email: string;
+  role: "brand" | "creator" | null;
+};
 
-const subscribe = () => () => {};
-function readDetails(): Details | null {
-  try {
-    const stored = JSON.parse(
-      sessionStorage.getItem("hypechain-verification") || "null",
-    );
-    return stored &&
-      typeof stored.email === "string" &&
-      stored.email &&
-      (stored.role === "brand" || stored.role === "creator")
-      ? stored
-      : null;
-  } catch {
-    return null;
-  }
-}
-
-export default function VerifyEmailPage() {
-  const ready = useSyncExternalStore(
-    subscribe,
-    () => true,
-    () => false,
-  );
-  const details = ready ? readDetails() : null;
+export default function VerifyEmailPage({ email, role }: VerifyEmailPageProps) {
   const [otp, setOtp] = useState<string[]>(Array(6).fill(""));
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
   const [verified, setVerified] = useState(false);
   const inputs = useRef<(HTMLInputElement | null)[]>([]);
 
+  const {
+    register,
+    setValue,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<VerifyEmailFormData>({
+    resolver: zodResolver(verifyEmailSchema),
+    mode: "onChange",
+    defaultValues: {
+      otp: "",
+      email,
+    },
+  });
+
   function updateDigit(value: string, index: number) {
     if (value && !/^\d$/.test(value)) return;
-    setOtp((digits) => digits.map((digit, i) => (i === index ? value : digit)));
+    const digits = otp.map((digit, i) => (i === index ? value : digit));
+    setOtp(digits);
+    setValue("otp", digits.join(""), {
+      shouldDirty: true,
+      shouldValidate: true,
+    });
     setError("");
     if (value && index < 5) inputs.current[index + 1]?.focus();
   }
@@ -54,11 +57,14 @@ export default function VerifyEmailPage() {
     if (!/^\d+$/.test(value)) return;
     event.preventDefault();
     const digits = value.slice(0, 6 - index).split("");
-    setOtp((current) =>
-      current.map((digit, i) =>
-        i >= index && i < index + digits.length ? digits[i - index] : digit,
-      ),
+    const updatedOtp = otp.map((digit, i) =>
+      i >= index && i < index + digits.length ? digits[i - index] : digit,
     );
+    setOtp(updatedOtp);
+    setValue("otp", updatedOtp.join(""), {
+      shouldDirty: true,
+      shouldValidate: true,
+    });
     setError("");
     inputs.current[Math.min(index + digits.length, 5)]?.focus();
   }
@@ -71,18 +77,14 @@ export default function VerifyEmailPage() {
       inputs.current[index - 1]?.focus();
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (otp.join("").length !== 6) {
-      setError("Please enter a valid 6-digit code.");
-      return;
-    }
-    if (otp.join("") !== "123456") {
+  const onSubmit: SubmitHandler<VerifyEmailFormData> = async (values) => {
+    if (values.otp !== "123456") {
       setError("Incorrect demo code. Try 123456.");
       return;
     }
     setVerified(true);
-  }
+    console.log("✅ Email verified successfully", values);
+  };
 
   return (
     <section
@@ -146,38 +148,37 @@ export default function VerifyEmailPage() {
             HYPECHAIN
           </Link>
 
-          {!ready ? (
-            <p className="text-[var(--hype-muted)]">Loading...</p>
-          ) : !details ? (
-            <>
-              <h1 className="my-2.5 text-[31px] font-bold tracking-[-0.04em]">
-                Start your signup
-              </h1>
-              <p className="mb-6 text-sm text-[var(--hype-muted)]">
-                Enter your details to try email verification.
-              </p>
-              <Link
-                href="/signup"
-                className="text-[var(--hype-pink2)] hover:underline"
-              >
-                Go to signup
-              </Link>
-            </>
-          ) : verified ? (
+          {verified ? (
             <>
               <h1 className="my-2.5 text-[31px] font-bold tracking-[-0.04em]">
                 Email verification complete
               </h1>
-              <p className="mb-6 text-sm text-[var(--hype-muted)]">
-                Account was successfully verified. Explore the {details.role}{" "}
-                dashboard.
-              </p>
-              <Link
-                href={`/${details.role}`}
-                className="block rounded-[9px] bg-[var(--hype-pink)] px-3.5 py-2.5 text-center font-bold"
-              >
-                Continue to dashboard(Demo)
-              </Link>
+              {role ? (
+                <>
+                  <p className="mb-6 text-sm text-[var(--hype-muted)]">
+                    Account was successfully verified. Explore the {role}{" "}
+                    dashboard.
+                  </p>
+                  <Link
+                    href={`/${role}`}
+                    className="block rounded-[9px] bg-[var(--hype-pink)] px-3.5 py-2.5 text-center font-bold"
+                  >
+                    Continue to dashboard
+                  </Link>
+                </>
+              ) : (
+                <>
+                  <p className="mb-6 text-sm text-[var(--hype-muted)]">
+                    Account was successfully verified. Sign in to continue.
+                  </p>
+                  <Link
+                    href="/signin"
+                    className="block rounded-[9px] bg-[var(--hype-pink)] px-3.5 py-2.5 text-center font-bold"
+                  >
+                    Continue to sign in
+                  </Link>
+                </>
+              )}
             </>
           ) : (
             <>
@@ -187,10 +188,15 @@ export default function VerifyEmailPage() {
               <p className="text-sm leading-relaxed text-[var(--hype-muted)]">
                 We&apos;ve sent a 6-digit verification code to{" "}
                 <strong className="text-[var(--hype-text)]">
-                  {details.email}
+                  {email || "your email address"}
                 </strong>
               </p>
-              <form onSubmit={handleSubmit} className="mt-8 space-y-6">
+              <form
+                onSubmit={handleSubmit(onSubmit)}
+                className="mt-8 space-y-6"
+              >
+                <input type="hidden" {...register("email")} />
+                <input type="hidden" {...register("otp")} />
                 {error && (
                   <p
                     role="alert"
@@ -216,17 +222,31 @@ export default function VerifyEmailPage() {
                       onChange={(event) =>
                         updateDigit(event.target.value, index)
                       }
+                      aria-invalid={Boolean(errors.otp)}
+                      aria-describedby={
+                        errors.otp ? "signin-otp-error" : undefined
+                      }
                       onFocus={(event) => event.target.select()}
                       onKeyDown={(event) => handleKeyDown(event, index)}
                       onPaste={(event) => handlePaste(event, index)}
                     />
                   ))}
                 </div>
+                {errors.otp && (
+                  <p
+                    id="signin-otp-error"
+                    role="alert"
+                    className="mt-1 text-xs text-red-500"
+                  >
+                    {errors.otp.message}
+                  </p>
+                )}
                 <button
                   type="submit"
+                  disabled={isSubmitting}
                   className="w-full rounded-[9px] bg-[var(--hype-pink)] px-3.5 py-2.5 font-bold transition duration-200 hover:-translate-y-px hover:shadow-[0_8px_26px_color-mix(in_srgb,var(--hype-pink)_18%,transparent)]"
                 >
-                  Verify code
+                  {isSubmitting ? "Verifying..." : "Verify code"}
                 </button>
               </form>
               <p className="mt-8 text-sm text-[var(--hype-muted)]">
@@ -235,6 +255,10 @@ export default function VerifyEmailPage() {
                   type="button"
                   onClick={() => {
                     setOtp(Array(6).fill(""));
+                    setValue("otp", "", {
+                      shouldDirty: true,
+                      shouldValidate: true,
+                    });
                     setError("");
                     setMessage("Demo code: 123456.");
                     inputs.current[0]?.focus();
