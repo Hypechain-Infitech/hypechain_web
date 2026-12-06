@@ -6,9 +6,9 @@ export const financeSummary = [
 ];
 
 export const campaignBudgets = [
-  { id: "everyday-rituals", name: "Everyday Rituals", spent: 8400, total: 12000 },
-  { id: "move-together", name: "Move Together", spent: 7200, total: 10000 },
-  { id: "at-home-with-aster", name: "At Home with Aster", spent: 4400, total: 8000 },
+  { id: "everyday-rituals", name: "Everyday Rituals", spent: 8400, total: 12000, fundedEth: 0 },
+  { id: "move-together", name: "Move Together", spent: 7200, total: 10000, fundedEth: 0 },
+  { id: "at-home-with-aster", name: "At Home with Aster", spent: 4400, total: 8000, fundedEth: 0 },
 ];
 
 export const financeTransactions = [

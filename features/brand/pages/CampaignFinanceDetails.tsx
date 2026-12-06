@@ -4,6 +4,7 @@ import {
   ArrowUpRight,
   ReceiptText,
   WalletCards,
+  Zap,
 } from "lucide-react";
 import {
   campaignBudgets,
@@ -26,11 +27,7 @@ export default function CampaignFinanceDetails({
   const transactions = financeTransactions.filter(
     (item) => item.campaignId === campaign.id,
   );
-  const remaining = campaign.total - campaign.spent;
-  const percent =
-    campaign.total > 0
-      ? Math.round((campaign.spent / campaign.total) * 100)
-      : 0;
+  const budget = { total: "1.5 ETH", funded: `${campaign.fundedEth} ETH`, paid: "0.1850 ETH", available: "0.0000 ETH", fundedPercent: Math.round((campaign.fundedEth / 1.5) * 100), spentPercent: 12 };
 
   return (
     <div className="min-h-[calc(100vh-72px)] bg-[var(--hype-bg)] px-5 pb-20 pt-8 text-[var(--hype-text)] md:px-9">
@@ -57,33 +54,38 @@ export default function CampaignFinanceDetails({
           </div>
         </header>
 
-        <div className="mt-9 grid gap-4 sm:grid-cols-3">
+        <div className="mt-9 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {[
             {
               label: "Total budget",
-              value: campaign.total,
+              value: budget.total,
               note: "Allocated to this campaign",
             },
             {
-              label: "Budget spent",
-              value: campaign.spent,
-              note: `${percent}% of total budget`,
+              label: "Escrowed (Funded)",
+              value: budget.funded,
+              note: `${budget.fundedPercent}% of total budget`,
             },
             {
-              label: "Remaining budget",
-              value: remaining,
-              note: "Total budget minus spend",
+              label: "Paid Out",
+              value: budget.paid,
+              note: `${budget.spentPercent}% of total budget`,
+            },
+            {
+              label: "Available to Pay Out",
+              value: budget.available,
+              note: "Available in escrow",
             },
           ].map((item) => (
             <section
               key={item.label}
-              className="rounded-xl border border-[var(--hype-line)] bg-[var(--hype-surface)] p-6"
+              className="rounded-xl border border-[var(--hype-line)] bg-[var(--hype-surface)] p-5"
             >
               <h2 className="text-sm font-medium text-[var(--hype-muted)]">
                 {item.label}
               </h2>
               <p className="mt-4 text-[30px] font-semibold tracking-tight sm:text-[32px]">
-                {money(item.value)}
+                {item.value}
               </p>
               <p className="mt-2 text-xs text-[var(--hype-muted)]">
                 {item.note}
@@ -103,31 +105,31 @@ export default function CampaignFinanceDetails({
                   </p>
                 </div>
                 <span className="rounded-full bg-[var(--hype-soft)] px-3 py-1.5 text-xs font-semibold text-[var(--hype-pink2)]">
-                  {percent}% used
+                  {budget.spentPercent}% spent
                 </span>
               </div>
               <div
                 role="progressbar"
                 aria-label={`${campaign.name} budget spent`}
                 aria-valuemin={0}
-                aria-valuemax={campaign.total}
-                aria-valuenow={campaign.spent}
-                aria-valuetext={`${money(campaign.spent)} of ${money(campaign.total)} spent`}
+                aria-valuemax={100}
+                aria-valuenow={budget.spentPercent}
+                aria-valuetext={`${budget.spentPercent}% spent`}
                 className="mt-8 h-2.5 overflow-hidden rounded-full bg-[var(--hype-surface2)]"
               >
                 <div
                   className="h-full rounded-full bg-[var(--hype-pink)]"
-                  style={{ width: `${Math.min(percent, 100)}%` }}
+                  style={{ width: `${budget.spentPercent}%` }}
                 />
               </div>
               <div className="mt-4 flex flex-wrap justify-between gap-3 text-sm">
                 <p>
-                  <span className="font-semibold">{money(campaign.spent)}</span>{" "}
-                  <span className="text-[var(--hype-muted)]">spent</span>
+                  <span className="text-[var(--hype-muted)]">Funded</span>{" "}
+                  <span className="font-semibold">{budget.fundedPercent}%</span>
                 </p>
                 <p>
-                  <span className="font-semibold">{money(remaining)}</span>{" "}
-                  <span className="text-[var(--hype-muted)]">remaining</span>
+                  <span className="text-[var(--hype-muted)]">Spent</span>{" "}
+                  <span className="font-semibold">{budget.spentPercent}%</span>
                 </p>
               </div>
             </section>
@@ -193,8 +195,7 @@ export default function CampaignFinanceDetails({
                             </span>
                           </td>
                           <td className="px-6 py-5 text-right font-medium tabular-nums">
-                            {item.amount < 0 ? "−" : "+"}
-                            {money(Math.abs(item.amount))}
+                            {item.id === "maya" ? "0.1850 ETH" : `${item.amount < 0 ? "−" : "+"}${money(Math.abs(item.amount))}`}
                           </td>
                         </tr>
                       ))}
@@ -222,14 +223,31 @@ export default function CampaignFinanceDetails({
               </p>
             </section>
           </div>
+          <div className="space-y-6">
+          {campaign.fundedEth === 0 && <section className="rounded-xl border border-[var(--hype-line)] bg-[var(--hype-surface)] p-6">
+            <h2 className="text-xl font-semibold">Fund Campaign</h2>
+            <p className="mt-5 rounded-lg border border-[var(--hype-line)] bg-[var(--hype-soft)] p-4 text-sm leading-6 text-[var(--hype-muted)]">
+              Funds are deposited into the HypeChain Escrow contract on Base L2 and released to creators on your approval.
+            </p>
+            <div className="mt-5 grid grid-cols-2 gap-1 rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface2)] p-1 text-center text-[11px] font-semibold">
+              <span className="rounded-md bg-[var(--hype-pink)] px-2 py-3 text-white">BASE L2 (CRYPTO)</span>
+              <span className="px-2 py-3 text-[var(--hype-muted)]">CARD / M-PESA / BANK</span>
+            </div>
+            <p className="mt-5 text-sm leading-6 text-[var(--hype-muted)]">1.5000 ETH remaining to fully fund this campaign&apos;s budget.</p>
+            <label htmlFor="deposit-amount" className="mt-5 block text-xs font-semibold uppercase tracking-wide text-[var(--hype-muted)]">Amount to deposit (ETH)</label>
+            <input id="deposit-amount" type="number" min="0" step="any" placeholder="0.00" className="mt-2 w-full rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface2)] px-4 py-3 text-sm outline-none focus:border-[var(--hype-pink)]" />
+            <label htmlFor="deposit-hash" className="mt-5 block text-xs font-semibold uppercase tracking-wide text-[var(--hype-muted)]">TX hash (optional — auto via MetaMask)</label>
+            <input id="deposit-hash" type="text" placeholder="0x... (leave blank to use MetaMask)" className="mt-2 w-full rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface2)] px-4 py-3 text-sm outline-none focus:border-[var(--hype-pink)]" />
+            <button type="button" disabled className="mt-5 flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-lg bg-[var(--hype-pink)] px-4 py-3 text-sm font-semibold text-white opacity-50"><Zap size={16} aria-hidden="true" /> Deposit to Escrow</button>
+            <p className="mt-3 text-xs leading-5 text-[var(--hype-muted)]">Funding is not connected in this preview. No deposit will be made.</p>
+          </section>}
           <aside className="rounded-xl border border-[var(--hype-line)] bg-[var(--hype-surface)] p-6">
             <div className="flex size-10 items-center justify-center rounded-lg bg-[var(--hype-soft)] text-[var(--hype-pink2)]">
               <WalletCards size={20} aria-hidden="true" />
             </div>
             <h2 className="mt-5 text-base font-semibold">About this budget</h2>
             <p className="mt-3 text-sm leading-6 text-[var(--hype-muted)]">
-              Your remaining budget is the difference between the campaign
-              allocation and its recorded spend.
+              The available payout amount reflects funds currently held in escrow.
             </p>
             <Link
               href="/brand/finances"
@@ -238,6 +256,7 @@ export default function CampaignFinanceDetails({
               View all finances <ArrowUpRight size={15} aria-hidden="true" />
             </Link>
           </aside>
+          </div>
         </div>
         <p className="mt-6 text-xs text-[var(--hype-muted)]">
           Sample finance data for preview only.

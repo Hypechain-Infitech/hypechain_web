@@ -10,12 +10,13 @@ import {
 } from "@/features/brand/data/finances";
 
 const filters = ["All transactions", "Payments", "Deposits"] as const;
-const money = (amount: number) =>
-  new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-    maximumFractionDigits: 0,
-  }).format(amount);
+// ETH amounts are only shown where an ETH sample is available; USD samples
+// cannot be converted without an exchange rate and transaction timestamp.
+const transactionEth: Record<string, number> = { maya: -0.185 };
+const campaignEth: Record<string, { spent: number; total: number }> = {
+  "everyday-rituals": { spent: 0.185, total: 1.5 },
+};
+const eth = (amount: number) => `${amount.toFixed(4)} ETH`;
 
 export default function FinancesPage() {
   const [filter, setFilter] =
@@ -24,13 +25,13 @@ export default function FinancesPage() {
     (item) => filter === "All transactions" || item.type === filter,
   );
   const csv = [
-    ["Transaction", "Campaign", "Date", "Status", "Amount (USD)"],
+    ["Transaction", "Campaign", "Date", "Status", "Amount (ETH)"],
     ...financeTransactions.map((item) => [
       item.transaction,
       item.campaign,
       item.date,
       item.status,
-      String(item.amount),
+      String(transactionEth[item.id] ?? 0),
     ]),
   ]
     .map((row) =>
@@ -44,7 +45,7 @@ export default function FinancesPage() {
         <header className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <p className="text-[10px] font-bold uppercase text-[var(--hype-pink2)]">
-              Every dollar, accounted for
+              Every transaction, accounted for
             </p>
             <h1 className="mt-3 text-[30px] font-semibold leading-tight tracking-[-0.02em]">
               Finances
@@ -55,19 +56,19 @@ export default function FinancesPage() {
           </div>
           <Link
             href="/brand/finances/add-funds"
-            className="rounded-lg w-full bg-[var(--hype-pink)] px-10 py-3 text-[13px] font-semibold text-white hover:bg-[var(--hype-pink2)]"
+            className="w-full rounded-lg bg-[var(--hype-pink)] px-10 py-3 text-center text-[13px] font-semibold text-white hover:bg-[var(--hype-pink2)] sm:w-auto"
           >
             + Add funds
           </Link>
         </header>
         <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
-          <span className="rounded-lg w-full border border-[var(--hype-line)] bg-[var(--hype-surface)] px-8 py-3 text-[13px] font-semibold text-[var(--hype-muted)]">
+          <span className="w-full rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] px-8 py-3 text-[13px] font-semibold text-[var(--hype-muted)] sm:w-auto">
             This month
           </span>
           <a
             href={`data:text/csv;charset=utf-8,${encodeURIComponent(csv)}`}
             download="brand-transactions-preview.csv"
-            className="rounded-lg w-full border border-[var(--hype-line)] bg-[var(--hype-surface)] px-8 py-3 text-[13px] font-semibold text-[var(--hype-muted)] hover:border-[var(--hype-pink)]"
+            className="w-full rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] px-8 py-3 text-center text-[13px] font-semibold text-[var(--hype-muted)] hover:border-[var(--hype-pink)] sm:w-auto"
           >
             Download statement
           </a>
@@ -82,7 +83,7 @@ export default function FinancesPage() {
                 {item.label}
               </h2>
               <p className="mt-3 text-[30px] font-semibold leading-tight">
-                {item.value}
+                0.00 ETH
               </p>
               <p className="mt-3 text-[11px] text-[var(--hype-green)]">
                 {item.note}
@@ -104,7 +105,7 @@ export default function FinancesPage() {
                   <div className="flex items-center justify-between gap-3 text-xs">
                     <span className="font-medium">{item.name}</span>
                     <span className="flex items-center gap-3 text-[var(--hype-muted)]">
-                      {money(item.spent)} / {money(item.total)}{" "}
+                      {campaignEth[item.id] ? `${eth(campaignEth[item.id].spent)} / ${eth(campaignEth[item.id].total)}` : "0.00 ETH / 0.00 ETH"}{" "}
                       <Eye
                         aria-hidden="true"
                         size={16}
@@ -112,34 +113,34 @@ export default function FinancesPage() {
                       />
                     </span>
                   </div>
-                  <div
+                  {campaignEth[item.id] && <div
                     role="progressbar"
                     aria-label={`${item.name} budget spent`}
                     aria-valuemin={0}
-                    aria-valuemax={item.total}
-                    aria-valuenow={item.spent}
+                    aria-valuemax={campaignEth[item.id].total}
+                    aria-valuenow={campaignEth[item.id].spent}
                     className="mt-2 h-1.5 overflow-hidden rounded-full bg-[var(--hype-soft)]"
                   >
                     <div
                       className="h-full rounded-full bg-[var(--hype-pink)]"
-                      style={{ width: `${(item.spent / item.total) * 100}%` }}
+                      style={{ width: `${(campaignEth[item.id].spent / campaignEth[item.id].total) * 100}%` }}
                     />
-                  </div>
+                  </div>}
                 </Link>
               ))}
             </div>
           </section>
           <section className="rounded-xl bg-[var(--hype-soft)] p-6">
             <h2 className="text-base font-semibold">Upcoming payments</h2>
-            <p className="mt-4 text-[30px] font-semibold">$2,450</p>
-            <p className="mt-2 text-xs">3 creator payments · Due this week</p>
+            <p className="mt-4 text-[30px] font-semibold">0.00 ETH</p>
+            <p className="mt-2 text-xs">Upcoming creator payments</p>
             <p className="mt-4 text-xs text-[var(--hype-muted)]">
-              Funds are reserved in your balance.
+              Payment details are not connected.
             </p>
             <button
               type="button"
               disabled
-              className="mt-4 w-full cursor-not-allowed rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] px-5 py-3 text-[13px] font-semibold text-[var(--hype-muted)] opacity-60"
+              className="mt-4 w-full cursor-not-allowed rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] px-5 py-3 text-[13px] font-semibold text-[var(--hype-muted)] opacity-60 sm:w-auto"
             >
               Review payments
             </button>
@@ -176,7 +177,7 @@ export default function FinancesPage() {
                 <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
                   <div><dt className="text-[var(--hype-muted)]">Campaign</dt><dd className="mt-1">{item.campaignId ? <Link href={`/brand/finances/campaign/${item.campaignId}`} className="underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--hype-pink)]">{item.campaign}</Link> : item.campaign}</dd></div>
                   <div><dt className="text-[var(--hype-muted)]">Date</dt><dd className="mt-1">{item.date}</dd></div>
-                  <div><dt className="text-[var(--hype-muted)]">Amount</dt><dd className="mt-1 text-[var(--hype-green)]">{item.amount > 0 ? "+" : "-"}{money(Math.abs(item.amount))}</dd></div>
+                  <div><dt className="text-[var(--hype-muted)]">Amount</dt><dd className="mt-1 text-[var(--hype-green)]">{transactionEth[item.id] === undefined ? "0.00 ETH" : `${transactionEth[item.id] < 0 ? "−" : "+"}${eth(Math.abs(transactionEth[item.id]))}`}</dd></div>
                 </dl>
                 <Link href={`/brand/finances/transaction/${item.id}`} aria-label={`View details for ${item.transaction}`} className="mt-4 block w-full rounded-lg border border-[var(--hype-line)] px-3 py-2 text-center text-sm font-medium text-[var(--hype-pink2)] hover:border-[var(--hype-pink)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--hype-pink)]">View details</Link>
               </article>
@@ -236,8 +237,7 @@ export default function FinancesPage() {
                       {item.status}
                     </td>
                     <td className="px-5 py-5 text-[var(--hype-green)]">
-                      {item.amount > 0 ? "+" : "-"}
-                      {money(Math.abs(item.amount))}
+                      {transactionEth[item.id] === undefined ? "0.00 ETH" : `${transactionEth[item.id] < 0 ? "−" : "+"}${eth(Math.abs(transactionEth[item.id]))}`}
                     </td>
                     <td className="sticky right-0 bg-[var(--hype-surface)] px-5 py-5">
                       <Link

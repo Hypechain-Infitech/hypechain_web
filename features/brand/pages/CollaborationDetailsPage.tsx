@@ -68,10 +68,29 @@ export default function CollaborationDetailsPage({
           ))}
         </nav>
         {tab === "Overview" && (
-          <CollaboratorOverview
-            collaboration={collaboration}
-            onConversation={() => setTab("Conversation")}
-          />
+          <>
+            <div className="mt-6 grid grid-cols-2 gap-4 xl:grid-cols-4">
+              {[
+                { label: "Budget", value: "1.5 ETH" },
+                { label: "Per Creator", value: "0.185 ETH" },
+                { label: "Creators Hired", value: "1 / 10" },
+                { label: "Total Paid Out", value: "0.1850 ETH" },
+              ].map((item) => (
+                <section
+                  key={item.label}
+                  className="rounded-xl border border-[var(--hype-line)] bg-[var(--hype-surface)] p-5"
+                >
+                  <h2 className="text-sm text-[var(--hype-muted)]">
+                    {item.label}
+                  </h2>
+                  <p className="mt-3 text-xl font-semibold sm:text-2xl">
+                    {item.value}
+                  </p>
+                </section>
+              ))}
+            </div>
+            <CollaboratorOverview collaboration={collaboration} />
+          </>
         )}
         {tab === "Brief" && <CollaboratorBrief collaboration={collaboration} />}
         {tab === "Deliverables" && (
