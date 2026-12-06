@@ -1,6 +1,10 @@
 export type StudioStatus = "Awaiting review" | "Changes requested" | "Approved";
-export type StudioMedia = { type: "video" | "image" | "carousel"; urls: string[] };
-export type StudioVersion = { media?: StudioMedia;
+export type StudioMedia = {
+  type: "video" | "image" | "carousel";
+  urls: string[];
+};
+export type StudioVersion = {
+  media?: StudioMedia;
   version: string;
   submitted: string;
   status: StudioStatus;
@@ -8,7 +12,8 @@ export type StudioVersion = { media?: StudioMedia;
   checklist?: string[];
   duration?: string;
 };
-export type StudioSubmission = { media?: StudioMedia;
+export type StudioSubmission = {
+  media?: StudioMedia;
   id: string;
   creator: string;
   image: string;
@@ -77,8 +82,29 @@ export const studioSubmissions: StudioSubmission[] = [
     ],
   },
   {
+    id: "maya-morning-glow-approved",
+    media: { type: "video", urls: ["/video/example.mp4"] },
+    creator: "Maya Chen",
+    image: "/creators/maya.png",
+    campaign: "Food Campaign",
+    title: "Morning glow routine",
+    format: "Instagram Reel",
+    version: "Version 5",
+    submitted: "Dec 5, 2026",
+    status: "Approved",
+    note: "Approved for publication.",
+    checklist: [
+      "Product visible in first 5 seconds",
+      "Key message included",
+      "Partnership disclosure added",
+    ],
+  },
+  {
     id: "maya-evening-ritual",
-    media: { type: "carousel", urls: ["/video/pic.jpg", "/video/pic2.jpg", "/video/pic3.jpg"] },
+    media: {
+      type: "carousel",
+      urls: ["/video/pic.jpg", "/video/pic2.jpg", "/video/pic3.jpg"],
+    },
     creator: "Maya Chen",
     image: "/creators/maya.png",
     campaign: "Everyday Rituals",
@@ -91,7 +117,10 @@ export const studioSubmissions: StudioSubmission[] = [
   },
   {
     id: "jasmine-skincare",
-    media: { type: "carousel", urls: ["/video/pic.jpg", "/video/pic2.jpg", "/video/pic3.jpg"] },
+    media: {
+      type: "carousel",
+      urls: ["/video/pic.jpg", "/video/pic2.jpg", "/video/pic3.jpg"],
+    },
     creator: "Jasmine Brooks",
     image: "/creators/jasmine.png",
     campaign: "Everyday Rituals",
@@ -148,6 +177,19 @@ export const studioSubmissions: StudioSubmission[] = [
     version: "Version 1",
     submitted: "Nov 8, 2026",
     status: "Approved",
+  },
+  {
+    id: "alex-cooldown",
+    media: { type: "video", urls: ["/video/example.mp4"] },
+    creator: "Alex Morgan",
+    image: "/creators/alex.png",
+    campaign: "Move Together",
+    title: "Post-workout cooldown",
+    format: "Instagram Reel",
+    version: "Version 1",
+    submitted: "Dec 4, 2026",
+    status: "Approved",
+    note: "Approved for publication.",
   },
 ];
 export const studioStatuses: StudioStatus[] = [
