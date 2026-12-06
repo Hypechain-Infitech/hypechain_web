@@ -1,7 +1,5 @@
 "use client";
 
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
 import { useState } from "react";
 import { creatorProfile } from "../data/profile";
 import SettingsHeader from "./SettingsHeader";
@@ -10,8 +8,10 @@ type Section = "notifications" | "security";
 
 export default function CreatorSettingsDetail({
   section,
+  workspace = "creator",
 }: {
   section: Section;
+  workspace?: "creator" | "brand";
 }) {
   const [securityNotice, setSecurityNotice] = useState("");
   const [deleteNotice, setDeleteNotice] = useState("");
@@ -22,24 +22,7 @@ export default function CreatorSettingsDetail({
 
   return (
     <div className="mx-auto w-full max-w-[1200px] p-5 text-[var(--hype-text)] md:p-8">
-      {section === "security" ? (
-        <SettingsHeader current="security" />
-      ) : (
-        <>
-          <Link
-            href="/creator/settings"
-            className="mb-5 inline-flex items-center gap-2 text-sm text-[var(--hype-pink2)] hover:underline"
-          >
-            <ArrowLeft size={16} /> Back to settings
-          </Link>
-          <p className="mb-3 text-xs font-bold uppercase tracking-wide text-[var(--hype-pink2)]">
-            Creator workspace / Settings
-          </p>
-          <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">
-            Notification settings
-          </h1>
-        </>
-      )}
+      <SettingsHeader current={section} workspace={workspace} />
       {section === "notifications" && (
         <div className="mt-6 max-w-2xl">
           <p className="text-sm text-[var(--hype-muted)]">
@@ -48,7 +31,7 @@ export default function CreatorSettingsDetail({
           <div className="mt-6 divide-y divide-[var(--hype-line)] border-y border-[var(--hype-line)]">
             {[
               "Campaign updates",
-              "Invitations and offers",
+              workspace === "brand" ? "Applications and creator activity" : "Invitations and offers",
               "Payment updates",
             ].map((item) => (
               <label
@@ -78,7 +61,9 @@ export default function CreatorSettingsDetail({
           </p>
           <div className="mt-6 flex items-center justify-between gap-4 border-y border-[var(--hype-line)] py-4 text-sm">
             <span>Two-factor authentication</span>
-            {creatorProfile.two_factor_confirmed_at ? (
+            {workspace === "brand" ? (
+              <span className="text-[var(--hype-muted)]">Status unavailable</span>
+            ) : creatorProfile.two_factor_confirmed_at ? (
               <span className="text-[var(--hype-muted)]">Enabled</span>
             ) : (
               <button
