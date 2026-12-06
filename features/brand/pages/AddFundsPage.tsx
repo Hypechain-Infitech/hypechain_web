@@ -2,39 +2,88 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { financeSummary } from "@/features/brand/data/finances";
+import { ArrowLeftRight, Building2, CreditCard, Landmark, Repeat2, Smartphone, SmartphoneNfc, Wallet } from "lucide-react";
 
-const presets = [500, 1000, 2500, 5000];
+export const depositMethods = [
+  { value: "crypto", label: "Base L2 (Crypto ETH)", icon: Wallet },
+  { value: "transak", label: "Debit Card / Apple Pay", icon: CreditCard },
+  { value: "onramper", label: "Onramper", icon: ArrowLeftRight },
+  { value: "celo", label: "Celo Ramp (Kotani Pay)", icon: Smartphone },
+];
+
+export const withdrawalMethods = [
+  { value: "crypto", label: "Base L2 (Crypto ETH)", icon: Wallet },
+  { value: "mpesa", label: "M-Pesa", icon: Smartphone },
+  { value: "bank", label: "Bank Transfer", icon: Landmark },
+  { value: "stripe", label: "Stripe", icon: CreditCard },
+  { value: "paystack", label: "Paystack", icon: Building2 },
+  { value: "transak", label: "Transak", icon: ArrowLeftRight },
+  { value: "onramper", label: "Onramper", icon: Repeat2 },
+  { value: "celo", label: "Celo / Kotani Pay", icon: SmartphoneNfc },
+];
+
+type Action = "deposit" | "withdraw";
 
 export default function AddFundsPage() {
+  const [action, setAction] = useState<Action>("deposit");
   const [amount, setAmount] = useState("");
-  const balance = financeSummary.find((item) => item.label === "Available balance");
+  const [method, setMethod] = useState("crypto");
+  const methods = action === "deposit" ? depositMethods : withdrawalMethods;
+
+  function changeAction(next: Action) {
+    setAction(next);
+    setMethod("crypto");
+    setAmount("");
+  }
 
   return (
     <div className="min-h-[calc(100vh-72px)] bg-[var(--hype-bg)] px-5 pb-20 pt-9 text-[var(--hype-text)] md:px-9">
       <div className="mx-auto max-w-[1400px]">
         <header className="flex flex-wrap items-start justify-between gap-4">
-          <div><p className="text-[10px] font-bold uppercase text-[var(--hype-pink2)]">Finances</p><h1 className="mt-3 text-[30px] font-semibold leading-tight tracking-[-0.02em]">Add funds to your wallet.</h1><p className="mt-3 text-sm text-[var(--hype-muted)]">Keep your campaigns and creator payments moving.</p></div>
-          <Link href="/brand/finances" className="rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] px-4 py-3 text-sm font-semibold text-[var(--hype-muted)] hover:border-[var(--hype-pink)]">Back to finances</Link>
+          <div>
+            <p className="text-[10px] font-bold uppercase text-[var(--hype-pink2)]">Finances</p>
+            <h1 className="mt-3 text-[30px] font-semibold leading-tight tracking-[-0.02em]">Manage your funds.</h1>
+            <p className="mt-3 text-sm text-[var(--hype-muted)]">Deposit or withdraw funds from your wallet.</p>
+          </div>
+          <Link href="/brand/finances" className="w-full rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] px-4 py-3 text-center text-sm font-semibold text-[var(--hype-muted)] hover:border-[var(--hype-pink)] sm:w-auto">Back to finances</Link>
         </header>
 
         <div className="mt-10 grid items-start gap-6 lg:grid-cols-[2fr_1fr]">
           <section className="rounded-xl border border-[var(--hype-line)] bg-[var(--hype-surface)] p-6">
-            <h2 className="text-xl font-semibold">Choose an amount</h2>
-            <p className="mt-3 text-[13px] leading-5 text-[var(--hype-muted)]">Select or enter the amount you would like to add in USD.</p>
-            <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4">{presets.map((preset) => <button key={preset} type="button" aria-pressed={amount === String(preset)} onClick={() => setAmount(String(preset))} className={`rounded-lg border px-4 py-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--hype-pink)] ${amount === String(preset) ? "border-[var(--hype-pink)] bg-[var(--hype-soft)] text-[var(--hype-pink2)]" : "border-[var(--hype-line)] text-[var(--hype-muted)] hover:border-[var(--hype-pink)]"}`}>${preset.toLocaleString("en-US")}</button>)}</div>
-            <label htmlFor="funding-amount" className="mt-8 block text-xs font-medium">Amount (USD)</label>
-            <input id="funding-amount" type="number" min="0.01" step="0.01" inputMode="decimal" value={amount} onChange={(event) => setAmount(event.target.value)} placeholder="Enter an amount" className="mt-2 w-full rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] px-3 py-3.5 text-sm text-[var(--hype-text)] placeholder:text-[var(--hype-muted)]" />
-            <h3 className="mt-9 text-base font-semibold">Payment method</h3>
-            <p className="mt-3 text-[13px] leading-5 text-[var(--hype-muted)]">Payment methods will be available when funding is connected.</p>
-            <button type="button" disabled className="mt-8 cursor-not-allowed rounded-lg bg-[var(--hype-pink)] px-10 py-3 text-[13px] font-semibold text-white opacity-50">Continue to payment</button>
-            <p className="mt-3 text-xs text-[var(--hype-muted)]">Adding funds is not available in this preview.</p>
+            <div className="grid grid-cols-2 gap-2 rounded-lg bg-[var(--hype-surface2)] p-1" aria-label="Choose transaction type">
+              {(["deposit", "withdraw"] as const).map((item) => (
+                <button key={item} type="button" aria-pressed={action === item} onClick={() => changeAction(item)} className={`rounded-md px-4 py-3 text-sm font-semibold ${action === item ? "bg-[var(--hype-pink)] text-white" : "text-[var(--hype-muted)] hover:text-[var(--hype-text)]"}`}>
+                  {item === "deposit" ? "Add Funds" : "Withdraw"}
+                </button>
+              ))}
+            </div>
+
+            <label htmlFor="funds-method" className="mt-8 block text-xs font-bold uppercase tracking-wide text-[var(--hype-muted)]">{action === "deposit" ? "Deposit method" : "Withdrawal method"}</label>
+            <select id="funds-method" value={method} onChange={(event) => setMethod(event.target.value)} className="mt-2 w-full rounded-xl border border-[var(--hype-line)] bg-[var(--hype-surface2)] px-4 py-4 text-sm font-semibold outline-none focus:border-[var(--hype-pink)]">
+              {methods.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
+            </select>
+            <label htmlFor="funds-amount" className="mt-8 block text-xs font-bold uppercase tracking-wide text-[var(--hype-muted)]">Amount (ETH)</label>
+            <div className="relative mt-2">
+              <input id="funds-amount" type="number" min="0" step="any" inputMode="decimal" value={amount} onChange={(event) => setAmount(event.target.value)} placeholder="0.00" className="w-full rounded-xl border border-[var(--hype-line)] bg-[var(--hype-surface2)] px-4 py-4 pr-16 text-lg font-semibold outline-none focus:border-[var(--hype-pink)]" />
+              <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-[var(--hype-muted)]">ETH</span>
+            </div>
+            {method === "crypto" && <>
+              <label htmlFor="funds-wallet" className="mt-8 block text-xs font-bold uppercase tracking-wide text-[var(--hype-muted)]">{action === "deposit" ? "Connected wallet" : "Wallet to send from"}</label>
+              <input id="funds-wallet" type="text" disabled placeholder="0x..." className="mt-2 w-full rounded-xl border border-[var(--hype-line)] bg-[var(--hype-surface2)] px-4 py-4 text-sm text-[var(--hype-muted)]" />
+            </>}
+            {action === "withdraw" && <>
+              <label htmlFor="funds-pin" className="mt-8 block text-xs font-bold uppercase tracking-wide text-[var(--hype-muted)]">Withdrawal PIN</label>
+              <input id="funds-pin" type="password" disabled placeholder="Your withdrawal PIN" className="mt-2 w-full rounded-xl border border-[var(--hype-line)] bg-[var(--hype-surface2)] px-4 py-4 text-sm text-[var(--hype-muted)]" />
+              <p className="mt-3 text-xs leading-5 text-[var(--hype-muted)]">Withdrawal PIN setup is not connected. <Link href="/brand/finances/setup" className="text-[var(--hype-pink2)] hover:underline">View finance setup</Link></p>
+            </>}
+            <button type="button" disabled className="mt-8 w-full cursor-not-allowed rounded-xl bg-[var(--hype-pink)] px-8 py-4 text-sm font-semibold text-white opacity-50">{action === "deposit" ? "Deposit Funds" : "Withdraw Funds"}</button>
+            <p className="mt-4 text-center text-xs leading-5 text-[var(--hype-muted)]">Payment providers and wallets are not connected in this preview. No funds will be transferred.</p>
           </section>
           <aside className="rounded-xl border border-[var(--hype-line)] bg-[var(--hype-surface)] p-6">
             <h2 className="text-xl font-semibold">Wallet overview</h2>
             <p className="mt-7 text-xs text-[var(--hype-muted)]">Available balance · Sample</p>
-            <p className="mt-2 text-[30px] font-semibold">{balance?.value ?? "Unavailable"}</p>
-            <p className="mt-7 text-[13px] leading-5 text-[var(--hype-muted)]">Your wallet balance supports campaign budgets and creator payments.</p>
+            <p className="mt-2 text-[30px] font-semibold">0.00 ETH</p>
+            <p className="mt-7 text-sm leading-6 text-[var(--hype-muted)]">Your wallet balance supports campaign budgets and creator payments.</p>
           </aside>
         </div>
       </div>

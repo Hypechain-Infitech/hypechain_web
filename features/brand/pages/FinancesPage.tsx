@@ -54,12 +54,20 @@ export default function FinancesPage() {
               Stay on top of budgets, creator payments and transactions.
             </p>
           </div>
+          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+          <Link
+            href="/brand/finances/setup"
+            className="w-full rounded-lg border border-[var(--hype-pink)] bg-[var(--hype-surface)] px-6 py-3 text-center text-[13px] font-semibold text-[var(--hype-pink2)] hover:bg-[var(--hype-soft)] sm:w-auto"
+          >
+            Manage finance
+          </Link>
           <Link
             href="/brand/finances/add-funds"
             className="w-full rounded-lg bg-[var(--hype-pink)] px-10 py-3 text-center text-[13px] font-semibold text-white hover:bg-[var(--hype-pink2)] sm:w-auto"
           >
-            + Add funds
+            + Deposit/Withdraw funds
           </Link>
+          </div>
         </header>
         <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
           <span className="w-full rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] px-8 py-3 text-[13px] font-semibold text-[var(--hype-muted)] sm:w-auto">
