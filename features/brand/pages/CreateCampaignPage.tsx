@@ -2,17 +2,20 @@
 
 import { useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import type { Campaign } from "../types/campaigns";
 
 const input = "mt-2 w-full rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface2)] px-3 py-3 text-sm text-[var(--hype-text)] outline-none focus:border-[var(--hype-pink)] disabled:cursor-not-allowed disabled:text-[var(--hype-muted)]";
 const label = "block text-sm font-medium";
 const hint = "mt-2 text-xs leading-5 text-[var(--hype-muted)]";
 const steps = ["Campaign basics", "Creator criteria", "Deliverables", "Budget & timeline", "Review & launch"];
+const platforms = ["Instagram", "Facebook", "YouTube", "TikTok", "Twitter"] as const;
 const emptyDeliverable = { title: "", description: "", quantity: 1, platform: "", required: true };
 
 export default function CreateCampaignPage() {
   const [step, setStep] = useState(0);
   const [objectives, setObjectives] = useState("");
+  const [selectedPlatforms, setSelectedPlatforms] = useState<string[]>([]);
   const [deliverables, setDeliverables] = useState<(typeof emptyDeliverable)[]>([]);
   const [deliverable, setDeliverable] = useState(emptyDeliverable);
   const [editingDeliverable, setEditingDeliverable] = useState<number | null>(null);
@@ -44,7 +47,7 @@ export default function CreateCampaignPage() {
               </div>
             </> : step === 1 ? <>
               <h2 className="text-xl font-semibold">02&nbsp; Creator criteria</h2><p className="mt-1 text-sm text-[var(--hype-muted)]">Describe the creators you want to work with.</p>
-              <div className="mt-7 grid gap-7 sm:grid-cols-2"><label className={`${label} sm:col-span-2`}>Target niche<input className={input} value={form.target_niche ?? ""} onChange={(event) => setForm({ ...form, target_niche: event.target.value })} placeholder="e.g. skincare and wellness" /></label><label className={label}>Number of creators<input type="number" min="0" className={input} value={form.target_influencer_count} onChange={(event) => setForm({ ...form, target_influencer_count: Number(event.target.value) })} /></label><label className={label}>Minimum followers<input type="number" min="0" className={input} value={form.required_followers ?? ""} onChange={(event) => setForm({ ...form, required_followers: event.target.value === "" ? null : Number(event.target.value) })} placeholder="Optional" /></label></div>
+              <div className="mt-7 grid gap-7 sm:grid-cols-2"><fieldset className="sm:col-span-2"><legend className={label}>Platforms</legend><p className={hint}>Select one or more platforms for your campaign.</p><div className="mt-3 flex flex-wrap gap-3">{platforms.map((platform) => <label key={platform} className={`relative grid h-12 w-12 cursor-pointer place-items-center rounded-full border-2 transition-colors ${selectedPlatforms.includes(platform) ? "border-[var(--hype-pink)] bg-[var(--hype-soft)]" : "border-transparent hover:border-[var(--hype-line)]"}`}><input type="checkbox" className="peer sr-only" checked={selectedPlatforms.includes(platform)} onChange={() => setSelectedPlatforms(current => current.includes(platform) ? current.filter(item => item !== platform) : [...current, platform])} /><Image src={`/socials/${platform.toLowerCase()}.svg`} alt="" width={25} height={25} /><span className="sr-only">{platform}</span><span className="pointer-events-none absolute inset-0 rounded-full peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[var(--hype-pink)]" /></label>)}</div></fieldset><label className={`${label} sm:col-span-2`}>Target niche<input className={input} value={form.target_niche ?? ""} onChange={(event) => setForm({ ...form, target_niche: event.target.value })} placeholder="e.g. skincare and wellness" /></label><label className={label}>Number of creators<input type="number" min="0" className={input} value={form.target_influencer_count} onChange={(event) => setForm({ ...form, target_influencer_count: Number(event.target.value) })} /></label><label className={label}>Minimum followers<input type="number" min="0" className={input} value={form.required_followers ?? ""} onChange={(event) => setForm({ ...form, required_followers: event.target.value === "" ? null : Number(event.target.value) })} placeholder="Optional" /></label></div>
             </> : step === 2 ? <>
               <h2 className="text-xl font-semibold">03&nbsp; Deliverables</h2><p className="mt-1 text-sm text-[var(--hype-muted)]">Tell creators what you would like them to produce.</p>
               <label className={`${label} mt-7`}>Campaign objectives<textarea className={`${input} min-h-24 resize-y leading-6`} value={objectives} onChange={(event) => setObjectives(event.target.value)} placeholder="Describe what you want this campaign to achieve." /></label>
@@ -66,7 +69,7 @@ export default function CreateCampaignPage() {
               <div className="mt-7 space-y-6">
                 {[
                   { title: "Campaign basics", fields: [["Campaign name", form.name], ["Category", form.category], ["Description", form.description]] },
-                  { title: "Creator criteria", fields: [["Target niche", form.target_niche], ["Number of creators", String(form.target_influencer_count)], ["Minimum followers", form.required_followers == null ? null : String(form.required_followers)]] },
+                  { title: "Creator criteria", fields: [["Platforms", selectedPlatforms.join(", ")], ["Target niche", form.target_niche], ["Number of creators", String(form.target_influencer_count)], ["Minimum followers", form.required_followers == null ? null : String(form.required_followers)]] },
                   { title: "Objectives & deliverables", fields: [["Objectives", objectives], ["Deliverables", deliverables.map(item => `${item.title} · ${item.quantity} · ${item.platform} · ${item.required ? "Required" : "Optional"}${item.description ? ` — ${item.description}` : ""}`).join("\n")], ["Key message", keyMessage], ["Creative direction", creativeDirection], ["Content restrictions", contentRestrictions]] },
                   { title: "Budget & timeline", fields: [["Budget", `${form.budget_eth} ETH`], ["Payment type", form.payment_type], ["Launch date", form.launch_at], ["End date", form.ends_at], ["Application deadline", form.deadline]] },
                 ].map((section, index) => <section key={section.title} className="rounded-lg border border-[var(--hype-line)] p-5"><div className="flex items-center justify-between gap-4"><h3 className="font-semibold">{section.title}</h3><button type="button" onClick={() => setStep(index)} className="text-sm font-medium text-[var(--hype-pink2)] hover:underline">Edit<span className="sr-only"> {section.title}</span></button></div><dl className="mt-4 grid gap-4 sm:grid-cols-2">{section.fields.map(([name, value]) => <div key={name}><dt className="text-xs text-[var(--hype-muted)]">{name}</dt><dd className="mt-1 break-words text-sm">{value && name && ["Objectives", "Deliverables", "Content restrictions"].includes(name) ? <ul className="space-y-2">{value.split("\n").map((line) => line.trim()).filter(Boolean).map((line, lineIndex) => <li key={lineIndex} className="flex gap-2"><span aria-hidden="true" className="text-[var(--hype-pink2)]">✓</span><span>{line}</span></li>)}</ul> : <span className="whitespace-pre-wrap">{value || "Not provided"}</span>}</dd></div>)}</dl></section>)}
