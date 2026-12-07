@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import DisputesDetailsPage from "@/features/admin/pages/DisputesDetailsPage";
 import { paymentDispute } from "@/features/admin/data/disputes";
 
+export function generateStaticParams() { return [{ id: paymentDispute.reference }]; }
+
 export default async function Page({
   params,
 }: {

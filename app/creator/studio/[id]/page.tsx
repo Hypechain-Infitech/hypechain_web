@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { creatorSubmissions } from "@/features/creator/data/studio";
 import StudioDetails from "@/features/creator/pages/StudioDetails";
 
+export function generateStaticParams() { return creatorSubmissions.map((item) => ({ id: String(item.id) })); }
+
 export default function Page({
   params,
 }: {

@@ -1,13 +1,23 @@
+"use client";
+
 import Link from "next/link";
+import { Suspense, use } from "react";
+import { useSearchParams } from "next/navigation";
 import { notFound } from "next/navigation";
 import { creators, creatorContracts } from "@/features/brand/data/creators";
 import { campaigns } from "@/features/brand/data/campaings";
 import { collaborations } from "@/features/creator/data/collaborations";
 import ManageCreatorPage from "@/features/brand/pages/ManageCreatorPage";
 
-export default async function ManageCreator({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ campaign?: string | string[]; collaboration?: string | string[] }> }) {
-  const { id } = await params;
-  const { campaign: campaignParam, collaboration: collaborationParam } = await searchParams;
+export default function ManageCreator({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = use(params);
+  return <Suspense fallback={<p className="p-8">Loading creator...</p>}><ManageCreatorContent id={id} /></Suspense>;
+}
+
+function ManageCreatorContent({ id }: { id: string }) {
+  const searchParams = useSearchParams();
+  const campaignParam = searchParams.get("campaign") ?? undefined;
+  const collaborationParam = searchParams.get("collaboration") ?? undefined;
   const creator = creators.find((item) => item.id === id);
   const contracts = creatorContracts.filter((item) => item.creatorId === id);
   if (!creator || !contracts.length) notFound();

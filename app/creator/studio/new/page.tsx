@@ -1,6 +1,24 @@
-﻿import NewSubmissionPage from "@/features/creator/pages/NewSubmissionPage";
+"use client";
 
-export default async function Page({ searchParams }: { searchParams: Promise<{ submission?: string | string[] }> }) {
-  const { submission } = await searchParams;
-  return <NewSubmissionPage submissionId={typeof submission === "string" ? submission : undefined} />;
+import { Suspense } from "react";
+import { useSearchParams } from "next/navigation";
+import NewSubmissionPage from "@/features/creator/pages/NewSubmissionPage";
+
+function NewSubmissionContent() {
+  const submissionId = useSearchParams().get("submission") ?? undefined;
+  return <NewSubmissionPage submissionId={submissionId} />;
+}
+
+export default function Page() {
+  return (
+    <Suspense
+      fallback={
+        <p className="p-8 text-sm text-[var(--hype-muted)]">
+          Loading submission...
+        </p>
+      }
+    >
+      <NewSubmissionContent />
+    </Suspense>
+  );
 }

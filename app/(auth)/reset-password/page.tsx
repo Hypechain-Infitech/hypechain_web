@@ -1,27 +1,18 @@
+"use client";
+
 import { Suspense } from "react";
-import ResetPasswordStep from '@/features/authentication/components/ResetPasswordPage';
+import { useSearchParams } from "next/navigation";
+import ResetPasswordStep from "@/features/authentication/components/ResetPasswordPage";
 
-type ResetPasswordRouteProps = {
-  searchParams: Promise<{ email?: string | string[] }>;
-};
-
-async function ResetPasswordRoute({ searchParams }: ResetPasswordRouteProps) {
-  const params = await searchParams;
-  const email = typeof params.email === "string" ? params.email : "";
-
+function ResetPasswordRoute() {
+  const email = useSearchParams().get("email") ?? "";
   return <ResetPasswordStep email={email} />;
 }
 
-export default function ResetPassword(props: ResetPasswordRouteProps) {
+export default function ResetPassword() {
   return (
-    <Suspense
-      fallback={
-        <p className="p-8 text-center text-[var(--hype-muted)]">
-          Loading reset details...
-        </p>
-      }
-    >
-      <ResetPasswordRoute searchParams={props.searchParams} />
+    <Suspense fallback={<p className="p-8 text-center text-[var(--hype-muted)]">Loading reset details...</p>}>
+      <ResetPasswordRoute />
     </Suspense>
   );
 }

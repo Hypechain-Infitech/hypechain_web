@@ -2,13 +2,13 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
-  allowedDevOrigins: ["http://localhost:3000","192.168.18.10"],
+  allowedDevOrigins: ["localhost","192.168.18.10"],
   
   experimental: {
     agentFeedback: true,
   },
-  cacheComponents: true,
-  partialPrefetching: true,
+  // cacheComponents: true,
+  // partialPrefetching: true,
   reactCompiler: true,
   turbopack: {
     rules: {
@@ -18,6 +18,8 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  output: "export",
+  images: { unoptimized: true }
 };
 
 export default nextConfig;
