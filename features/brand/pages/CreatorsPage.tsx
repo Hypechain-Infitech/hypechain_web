@@ -1,7 +1,7 @@
 ﻿"use client";
 
 import { useMemo, useState } from "react";
-import { Bookmark, UserRound } from "lucide-react";
+import { Bookmark, MapPin, UserRound } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { creators, creatorRelationships } from "../data/creators";
@@ -19,7 +19,7 @@ export default function CreatorsPage() {
   const [sort, setSort] = useState("match");
   const [saved, setSaved] = useState<string[]>([]);
   const [savedOnly, setSavedOnly] = useState(false);
-  
+
   const [cancelledInvites, setCancelledInvites] = useState<string[]>([]);
   const [view, setView] = useState<"discover" | "invited" | "working">(
     "discover",
@@ -168,7 +168,11 @@ export default function CreatorsPage() {
               onChange={(event) => setLocation(event.target.value)}
             >
               <option value="">All locations</option>
-              {Array.from(new Set(creators.map((creator) => creator.location))).sort().map((place) => <option key={place}>{place}</option>)}
+              {Array.from(new Set(creators.map((creator) => creator.location)))
+                .sort()
+                .map((place) => (
+                  <option key={place}>{place}</option>
+                ))}
             </select>
             <select
               aria-label="Filter by followers"
@@ -199,35 +203,118 @@ export default function CreatorsPage() {
             </label>
           </div>
           {results.length ? (
-            <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+            <div className="grid gap-4">
               {results.map((creator) => (
                 <article
                   key={creator.id}
-                  className="flex flex-col rounded-xl border border-[var(--hype-line)] bg-[var(--hype-surface)] p-3"
+                  className="flex flex-col rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] shadow-sm sm:flex-row"
                 >
-                  <div className="relative flex h-48 items-center justify-center rounded-lg bg-[var(--hype-surface2)] text-[var(--hype-muted)]">
-                    {creator.image ? (
-                      <Image
-                        src={creator.image}
-                        alt={`Portrait of ${creator.name}`}
-                        fill
-                        sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw"
-                        className="rounded-lg object-cover"
-                      />
-                    ) : (
-                      <UserRound
-                        size={52}
-                        strokeWidth={1.2}
+                  <div className="flex shrink-0 flex-col items-center justify-center border-b border-[var(--hype-line)] px-6 py-5 sm:w-44 sm:border-b-0 sm:border-r">
+                    <div className="relative grid h-24 w-24 place-items-center overflow-hidden rounded-full bg-[var(--hype-surface2)] text-[var(--hype-muted)]">
+                      {creator.image ? (
+                        <Image
+                          src={creator.image}
+                          alt={`Portrait of ${creator.name}`}
+                          fill
+                          sizes="96px"
+                          className="object-cover"
+                        />
+                      ) : (
+                        <UserRound
+                          size={42}
+                          strokeWidth={1.2}
+                          aria-hidden="true"
+                        />
+                      )}
+                    </div>
+                    <div className="mt-3 flex items-center justify-center gap-2">
+                      {(
+                        [
+                          ["Instagram", creator.instagram, "instagram"],
+                          ["TikTok", creator.tiktok, "tiktok"],
+                          ["YouTube", creator.youtube, "youtube"],
+                        ] as const
+                      ).map(
+                        ([name, handle, icon]) =>
+                          handle && (
+                            <span
+                              key={icon}
+                              title={`${name}: ${handle}`}
+                              aria-label={`${name}: ${handle}`}
+                            >
+                              <Image
+                                src={`/socials/${icon}.svg`}
+                                alt=""
+                                width={18}
+                                height={18}
+                              />
+                            </span>
+                          ),
+                      )}
+                    </div>
+                    <p className="mt-2 text-center text-xs text-[var(--hype-muted)]">
+                      <MapPin
+                        size={13}
+                        className="mr-1 inline-block align-text-bottom"
                         aria-hidden="true"
                       />
-                    )}
-                    <span className="absolute left-3 top-3 rounded-md bg-[var(--hype-green)]/10 px-3 py-1 text-xs text-[var(--hype-green)]">
-                      {creator.match}% match
-                    </span>
+                      {creator.location}
+                    </p>
+                  </div>
+                  <div className="min-w-0 flex-1 px-6 py-5">
+                    <h2 className="text-xl font-semibold">{creator.name}</h2>
+                    <p className="mt-1 text-sm text-[var(--hype-muted)]">
+                      {creator.bio || "No creator bio available."}
+                    </p>
+                    <div className="mt-3 flex flex-wrap gap-1.5">
+                      {creator.niches.map((item) => (
+                        <span
+                          key={item}
+                          className="rounded-full bg-[var(--hype-surface2)] px-2 py-1 text-xs text-[var(--hype-muted)]"
+                        >
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                    <div className="mt-5 grid grid-cols-3 gap-3">
+                      <div>
+                        <p className="text-xs text-[var(--hype-muted)]">
+                          Followers
+                        </p>
+                        <p className="mt-1 text-sm font-bold text-[var(--hype-pink2)]">
+                          {Intl.NumberFormat("en-US", {
+                            notation: "compact",
+                            maximumFractionDigits: 1,
+                          }).format(creator.followers)}
+                        </p>
+                      </div>
+                      <div>
+                        <p className="text-xs text-[var(--hype-muted)]">
+                          Engagement
+                        </p>
+                        <p className="mt-1 text-sm font-bold text-[var(--hype-pink2)]">
+                          {creator.engagement}%
+                        </p>
+                      </div>
+                      <div>
+                        <p className="text-xs text-[var(--hype-muted)]">
+                          Est. avg. engagements per post
+                        </p>
+                        <p className="mt-1 text-sm font-bold text-[var(--hype-pink2)]">
+                          {Intl.NumberFormat("en-US").format(
+                            Math.round(
+                              (creator.followers * creator.engagement) / 100,
+                            ),
+                          )}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="flex gap-2 border-t border-[var(--hype-line)] p-4 sm:w-36 sm:flex-col sm:justify-between sm:border-l sm:border-t-0">
                     <button
                       type="button"
-                      aria-label={`${saved.includes(creator.id) ? "Remove" : "Save"} ${creator.name}`}
                       aria-pressed={saved.includes(creator.id)}
+                      aria-label={`${saved.includes(creator.id) ? "Remove" : "Save"} ${creator.name}${saved.includes(creator.id) ? " from saved creators" : ""}`}
                       onClick={() =>
                         setSaved((current) =>
                           current.includes(creator.id)
@@ -235,55 +322,22 @@ export default function CreatorsPage() {
                             : [...current, creator.id],
                         )
                       }
-                      className="absolute right-3 top-3 rounded-lg bg-[var(--hype-surface)] p-2 text-[var(--hype-pink2)]"
+                      className="self-end p-2 text-[var(--hype-pink)] hover:opacity-75"
                     >
                       <Bookmark
-                        size={16}
+                        size={20}
                         fill={
                           saved.includes(creator.id) ? "currentColor" : "none"
                         }
+                        aria-hidden="true"
                       />
                     </button>
-                  </div>
-                  <div className="flex flex-1 flex-col px-1.5 pb-1 pt-5">
-                    <h2 className="text-lg font-semibold">{creator.name}</h2>
-                    <p className="mt-1 text-xs text-[var(--hype-muted)]">
-                      {creator.instagram ?? creator.tiktok}
-                    </p>
-                    <p className="mt-4 text-xs font-medium text-[var(--hype-pink2)]">
-                      {creator.niches.join(" · ")}
-                    </p>
-                    <div className="mt-8 grid grid-cols-2 gap-3">
-                      <div>
-                        <p className="text-xl font-semibold">
-                          {Intl.NumberFormat("en-US", {
-                            notation: "compact",
-                            maximumFractionDigits: 1,
-                          }).format(creator.followers)}
-                        </p>
-                        <p className="mt-1 text-xs text-[var(--hype-muted)]">
-                          Followers
-                        </p>
-                      </div>
-                      <div>
-                        <p className="text-xl font-semibold">
-                          {creator.engagement}%
-                        </p>
-                        <p className="mt-1 text-xs text-[var(--hype-muted)]">
-                          Engagement
-                        </p>
-                      </div>
-                    </div>
-                    <p className="mt-6 text-xs text-[var(--hype-muted)]">
-                      {[
-                        creator.instagram && "Instagram",
-                        creator.tiktok && "TikTok",
-                        creator.youtube && "YouTube",
-                      ]
-                        .filter(Boolean)
-                        .join(" · ")}
-                    </p>
-                    <Link href={`/brand/creators/${creator.id}`} className="mt-6 block rounded-lg border border-[var(--hype-line)] px-4 py-3 text-center text-sm font-semibold text-[var(--hype-muted)] hover:border-[var(--hype-pink)]">View profile</Link>
+                    <Link
+                      href={`/brand/creators/${creator.id}`}
+                      className="flex flex-1 items-center justify-center rounded-full border border-[var(--hype-pink)] px-3 py-2 text-center text-xs font-semibold text-[var(--hype-pink)] hover:bg-[var(--hype-pink)] hover:text-white sm:flex-none"
+                    >
+                      View profile
+                    </Link>
                   </div>
                 </article>
               ))}
@@ -303,11 +357,17 @@ export default function CreatorsPage() {
           </h2>
           <p className="mt-2 text-sm text-[var(--hype-muted)]">
             Sample {view === "invited" ? "invitations" : "collaborations"} · Not
-            connected to live data{view === "invited" && " · Cancellations affect this preview only"}
+            connected to live data
+            {view === "invited" && " · Cancellations affect this preview only"}
           </p>
           <div className="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {creatorRelationships
-              .filter((item) => item.status === view && (item.status !== "invited" || !cancelledInvites.includes(item.creatorId)))
+              .filter(
+                (item) =>
+                  item.status === view &&
+                  (item.status !== "invited" ||
+                    !cancelledInvites.includes(item.creatorId)),
+              )
               .map((item) => {
                 const creator = creators.find(
                   (person) => person.id === item.creatorId,
@@ -349,17 +409,45 @@ export default function CreatorsPage() {
                       <p className="mt-2 text-xs text-[var(--hype-muted)]">
                         {item.detail}
                       </p>
-                      {item.status === "invited" && <button type="button" onClick={() => setCancelledInvites(current => [...current, item.creatorId])} aria-label={`Cancel sample invitation for ${creator.name}`} className="mt-4 w-full rounded-lg border border-[var(--hype-line)] px-4 py-2 text-sm font-medium text-[var(--hype-muted)] hover:border-[var(--hype-pink)] hover:text-[var(--hype-text)]">Cancel invitation</button>}
-                      {item.status === "working" && <Link href={`/brand/creators/${creator.id}/manage-creator`} aria-label={`Manage ${creator.name}`} className="mt-4 block w-full rounded-lg bg-[var(--hype-pink)] px-4 py-2 text-center text-sm font-semibold text-white hover:opacity-90">Manage creator</Link>}
+                      {item.status === "invited" && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setCancelledInvites((current) => [
+                              ...current,
+                              item.creatorId,
+                            ])
+                          }
+                          aria-label={`Cancel sample invitation for ${creator.name}`}
+                          className="mt-4 w-full rounded-lg border border-[var(--hype-line)] px-4 py-2 text-sm font-medium text-[var(--hype-muted)] hover:border-[var(--hype-pink)] hover:text-[var(--hype-text)]"
+                        >
+                          Cancel invitation
+                        </button>
+                      )}
+                      {item.status === "working" && (
+                        <Link
+                          href={`/brand/creators/${creator.id}/manage-creator`}
+                          aria-label={`Manage ${creator.name}`}
+                          className="mt-4 block w-full rounded-lg bg-[var(--hype-pink)] px-4 py-2 text-center text-sm font-semibold text-white hover:opacity-90"
+                        >
+                          Manage creator
+                        </Link>
+                      )}
                     </div>
                   </article>
                 );
               })}
           </div>
-          {view === "invited" && creatorRelationships.filter(item => item.status === "invited").every(item => cancelledInvites.includes(item.creatorId)) && <p className="mt-5 rounded-xl border border-[var(--hype-line)] bg-[var(--hype-surface)] p-8 text-center text-sm text-[var(--hype-muted)]">No sample invitations remain.</p>}
+          {view === "invited" &&
+            creatorRelationships
+              .filter((item) => item.status === "invited")
+              .every((item) => cancelledInvites.includes(item.creatorId)) && (
+              <p className="mt-5 rounded-xl border border-[var(--hype-line)] bg-[var(--hype-surface)] p-8 text-center text-sm text-[var(--hype-muted)]">
+                No sample invitations remain.
+              </p>
+            )}
         </section>
       )}
-      
     </div>
   );
 }

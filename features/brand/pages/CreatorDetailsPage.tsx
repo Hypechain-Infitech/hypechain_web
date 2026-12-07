@@ -26,9 +26,9 @@ export default function CreatorDetailsPage({
     (item) => item.creator === creator.name && !cancelledIds.includes(item.id),
   );
   const channels = [
-    { name: "Instagram", handle: creator.instagram },
-    { name: "TikTok", handle: creator.tiktok },
-    { name: "YouTube", handle: creator.youtube },
+    { name: "Instagram", handle: creator.instagram, icon: "instagram" },
+    { name: "TikTok", handle: creator.tiktok, icon: "tiktok" },
+    { name: "YouTube", handle: creator.youtube, icon: "youtube" },
   ].filter((channel) => channel.handle);
   const firstName = creator.name.split(" ")[0];
   const followers = new Intl.NumberFormat("en-US", {
@@ -79,15 +79,17 @@ export default function CreatorDetailsPage({
           className={`${card} mt-7 flex flex-col gap-6 lg:flex-row lg:items-center`}
           aria-label="Creator overview"
         >
-          <div className="flex flex-1 flex-col gap-6 sm:flex-row">
+          <div className="flex flex-1 flex-col gap-4 sm:flex-row">
             {creator.image ? (
-              <Image
-                src={creator.image}
-                alt={`Portrait of ${creator.name}`}
-                width={160}
-                height={180}
-                className="h-44 w-40 rounded-xl object-cover"
-              />
+              <div className="relative h-44 w-40 shrink-0 overflow-hidden rounded-xl">
+                <Image
+                  src={creator.image}
+                  alt={`Portrait of ${creator.name}`}
+                  fill
+                  sizes="160px"
+                  className="object-cover"
+                />
+              </div>
             ) : (
               <div className="flex h-44 w-40 items-center justify-center rounded-xl bg-[var(--hype-bg)]">
                 <UserRound
@@ -108,12 +110,30 @@ export default function CreatorDetailsPage({
                 {creator.location}
               </p>
               <p className="mt-4 inline-block rounded-xl bg-[var(--hype-soft)] px-3 py-2 text-xs text-[var(--hype-pink2)]">
-                {creator.niches.join(" ? ")}
+                {creator.niches.join(" . ")}
               </p>
-              <p className="mt-4 text-xs text-[var(--hype-muted)]">
-                {channels.map((channel) => channel.name).join(" ? ") ||
-                  "No social channels available"}
-              </p>
+              <div className="mt-4 flex items-center gap-2">
+                {channels.length ? (
+                  channels.map((channel) => (
+                    <span
+                      key={channel.name}
+                      title={`${channel.name}: ${channel.handle}`}
+                      aria-label={`${channel.name}: ${channel.handle}`}
+                    >
+                      <Image
+                        src={`/socials/${channel.icon}.svg`}
+                        alt=""
+                        width={20}
+                        height={20}
+                      />
+                    </span>
+                  ))
+                ) : (
+                  <span className="text-xs text-[var(--hype-muted)]">
+                    No social channels available
+                  </span>
+                )}
+              </div>
             </div>
           </div>
           <div className="w-full lg:max-w-md">
@@ -122,7 +142,7 @@ export default function CreatorDetailsPage({
                 {creator.match}% brand match
               </span>
             </div>
-            <div className="mt-6 grid grid-cols-3 gap-3">
+            <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
               <div>
                 <p className="text-2xl font-semibold sm:text-3xl">
                   {followers}
@@ -141,6 +161,19 @@ export default function CreatorDetailsPage({
               </div>
               <div>
                 <p className="text-2xl font-semibold sm:text-3xl">
+                  {new Intl.NumberFormat("en-US", {
+                    notation: "compact",
+                    maximumFractionDigits: 1,
+                  }).format(
+                    Math.round((creator.followers * creator.engagement) / 100),
+                  )}
+                </p>
+                <p className="mt-1 text-xs text-[var(--hype-muted)]">
+                  Est. avg. engagements per post
+                </p>
+              </div>
+              <div>
+                <p className="text-2xl font-semibold sm:text-3xl">
                   {channels.length}
                 </p>
                 <p className="mt-1 text-xs text-[var(--hype-muted)]">
@@ -148,9 +181,6 @@ export default function CreatorDetailsPage({
                 </p>
               </div>
             </div>
-            <p className="mt-6 text-xs text-[var(--hype-muted)]">
-              Sample creator discovery snapshot
-            </p>
           </div>
         </section>
         <div className="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(280px,1fr)]">
