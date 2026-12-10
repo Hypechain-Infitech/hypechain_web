@@ -1,4 +1,4 @@
-import OverviewSkeleton from "@/features/shared/OverviewSkeleton";
+import OverviewSkeleton from "@/states/loading/OverviewSkeleton";
 
 export default function Loading() {
   return <OverviewSkeleton workspace="admin" />;
