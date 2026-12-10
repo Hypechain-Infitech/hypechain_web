@@ -22,14 +22,16 @@ const emptyCards = [
 ];
 
 const secondaryButton =
-  "flex min-h-[42px] items-center justify-center rounded-lg border border-[var(--hype-pink)] bg-[var(--hype-surface)] px-5 text-center text-[13px] font-semibold text-white transition-colors hover:bg-[var(--hype-surface2)] hover:text-white";
+  "flex min-h-[42px] items-center justify-center rounded-lg border border-[var(--hype-pink)] bg-[var(--hype-surface)] px-5 text-center text-[13px] font-semibold text-[var(--hype-text)] transition-colors hover:bg-[var(--hype-surface2)]";
 
 export default function CreatorWorkspaceEmptyState() {
   return (
     <div className="min-h-screen bg-[var(--hype-bg)] text-[var(--hype-text)] md:flex">
       <div className="min-w-0 flex-1">
         <main className="px-6 pb-8 pt-4 sm:px-9">
-          <p className="text-[10px] font-bold text-[var(--hype-pink2)]">OVERVIEW</p>
+          <p className="text-[10px] font-bold text-[var(--hype-pink2)]">
+            OVERVIEW
+          </p>
           <h1 className="mt-3 text-[30px] leading-tight font-semibold tracking-[-0.4px]">
             Your next chapter starts here.
           </h1>
@@ -72,7 +74,7 @@ export default function CreatorWorkspaceEmptyState() {
             {emptyCards.map((card) => (
               <article
                 key={card.title}
-                className="flex min-h-[205px] flex-col rounded-xl border border-[var(--hype-line)] bg-[var(--hype-surface)] p-5"
+                className="flex min-h-[205px] flex-col rounded-xl bg-[var(--hype-surface)] p-5"
               >
                 <h2 className="text-[16px] font-semibold">{card.title}</h2>
                 <p className="mt-4 text-[13px] leading-5 text-[var(--hype-muted)]">
@@ -89,8 +91,3 @@ export default function CreatorWorkspaceEmptyState() {
     </div>
   );
 }
-
-
-
-
-

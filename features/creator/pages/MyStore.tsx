@@ -108,12 +108,12 @@ export default function MyStore() {
           <p className="text-xs font-semibold">
             Share your e-shop products automatically to your social media shops.
           </p>
-          <button
-            type="button"
+          <Link
+            href="/creator/profile/linked-accounts"
             className="rounded-md bg-white px-5 py-3 text-xs font-bold text-[#890d4b]"
           >
             Connect and automate
-          </button>
+          </Link>
         </section>
 
         <div className="mt-6 flex gap-2">
