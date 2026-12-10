@@ -2,16 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import type { creatorSubmissions } from "@/features/creator/data/studio";
+import ApprovedPublication from "@/features/creator/pages/ApprovedPublication";
 
 type Submission = (typeof creatorSubmissions)[number];
-const socialPlatforms = [
-  { name: "Instagram", iconSrc: "/socials/instagram.svg" },
-  { name: "TikTok", iconSrc: "/socials/tiktok.svg" },
-  { name: "YouTube", iconSrc: "/socials/youtube.svg" },
-];
-
 export default function StudioDetails({
   submission,
 }: {
@@ -20,13 +16,13 @@ export default function StudioDetails({
   const versions = submission.versions ?? [submission];
   const [selectedVersion, setSelectedVersion] = useState(0);
   const [imageIndex, setImageIndex] = useState(0);
-  const [publishNotice, setPublishNotice] = useState("");
-  const [isPublishModalOpen, setIsPublishModalOpen] = useState(false);
-  const [selectedPlatforms, setSelectedPlatforms] = useState<string[]>([]);
-  const [publishError, setPublishError] = useState("");
+  const searchParams = useSearchParams();
   const active = versions[selectedVersion];
   const media = active.media;
   const latestNumber = Number(submission.version.match(/\d+/)?.[0]);
+  if (submission.status === "Approved" && searchParams.get("view") !== "details") {
+    return <ApprovedPublication submission={submission} />;
+  }
   return (
     <div className="min-h-[calc(100vh-72px)] bg-[var(--hype-bg)] px-5 pb-20 pt-9 text-[var(--hype-text)] md:px-9">
       <div className="mx-auto max-w-[1400px]">
@@ -64,27 +60,17 @@ export default function StudioDetails({
                   Create version {latestNumber + 1}
                 </Link>
               )}
-              {active.status === "Approved" && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setPublishNotice("");
-                    setPublishError("");
-                    setIsPublishModalOpen(true);
-                  }}
+              {active.status === "Approved" && submission.status === "Approved" && (
+                <Link
+                  href={`/creator/studio/${encodeURIComponent(submission.id)}/approved`}
                   className="rounded-lg bg-[var(--hype-pink)] px-10 py-3 text-[13px] font-semibold text-white hover:bg-[var(--hype-pink2)]"
                 >
                   Publish
-                </button>
+                </Link>
               )}
             </div>
           )}
         </div>
-        {publishNotice && (
-          <p role="status" className="mt-3 text-sm text-[var(--hype-muted)]">
-            {publishNotice}
-          </p>
-        )}
         <div className="mt-6 grid items-start gap-5 lg:grid-cols-[180px_minmax(0,0.95fr)_minmax(0,1.05fr)]">
           <nav
             aria-label="Version history"
@@ -205,93 +191,6 @@ export default function StudioDetails({
           </section>
         </div>
       </div>
-      {isPublishModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-          <section
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="publish-platform-title"
-            aria-describedby="publish-platform-description"
-            className="max-h-[calc(100vh-2rem)] w-full max-w-2xl overflow-y-auto rounded-xl border border-[var(--hype-line)] bg-[var(--hype-surface)] p-6 text-[var(--hype-text)] shadow-xl sm:min-h-[420px] sm:p-8"
-          >
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <h2
-                  id="publish-platform-title"
-                  className="text-xl font-semibold"
-                >
-                  Publish To Platforms
-                </h2>
-                <p
-                  id="publish-platform-description"
-                  className="mt-2 text-sm text-[var(--hype-muted)]"
-                >
-                  Select platforms to publish to.
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setIsPublishModalOpen(false)}
-                aria-label="Close publish dialog"
-                className="rounded-md px-2 py-1 text-[var(--hype-muted)] hover:bg-[var(--hype-soft)] hover:text-[var(--hype-text)]"
-              >
-                ×
-              </button>
-            </div>
-            <div className="mt-6 grid grid-cols-1 gap-3">
-              {socialPlatforms.map(({ name, iconSrc }) => (
-                <label
-                  key={name}
-                  className="flex cursor-pointer items-center gap-2 rounded-lg border border-[var(--hype-line)] p-3 text-sm hover:border-[var(--hype-pink)]"
-                >
-                  <Image
-                    src={iconSrc}
-                    width={20}
-                    height={20}
-                    alt=""
-                    aria-hidden="true"
-                  />
-                  <span>{name}</span>
-                  <input
-                    type="checkbox"
-                    checked={selectedPlatforms.includes(name)}
-                    onChange={(event) => {
-                      setSelectedPlatforms((current) =>
-                        event.target.checked
-                          ? [...current, name]
-                          : current.filter((item) => item !== name),
-                      );
-                      setPublishError("");
-                    }}
-                    className="ml-auto h-4 w-4 accent-[var(--hype-pink)]"
-                  />
-                </label>
-              ))}
-            </div>
-            {publishError && (
-              <p role="alert" className="mt-4 text-sm text-red-400">
-                {publishError}
-              </p>
-            )}
-            <button
-              type="button"
-              onClick={() => {
-                if (selectedPlatforms.length === 0) {
-                  setPublishError("Select at least one platform.");
-                  return;
-                }
-                setIsPublishModalOpen(false);
-                setPublishNotice(
-                  `Publishing to ${selectedPlatforms.join(", ")} is not connected in this preview. No content was published.`,
-                );
-              }}
-              className="mt-6 w-full rounded-lg bg-[var(--hype-pink)] px-6 py-3 text-sm font-semibold text-white hover:bg-[var(--hype-pink2)]"
-            >
-              PUBLISH CONTENT
-            </button>
-          </section>
-        </div>
-      )}
     </div>
   );
 }
