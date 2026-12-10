@@ -1,6 +1,7 @@
 ﻿// Illustrative brand profile information for the workspace preview.
 export const brandProfile = {
   name: "Aster",
+  slug: "aster",
   website: "https://aster.skin",
   industry: "Beauty & skincare",
   location: "San Francisco, United States",
