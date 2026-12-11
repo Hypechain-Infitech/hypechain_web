@@ -1,13 +1,14 @@
 "use client";
 
 import NotificationBell from "@/features/shared/NotificationBell";
+import LogoutConfirmation from "@/states/confirmation/LogoutConfirmation";
 import ThemeToggle from "@/features/shared/ThemeToggle";
 import { useEffect, useState } from "react";
 import CommandPalette, {
   type PaletteItem,
 } from "@/features/shared/CommandPallete";
 
-import { Menu, Search, LogOut } from "lucide-react";
+import { Menu, Search } from "lucide-react";
 
 const actions: PaletteItem[] = [
   {
@@ -122,16 +123,7 @@ export default function BrandTopbar({
         <div className="ml-auto flex shrink-0 items-center gap-1.5 md:gap-2.5">
           <ThemeToggle dark={dark} onTheme={onTheme} />
           <NotificationBell />
-          <button
-            className="inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-[var(--hype-line)] px-3 py-2 text-xs text-[var(--hype-muted)] hover:text-[var(--hype-text)] disabled:opacity-50"
-            disabled={!onLogout}
-            type="button"
-            onClick={onLogout}
-            aria-label="Log out"
-          >
-            <LogOut size={16} aria-hidden="true" />
-            Log out
-          </button>
+          <LogoutConfirmation onConfirm={onLogout} />
         </div>
       </header>
       {palette && (
@@ -146,3 +138,4 @@ export default function BrandTopbar({
     </>
   );
 }
+

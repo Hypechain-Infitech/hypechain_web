@@ -5,6 +5,7 @@ import Link from "next/link";
 import { creators } from "@/features/brand/data/creators";
 import { asterApplicationDetails } from "@/features/creator/data/applicationDetails";
 import { useState } from "react";
+import Confirmation from "@/states/confirmation/Confirmation";
 import {
   brandApplications,
   type BrandApplicationStatus,
@@ -26,7 +27,6 @@ export default function ApplicationPage() {
   const [sort, setSort] = useState("Best match");
   const [selectedId, setSelectedId] = useState("maya");
   const [notice, setNotice] = useState("");
-  const [offerOpen, setOfferOpen] = useState(false);
   const visible = applications
     .filter(
       (item) =>
@@ -37,7 +37,9 @@ export default function ApplicationPage() {
       sort === "Best match" ? b.match - a.match : a.name.localeCompare(b.name),
     );
   const selected = visible.find((item) => item.id === selectedId) ?? visible[0];
-  const creatorProfile = creators.find((creator) => creator.name === selected?.name);
+  const creatorProfile = creators.find(
+    (creator) => creator.name === selected?.name,
+  );
   const csv = [
     "Name,Campaign,Followers,Engagement,Match,Status",
     ...applications.map((item) =>
@@ -96,7 +98,6 @@ export default function ApplicationPage() {
               onClick={() => {
                 setTab(item);
                 setNotice("");
-                setOfferOpen(false);
               }}
               aria-pressed={tab === item}
               className={`border-b-2 pb-4 text-sm font-medium ${tab === item ? "border-[var(--hype-pink)] text-[var(--hype-pink2)]" : "border-transparent text-[var(--hype-muted)]"}`}
@@ -153,7 +154,9 @@ export default function ApplicationPage() {
                   <button
                     type="button"
                     key={item.id}
-                    onClick={() => { setSelectedId(item.id); setOfferOpen(false); }}
+                    onClick={() => {
+                      setSelectedId(item.id);
+                    }}
                     aria-pressed={selected?.id === item.id}
                     className={`flex w-full items-center gap-4 rounded-lg p-4 text-left ${selected?.id === item.id ? "bg-[var(--hype-soft)]" : "hover:bg-[var(--hype-surface2)]"}`}
                   >
@@ -232,12 +235,29 @@ export default function ApplicationPage() {
                 Applied to
               </p>
               <p className="mt-3 font-semibold">{selected.campaign}</p>
-              <p className="mt-8 text-[10px] font-semibold uppercase text-[var(--hype-muted)]">Why it fits</p>
-              <p className="mt-4 text-sm leading-6">{asterApplicationDetails.why}</p>
-              <p className="mt-7 text-[10px] font-semibold uppercase text-[var(--hype-muted)]">Creative approach</p>
-              <p className="mt-4 text-sm leading-6">{asterApplicationDetails.approach}</p>
-              <p className="mt-7 text-[10px] font-semibold uppercase text-[var(--hype-muted)]">Relevant work</p>
-              <a href={`https://${asterApplicationDetails.work}`} target="_blank" rel="noreferrer" className="mt-4 inline-block break-all text-sm text-[var(--hype-pink2)] hover:underline">{asterApplicationDetails.work}</a>
+              <p className="mt-8 text-[10px] font-semibold uppercase text-[var(--hype-muted)]">
+                Why it fits
+              </p>
+              <p className="mt-4 text-sm leading-6">
+                {asterApplicationDetails.why}
+              </p>
+              <p className="mt-7 text-[10px] font-semibold uppercase text-[var(--hype-muted)]">
+                Creative approach
+              </p>
+              <p className="mt-4 text-sm leading-6">
+                {asterApplicationDetails.approach}
+              </p>
+              <p className="mt-7 text-[10px] font-semibold uppercase text-[var(--hype-muted)]">
+                Relevant work
+              </p>
+              <a
+                href={`https://${asterApplicationDetails.work}`}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-4 inline-block break-all text-sm text-[var(--hype-pink2)] hover:underline"
+              >
+                {asterApplicationDetails.work}
+              </a>
               <div className="mt-10 grid grid-cols-3 gap-3">
                 {[
                   [selected.followers, "Followers"],
@@ -257,25 +277,46 @@ export default function ApplicationPage() {
               </p>
               {tab === "Needs review" && (
                 <div className="mt-8 flex gap-3">
-                  <button
-                    type="button"
-                    onClick={() => update("Shortlisted")}
-                    className={`${control} flex-1 font-semibold`}
-                  >
-                    Shortlist
-                  </button>
-                  {creatorProfile ? <Link href={`/brand/creators/${creatorProfile.id}`} className="flex-[2] rounded-lg bg-[var(--hype-pink)] px-4 py-3 text-center text-sm font-semibold text-white hover:bg-[var(--hype-pink2)]">View creator profile</Link> : <button type="button" disabled className="flex-[2] cursor-not-allowed rounded-lg bg-[var(--hype-pink)] px-4 py-3 text-sm font-semibold text-white opacity-60" title="Creator profile unavailable">Profile unavailable</button>}
+                  <Confirmation
+                    title="Shortlist this application?"
+                    description={`Move ${selected.name}'s application to the shortlist? This change is available for this session.`}
+                    triggerLabel="Shortlist"
+                    confirmLabel="Shortlist"
+                    onConfirm={() => update("Shortlisted")}
+                    triggerClassName={`${control} flex-1 border-[var(--hype-pink)] font-semibold`}
+                  />
+                  {creatorProfile ? (
+                    <Link
+                      href={`/brand/creators/${creatorProfile.id}`}
+                      className="flex-[2] rounded-lg bg-[var(--hype-pink)] px-4 py-3 text-center text-sm font-semibold text-white hover:bg-[var(--hype-pink2)]"
+                    >
+                      View creator profile
+                    </Link>
+                  ) : (
+                    <button
+                      type="button"
+                      disabled
+                      className="flex-[2] cursor-not-allowed rounded-lg bg-[var(--hype-pink)] px-4 py-3 text-sm font-semibold text-white opacity-60"
+                      title="Creator profile unavailable"
+                    >
+                      Profile unavailable
+                    </button>
+                  )}
                 </div>
               )}
               {tab === "Shortlisted" && (
                 <div className="mt-8">
-                  <button type="button" onClick={() => setOfferOpen(!offerOpen)} aria-expanded={offerOpen} className="w-full rounded-lg bg-[var(--hype-pink)] px-4 py-3 text-sm font-semibold text-white hover:bg-[var(--hype-pink2)]">Send offer letter</button>
-                  {offerOpen && <div className="mt-4 rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface2)] p-4 text-sm" role="status"><p className="font-semibold">Offer for {selected.name}</p><p className="mt-2 text-[var(--hype-muted)]">Campaign: {selected.campaign} ? Proposed fee: {selected.fee ?? "Not available"}</p><p className="mt-3 text-[var(--hype-muted)]">Offer sending is not connected yet. No offer has been sent.</p></div>}
+                  <Confirmation
+                    title="Send Offer Letter?"
+                    description={`Review and send the offer letter to ${selected.name}.`}
+                    triggerLabel="Send offer letter"
+                    confirmLabel="Send offer letter"
+                    confirmDisabled
+                    onConfirm={() => {}}
+                    triggerClassName="w-full rounded-lg bg-[var(--hype-pink)] px-4 py-3 text-sm font-semibold text-white hover:bg-[var(--hype-pink2)]"
+                  />
                 </div>
               )}
-              <p className="mt-5 text-xs text-[var(--hype-muted)]">
-                Sample applications for preview only.
-              </p>
             </aside>
           )}
         </div>

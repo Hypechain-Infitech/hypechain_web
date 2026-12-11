@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { performancePeriods } from "@/features/creator/data/performance";
+import DownloadConfirmation from "@/states/confirmation/DownloadConfirmation";
 
 const number = (value: number) => new Intl.NumberFormat("en-US").format(value);
 const money = (value: number) => `$${number(value)}`;
@@ -86,13 +87,15 @@ export default function PerformancePage() {
                 </label>
               ))}
             </fieldset>
-            <a
-              href={`data:text/csv;charset=utf-8,${encodeURIComponent(csv)}`}
-              download={`creator-performance-${period}-preview.csv`}
-              className="rounded-lg bg-[var(--hype-pink)] px-10 py-3 text-center text-[13px] font-semibold text-white hover:bg-[var(--hype-pink2)]"
-            >
-              Export report
-            </a>
+            <DownloadConfirmation
+              title="Export report?"
+              description="Download your performance report as a CSV."
+              filename={`creator-performance-${period}-preview.csv`}
+              content={csv}
+              mimeType="text/csv;charset=utf-8"
+              triggerLabel="Export report"
+              triggerClassName="rounded-lg bg-[var(--hype-pink)] px-10 py-3 text-center text-[13px] font-semibold text-white hover:bg-[var(--hype-pink2)]"
+            />
           </div>
         </header>
         <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">

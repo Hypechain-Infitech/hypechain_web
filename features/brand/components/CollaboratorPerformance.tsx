@@ -1,6 +1,7 @@
 ﻿import Link from "next/link";
 import type { collaborations } from "@/features/creator/data/collaborations";
 import { performanceData } from "@/features/creator/data/performance";
+import DownloadConfirmation from "@/states/confirmation/DownloadConfirmation";
 
 export default function CollaboratorPerformance({
   collaboration,
@@ -55,13 +56,15 @@ export default function CollaboratorPerformance({
             All analytics
           </Link>
           {data && (
-            <a
-              href={`data:text/csv;charset=utf-8,${encodeURIComponent(csv)}`}
-              download={`${collaboration.id}-performance-preview.csv`}
-              className="rounded-lg bg-[var(--hype-pink)] px-6 py-3 text-center text-[13px] font-semibold text-white hover:bg-[var(--hype-pink2)]"
-            >
-              Export report
-            </a>
+            <DownloadConfirmation
+              title="Export report?"
+              description="Download the sample campaign performance report as a CSV."
+              filename={`${collaboration.id}-performance-preview.csv`}
+              content={csv}
+              mimeType="text/csv;charset=utf-8"
+              triggerLabel="Export report"
+              triggerClassName="rounded-lg bg-[var(--hype-pink)] px-6 py-3 text-center text-[13px] font-semibold text-white hover:bg-[var(--hype-pink2)]"
+            />
           )}
         </div>
       </div>

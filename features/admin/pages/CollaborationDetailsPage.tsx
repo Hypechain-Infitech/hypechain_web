@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
 import { mayaCollaboration as collaboration } from "../data/collaboration";
+import SuspendConfirmation from "@/states/confirmation/SuspendConfirmation";
 
 const card =
   "rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] p-6";
@@ -63,22 +66,63 @@ export default function CollaborationDetailsPage() {
             ))}
           </dl>
           <div className="mt-auto space-y-3 pt-12">
-            <button
-              type="button"
-              disabled
-              title="Creator account is not connected to this sample"
-              className="w-full rounded-lg border border-[var(--hype-line)] px-4 py-2 text-sm text-[var(--hype-muted)]"
+            <Link
+              href={`/brand/users/${collaboration.creator}`}
+              title=" View Creators account."
+              className="block w-full rounded-lg border border-[var(--hype-line)] px-4 py-2.5 text-center text-sm font-medium text-[var(--hype-muted)] transition-colors hover:border-[var(--hype-pink)] hover:text-[var(--hype-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--hype-pink)]"
             >
               View creator account
-            </button>
-            <button
-              type="button"
-              disabled
-              title="Review actions are not available yet"
-              className="w-full rounded-lg border border-[var(--hype-line)] px-4 py-2 text-sm text-[var(--hype-muted)]"
-            >
-              Flag for review
-            </button>
+            </Link>
+
+            <SuspendConfirmation
+              icon={
+                <svg viewBox="0 0 96 96" fill="none" className="h-24 w-24">
+                  <circle cx="48" cy="48" r="38" fill="var(--hype-surface)" />
+                  {/* Primary user */}
+                  <circle
+                    cx="41"
+                    cy="40"
+                    r="6.5"
+                    stroke="#dc2626"
+                    strokeWidth="2.5"
+                  />
+                  <path
+                    d="M29 61c1.5-5.5 6-9 12-9s10.5 3.5 12 9"
+                    stroke="#dc2626"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                  />
+                  {/* Secondary user */}
+                  <path
+                    d="M53 34.5a6.5 6.5 0 0 1 0 11M58 52c4.5.8 8 3.8 9.2 8.5"
+                    stroke="#dc2626"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                  />
+                  {/* Pause badge */}
+                  <circle
+                    cx="65"
+                    cy="65"
+                    r="10.5"
+                    fill="var(--hype-surface)"
+                    stroke="#dc2626"
+                    strokeWidth="2.5"
+                  />
+                  <path
+                    d="M62.8 61.8v6.4M67.2 61.8v6.4"
+                    stroke="#dc2626"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              }
+              title={`Flag ${collaboration.campaign} for review`}
+              description={`${collaboration.campaign} will immediately stop running and all active collaboration links will be deactivated.`}
+              triggerLabel="Flag for review"
+              confirmLabel="Flag for review"
+              onConfirm={() => {}}
+              triggerClassName="w-full rounded-lg border border-[var(--hype-pink)] px-4 py-2.5 text-sm text-[var(--hype-muted)] hover:bg-[var(--hype-soft)] hover:text-[var(--hype-text)]"
+            />
             <p className="pt-2 text-xs leading-5 text-[var(--hype-muted)]">
               Agreement accepted {collaboration.accepted}.<br />
               Administrative actions are logged.

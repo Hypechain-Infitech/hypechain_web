@@ -91,12 +91,12 @@ export default function BrandOverview() {
               </button>
             ))}
           </div>
-          <button
-            type="button"
+          <Link
+            href="/brand/campaigns/create"
             className="rounded-lg bg-[var(--hype-pink)] px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
           >
             + Create campaign
-          </button>
+          </Link>
         </div>
       </div>
       <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4 md:gap-6">

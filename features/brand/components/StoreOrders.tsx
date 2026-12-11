@@ -1,14 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { initialStoreOrders, orderStages as stages } from "@/features/brand/data/store";
+import {
+  initialStoreOrders,
+  orderStages as stages,
+} from "@/features/brand/data/store";
 import { Check, ReceiptText, Search, Smartphone } from "lucide-react";
+import ShipmentDetailsDialog from "./ShipmentDetailsDialog";
 
 export default function StoreOrders() {
   const [orders, setOrders] = useState(initialStoreOrders);
   const [editingOrder, setEditingOrder] = useState<string | null>(null);
-  const [openShipment, setOpenShipment] = useState<string | null>(null);
-  const [editingShipment, setEditingShipment] = useState<string | null>(null);
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("all");
   const query = search.trim().toLowerCase();
@@ -146,7 +148,6 @@ export default function StoreOrders() {
                       item.id === order.id ? { ...item, stage } : item,
                     ),
                   );
-                  if (stage >= 2) setEditingShipment(null);
                   setEditingOrder(null);
                 }}
               >
@@ -190,129 +191,18 @@ export default function StoreOrders() {
                 <span className="sr-only"> for order {order.id}</span>
               </button>
             )}
-            <div className="mt-3 rounded-md border border-[var(--hype-pink)]">
-              <div className="flex items-center justify-between gap-2 px-4 py-2.5">
-                <button
-                  type="button"
-                  aria-expanded={openShipment === order.id}
-                  aria-controls={`shipment-${order.id.slice(1)}`}
-                  onClick={() => {
-                    setOpenShipment(
-                      openShipment === order.id ? null : order.id,
-                    );
-                    setEditingShipment(null);
-                  }}
-                  className="text-left text-xs font-semibold"
-                >
-                  View shipment details
-                  <span className="sr-only"> for order {order.id}</span>
-                </button>
-                {order.stage < 2 && editingShipment !== order.id && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setOpenShipment(order.id);
-                      setEditingShipment(order.id);
-                    }}
-                    className="text-xs font-semibold text-[var(--hype-pink2)] hover:underline"
-                  >
-                    Edit
-                    <span className="sr-only">
-                      {" "}
-                      shipment for order {order.id}
-                    </span>
-                  </button>
-                )}
-              </div>
-              {openShipment === order.id && (
-                <div
-                  id={`shipment-${order.id.slice(1)}`}
-                  className="border-t border-[var(--hype-line)] px-4 py-3"
-                >
-                  {editingShipment === order.id && order.stage < 2 ? (
-                    <form
-                      className="space-y-3 text-xs"
-                      onSubmit={(event) => {
-                        event.preventDefault();
-                        const data = new FormData(event.currentTarget);
-                        setOrders((current) =>
-                          current.map((item) =>
-                            item.id === order.id
-                              ? {
-                                  ...item,
-                                  address: String(data.get("address")).trim(),
-                                  courier: String(data.get("courier")).trim(),
-                                  tracking: String(data.get("tracking")).trim(),
-                                  delivery: String(data.get("delivery")).trim(),
-                                }
-                              : item,
-                          ),
-                        );
-                        setEditingShipment(null);
-                      }}
-                    >
-                      {(
-                        [
-                          { key: "address", label: "Delivery address" },
-                          { key: "courier", label: "Courier" },
-                          { key: "tracking", label: "Tracking number" },
-                          { key: "delivery", label: "Expected delivery" },
-                        ] as const
-                      ).map((field) => (
-                        <label key={field.key} className="block font-semibold">
-                          {field.label}
-                          <input
-                            name={field.key}
-                            defaultValue={order[field.key]}
-                            className="mt-1 block w-full rounded-md border border-[var(--hype-line)] bg-[var(--hype-surface)] px-2 py-2 font-normal"
-                          />
-                        </label>
-                      ))}
-                      <div className="flex gap-2">
-                        <button
-                          type="submit"
-                          className="flex-1 rounded-md bg-[var(--hype-pink)] px-3 py-2 font-semibold text-white"
-                        >
-                          Save
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setEditingShipment(null)}
-                          className="flex-1 rounded-md border border-[var(--hype-line)] px-3 py-2 font-semibold"
-                        >
-                          Cancel
-                        </button>
-                      </div>
-                    </form>
-                  ) : (
-                    <dl className="space-y-3 text-xs">
-                      <div>
-                        <dt className="text-[var(--hype-muted)]">
-                          Delivery address
-                        </dt>
-                        <dd className="mt-1">{order.address}</dd>
-                      </div>
-                      <div>
-                        <dt className="text-[var(--hype-muted)]">Courier</dt>
-                        <dd className="mt-1">{order.courier}</dd>
-                      </div>
-                      <div>
-                        <dt className="text-[var(--hype-muted)]">
-                          Tracking number
-                        </dt>
-                        <dd className="mt-1 break-words">{order.tracking}</dd>
-                      </div>
-                      <div>
-                        <dt className="text-[var(--hype-muted)]">
-                          Expected delivery
-                        </dt>
-                        <dd className="mt-1">{order.delivery}</dd>
-                      </div>
-                    </dl>
-                  )}
-                </div>
-              )}
-            </div>
+            <ShipmentDetailsDialog
+              orderId={order.id}
+              shipment={order}
+              canEdit={order.stage < 2}
+              onSave={(shipment) =>
+                setOrders((current) =>
+                  current.map((item) =>
+                    item.id === order.id ? { ...item, ...shipment } : item,
+                  ),
+                )
+              }
+            />
           </aside>
         </article>
       ))}

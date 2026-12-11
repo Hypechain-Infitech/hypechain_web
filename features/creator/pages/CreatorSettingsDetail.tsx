@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { creatorProfile } from "../data/profile";
 import SettingsHeader from "./SettingsHeader";
+import DeleteConfirmation from "@/states/confirmation/DeleteConfirmation";
 
 type Section = "notifications" | "security";
 
@@ -31,7 +32,9 @@ export default function CreatorSettingsDetail({
           <div className="mt-6 divide-y divide-[var(--hype-line)] border-y border-[var(--hype-line)]">
             {[
               "Campaign updates",
-              workspace === "brand" ? "Applications and creator activity" : "Invitations and offers",
+              workspace === "brand"
+                ? "Applications and creator activity"
+                : "Invitations and offers",
               "Payment updates",
             ].map((item) => (
               <label
@@ -62,7 +65,9 @@ export default function CreatorSettingsDetail({
           <div className="mt-6 flex items-center justify-between gap-4 border-y border-[var(--hype-line)] py-4 text-sm">
             <span>Two-factor authentication</span>
             {workspace === "brand" ? (
-              <span className="text-[var(--hype-muted)]">Status unavailable</span>
+              <span className="text-[var(--hype-muted)]">
+                Status unavailable
+              </span>
             ) : creatorProfile.two_factor_confirmed_at ? (
               <span className="text-[var(--hype-muted)]">Enabled</span>
             ) : (
@@ -170,21 +175,21 @@ export default function CreatorSettingsDetail({
               <div>
                 <h3 className="font-semibold">Delete My Account</h3>
                 <p className="mt-2 text-sm leading-6 text-[var(--hype-muted)]">
-                  Permanently delete your account and remove all personal data
-                  from the Hypechain servers.
+                  Permanently delete your account and all associated data.
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={() =>
+              <DeleteConfirmation
+                title="Account Deletion"
+                description="This action cannot be undone. Your account and all associated data will be permanently deleted."
+                triggerLabel="Delete My Account"
+                confirmLabel="Delete Permanently"
+                onConfirm={() =>
                   setDeleteNotice(
-                    "Account deletion is not connected in this preview. No account data was deleted.",
+                    "This action cannot be undone. Your account and all associated data will be permanently deleted.",
                   )
                 }
-                className="shrink-0 rounded-lg bg-red-600 px-5 py-3 text-sm font-semibold text-white hover:bg-red-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-600"
-              >
-                Delete My Account
-              </button>
+                triggerClassName="shrink-0 rounded-lg bg-red-600 px-5 py-3 text-sm font-semibold text-white hover:bg-red-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-600"
+              />
             </div>
             {deleteNotice && (
               <p

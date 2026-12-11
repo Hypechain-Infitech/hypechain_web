@@ -3,6 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import SuspendConfirmation from "@/states/confirmation/SuspendConfirmation";
+import Confirmation from "@/states/confirmation/Confirmation";
 import { formatUserDate, type AdminUser } from "../data/user";
 
 const card =
@@ -45,7 +47,7 @@ export default function UserDetailsPage({ user }: { user: AdminUser }) {
         </div>
         <Link
           href="/admin/users"
-          className="rounded-lg w-full text-center border border-[var(--hype-line)] px-5 py-2.5 text-sm font-semibold text-[var(--hype-muted)] hover:text-[var(--hype-text)]"
+          className="w-full rounded-lg border border-[var(--hype-line)] px-5 py-2.5 text-center text-sm font-semibold text-[var(--hype-muted)] hover:text-[var(--hype-text)] sm:w-auto"
         >
           ← Back to users
         </Link>
@@ -90,23 +92,48 @@ export default function UserDetailsPage({ user }: { user: AdminUser }) {
             ))}
           </dl>
           <div className="space-y-3 pt-4">
-            <button
-              disabled
-              title="Access reset is not connected"
-              className="w-full rounded-lg border border-[var(--hype-line)] px-4 py-2.5 text-sm text-[var(--hype-muted)]"
-            >
-              Reset access
-            </button>
-            <button
-              disabled
-              title="Account suspension is not connected"
-              className="w-full rounded-lg border border-[var(--hype-line)] px-4 py-2.5 text-sm text-[var(--hype-muted)]"
-            >
-              Suspend account
-            </button>
-            <p className="text-xs text-[var(--hype-muted)]">
-              Account actions are unavailable in this preview.
-            </p>
+            <Confirmation
+              title="Reset account access?"
+              description={`Resetting access for${user.name} will immediately gain access to their account.`}
+              triggerLabel="Reset access"
+              confirmLabel="Reset Access"
+              onConfirm={() => {}}
+              triggerClassName="w-full rounded-lg border border-[var(--hype-line)] px-4 py-2.5 text-sm text-[var(--hype-muted)] hover:border-[var(--hype-pink)] hover:text-[var(--hype-text)]"
+            />
+            <SuspendConfirmation
+              icon={
+                <svg viewBox="0 0 96 96" fill="none" className="h-24 w-24">
+                  <circle cx="48" cy="48" r="38" fill="var(--hype-surface)" />
+                  <circle
+                    cx="48"
+                    cy="48"
+                    r="27"
+                    stroke="#dc2626"
+                    strokeWidth="2.5"
+                  />
+                  <circle
+                    cx="48"
+                    cy="40"
+                    r="7"
+                    stroke="#dc2626"
+                    strokeWidth="2.5"
+                  />
+                  <path
+                    d="M35 63c1.5-6 6.5-10 13-10s11.5 4 13 10M28.9 28.9l38.2 38.2"
+                    stroke="#dc2626"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              }
+              title={`Suspend ${user.name}'s account?`}
+              description={`${user.name} will immediately lose access to their account and be signed out of all active sessions.`}
+              triggerLabel="Suspend account"
+              confirmLabel="Suspend Account"
+              onConfirm={() => {}}
+              triggerClassName="w-full rounded-lg border border-[var(--hype-pink)] px-4 py-2.5 text-sm text-[var(--hype-muted)] hover:bg-[var(--hype-soft)] hover:text-[var(--hype-text)]"
+            />
           </div>
         </aside>
         <div className="space-y-6 lg:col-span-2">

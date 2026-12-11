@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import Confirmation from "@/states/confirmation/Confirmation";
 import {
   earningsSummary,
   payoutDetails,
@@ -9,6 +10,10 @@ import {
 
 export default function EearningWithdraw() {
   const [withdrawalNotice, setWithdrawalNotice] = useState("");
+  const [pin, setPin] = useState<string[]>(["", "", "", ""]);
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  const pinInputs = useRef<(HTMLInputElement | null)[]>([]);
+  const formRef = useRef<HTMLFormElement>(null);
   const availableBalance = earningsSummary.find(
     (item) => item.label === "Available Balance",
   );
@@ -66,13 +71,12 @@ export default function EearningWithdraw() {
             </div>
 
             <form
+              ref={formRef}
               className="mt-8"
               onSubmit={(event) => {
                 event.preventDefault();
-                event.currentTarget.reset();
-                setWithdrawalNotice(
-                  "Withdrawals are not connected in this preview. No request was sent.",
-                );
+                setWithdrawalNotice("");
+                setConfirmOpen(true);
               }}
             >
               <div className="space-y-5">
@@ -123,22 +127,30 @@ export default function EearningWithdraw() {
                     className="mt-2 w-full rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] px-3 py-3 text-sm text-[var(--hype-text)]"
                   />
                 </label>
-                <label
-                  htmlFor="withdrawal-pin"
-                  className="block text-sm font-medium"
-                >
-                  Withdrawal PIN
-                  <input
-                    id="withdrawal-pin"
-                    name="pin"
-                    type="password"
-                    inputMode="numeric"
-                    autoComplete="off"
-                    required
-                    placeholder="Enter your withdrawal PIN"
-                    className="mt-2 w-full rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] px-3 py-3 text-sm text-[var(--hype-text)]"
-                  />
-                </label>
+                <fieldset>
+                  <legend className="text-sm font-medium">Withdrawal PIN</legend>
+                  <div className="mt-2 flex gap-3">
+                    {pin.map((digit, index) => (
+                      <input key={index} ref={(element) => { pinInputs.current[index] = element; }} type="password" inputMode="numeric" autoComplete="off" maxLength={1} required value={digit} aria-label={`Withdrawal PIN digit ${index + 1} of 4`}
+                        onChange={(event) => {
+                          const value = event.target.value;
+                          if (value && !/^\d$/.test(value)) return;
+                          setPin((current) => current.map((item, i) => i === index ? value : item));
+                          if (value && index < 3) pinInputs.current[index + 1]?.focus();
+                        }}
+                        onKeyDown={(event) => { if (event.key === "Backspace" && !digit && index > 0) pinInputs.current[index - 1]?.focus(); }}
+                        onPaste={(event) => {
+                          const value = event.clipboardData.getData("text").trim();
+                          if (!/^\d+$/.test(value)) return;
+                          event.preventDefault();
+                          const digits = value.slice(0, 4 - index).split("");
+                          setPin((current) => current.map((item, i) => i >= index && i < index + digits.length ? digits[i - index] : item));
+                          pinInputs.current[Math.min(index + digits.length, 3)]?.focus();
+                        }}
+                        className="h-14 w-14 rounded-xl border border-[var(--hype-line)] bg-[var(--hype-surface2)] text-center text-lg font-semibold outline-none focus:border-[var(--hype-pink)]" />
+                    ))}
+                  </div>
+                </fieldset>
                 <p className="text-xs leading-5 text-[var(--hype-muted)]">
                   Your withdrawal PIN is set.{" "}
                   <Link
@@ -165,6 +177,20 @@ export default function EearningWithdraw() {
                 </p>
               )}
             </form>
+            <Confirmation
+              open={confirmOpen}
+              onOpenChange={setConfirmOpen}
+              hideTrigger
+              title="Withdraw funds?"
+              description="Confirm your withdrawal request."
+              triggerLabel="Withdraw funds"
+              confirmLabel="Withdraw funds"
+              onConfirm={() => {
+                formRef.current?.reset();
+                setPin(["", "", "", ""]);
+                setWithdrawalNotice("Withdrawals are not connected in this preview. No request was sent.");
+              }}
+            />
           </section>
 
           <div className="space-y-6">

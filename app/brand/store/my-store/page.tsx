@@ -3,5 +3,9 @@ import BrandMyStoreLoadingPage from "@/states/loading/BrandMyStoreLoadingPage";
 import { Suspense } from "react";
 
 export default function page() {
-  return <Suspense fallback={<BrandMyStoreLoadingPage />}><BrandMyStorePage /></Suspense>;
+  return (
+    <Suspense fallback={<BrandMyStoreLoadingPage />}>
+      <BrandMyStorePage />
+    </Suspense>
+  );
 }

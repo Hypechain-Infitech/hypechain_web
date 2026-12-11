@@ -11,6 +11,8 @@ import AddProductModal from "@/features/brand/components/AddProductModal";
 import EditProductModal from "@/features/brand/components/EditProductModal";
 import { brandProfile } from "@/features/brand/data/profile";
 import { initialStoreProducts } from "@/features/brand/data/store";
+import Confirmation from "@/states/confirmation/Confirmation";
+import CancelConfirmation from "@/states/confirmation/CancelConfirmation";
 
 // const badges = [
 //   ["Verified Safaricom Reseller", "bg-amber-50 text-amber-600"],
@@ -25,12 +27,14 @@ export default function BrandMyStorePage() {
   const searchParams = useSearchParams();
   const addDialogRef = useRef<HTMLDialogElement>(null);
   const editDialogRef = useRef<HTMLDialogElement>(null);
-  const [storeProducts, setStoreProducts] = useState(() => initialStoreProducts.map((product) => ({ ...product })));
+  const [storeProducts, setStoreProducts] = useState(() =>
+    initialStoreProducts.map((product) => ({ ...product })),
+  );
   const [editingIndex, setEditingIndex] = useState<number | null>(null);
   const [image, setImage] = useState("");
-  const [activeTab, setActiveTab] = useState<"products" | "orders" | "inventory">(
-    () => searchParams.get("tab") === "orders" ? "orders" : "products",
-  );
+  const [activeTab, setActiveTab] = useState<
+    "products" | "orders" | "inventory"
+  >(() => (searchParams.get("tab") === "orders" ? "orders" : "products"));
   const [search, setSearch] = useState("");
   const [selected, setSelected] = useState<string[]>([]);
   const [selectedOnly, setSelectedOnly] = useState(false);
@@ -86,7 +90,10 @@ export default function BrandMyStorePage() {
                 Preview My Store
               </Link>
             </div>
-            <Link href="/brand/store" className="mt-3 inline-flex items-center gap-2 rounded-md border border-[var(--hype-line)] bg-[var(--hype-surface)] px-3 py-2.5 text-xs font-semibold text-[var(--hype-text)] hover:border-[var(--hype-pink)] sm:hidden">
+            <Link
+              href="/brand/store"
+              className="mt-3 inline-flex items-center gap-2 rounded-md border border-[var(--hype-line)] bg-[var(--hype-surface)] px-3 py-2.5 text-xs font-semibold text-[var(--hype-text)] hover:border-[var(--hype-pink)] sm:hidden"
+            >
               <ArrowLeft size={15} aria-hidden="true" /> Back to Store
             </Link>
           </div>
@@ -111,14 +118,24 @@ export default function BrandMyStorePage() {
                 if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
                   event.preventDefault();
                   const tabs = ["products", "orders", "inventory"] as const;
-                  const next = tabs[(tabs.indexOf(tab) + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length];
+                  const next =
+                    tabs[
+                      (tabs.indexOf(tab) +
+                        (event.key === "ArrowRight" ? 1 : -1) +
+                        tabs.length) %
+                        tabs.length
+                    ];
                   setActiveTab(next);
                   document.getElementById(`${next}-tab`)?.focus();
                 }
               }}
               className={`border-b-2 px-1 pb-3 text-sm font-semibold ${activeTab === tab ? "border-[var(--hype-pink)] text-[var(--hype-pink2)]" : "border-transparent text-[var(--hype-muted)] hover:text-[var(--hype-text)]"}`}
             >
-              {tab === "products" ? "Products" : tab === "orders" ? "Orders" : "Inventory"}
+              {tab === "products"
+                ? "Products"
+                : tab === "orders"
+                  ? "Orders"
+                  : "Inventory"}
             </button>
           ))}
         </div>
@@ -215,20 +232,35 @@ export default function BrandMyStorePage() {
                       Edit product
                       <span className="sr-only"> {product.title}</span>
                     </button>
-                    <button
-                      type="button"
-                      aria-pressed={isSelected}
-                      onClick={() =>
-                        setSelected(
-                          isSelected
-                            ? selected.filter((name) => name !== product.name)
-                            : [...selected, product.name],
-                        )
-                      }
-                      className={`mt-3 w-full rounded-sm border border-[var(--hype-pink)] py-1.5 text-[10px] font-medium ${isSelected ? "bg-[var(--hype-pink)] text-white" : "text-[var(--hype-pink2)] hover:bg-[var(--hype-soft)]"}`}
-                    >
-                      {isSelected ? "Selected" : "Select"}
-                    </button>
+                    {isSelected ? (
+                      <CancelConfirmation
+                        title="Remove product from shop?"
+                        description={`Remove ${product.title} from your selection? This change only applies on this page and is not saved to your shop.`}
+                        triggerLabel="Selected"
+                        confirmLabel="Remove product"
+                        onConfirm={() =>
+                          setSelected((current) =>
+                            current.filter((name) => name !== product.name),
+                          )
+                        }
+                        triggerClassName="mt-3 w-full rounded-sm border border-[var(--hype-pink)] bg-[var(--hype-pink)] py-1.5 text-[10px] font-medium text-white"
+                      />
+                    ) : (
+                      <Confirmation
+                        title="Add product to shop?"
+                        description={`Add ${product.title} to your shop? Customers will be able to view and purchase it once added.`}
+                        triggerLabel="Select"
+                        confirmLabel="Add product"
+                        triggerClassName="mt-3 w-full rounded-sm border border-[var(--hype-pink)] py-1.5 text-[10px] font-medium text-[var(--hype-pink2)] hover:bg-[var(--hype-soft)]"
+                        onConfirm={() =>
+                          setSelected((current) =>
+                            current.includes(product.name)
+                              ? current
+                              : [...current, product.name],
+                          )
+                        }
+                      />
+                    )}
                   </div>
                 </article>
               );
@@ -248,8 +280,22 @@ export default function BrandMyStorePage() {
         >
           <StoreOrders />
         </div>
-        <div id="inventory-panel" role="tabpanel" aria-labelledby="inventory-tab" hidden={activeTab !== "inventory"}>
-          <StoreInventory products={storeProducts} onUpdateQuantity={(index, quantity) => setStoreProducts((current) => current.map((product, productIndex) => productIndex === index ? { ...product, quantity } : product))} />
+        <div
+          id="inventory-panel"
+          role="tabpanel"
+          aria-labelledby="inventory-tab"
+          hidden={activeTab !== "inventory"}
+        >
+          <StoreInventory
+            products={storeProducts}
+            onUpdateQuantity={(index, quantity) =>
+              setStoreProducts((current) =>
+                current.map((product, productIndex) =>
+                  productIndex === index ? { ...product, quantity } : product,
+                ),
+              )
+            }
+          />
         </div>
       </div>
       <AddProductModal

@@ -1,7 +1,12 @@
 import Link from "next/link";
 import type { payoutDetails } from "@/features/creator/data/earnings";
+import DownloadConfirmation from "@/states/confirmation/DownloadConfirmation";
 
-export default function FinanceEarningDetails({ payout }: { payout: typeof payoutDetails }) {
+export default function FinanceEarningDetails({
+  payout,
+}: {
+  payout: typeof payoutDetails;
+}) {
   const statement = [
     "Sample payout statement · Preview only",
     `Reference: ${payout.record}`,
@@ -45,13 +50,14 @@ export default function FinanceEarningDetails({ payout }: { payout: typeof payou
           <span className="rounded-md bg-[var(--hype-soft)] px-3 py-1.5 text-xs text-[var(--hype-amber)]">
             {payout.status}
           </span>
-          <a
-            href={`data:text/plain;charset=utf-8,${encodeURIComponent(statement)}`}
-            download={`${payout.record}-preview.txt`}
-            className="rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] px-10 py-3 text-center text-[13px] font-semibold text-[var(--hype-muted)] hover:border-[var(--hype-pink)]"
-          >
-            Download statement
-          </a>
+          <DownloadConfirmation
+            title="Download statement?"
+            description="Download the sample payout statement for this preview."
+            filename={`${payout.record}-preview.txt`}
+            content={statement}
+            triggerLabel="Download statement"
+            triggerClassName="rounded-lg border border-[var(--hype-pink)] bg-[var(--hype-surface)] px-10 py-3 text-center text-[13px] font-semibold text-[var(--hype-muted)] hover:bg-[var(--hype-soft)]"
+          />
         </div>
         <div className="mt-6 grid items-start gap-6 lg:grid-cols-[2fr_1fr]">
           <div className="space-y-6">

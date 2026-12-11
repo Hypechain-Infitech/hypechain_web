@@ -1,5 +1,6 @@
 ﻿import type { collaborations } from "@/features/creator/data/collaborations";
 import { asterCollaborationBrief } from "@/features/creator/data/collaborationBrief";
+import DownloadConfirmation from "@/states/confirmation/DownloadConfirmation";
 
 export default function CollaboratorBrief({
   collaboration,
@@ -31,13 +32,14 @@ export default function CollaboratorBrief({
   return (
     <div className="mt-7">
       <div className="mb-5 flex justify-end">
-        <a
-          href={`data:text/plain;charset=utf-8,${encodeURIComponent(download)}`}
-          download={`${collaboration.id}-brief.txt`}
-          className="rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] px-10 py-3 text-center text-[13px] font-semibold text-[var(--hype-muted)] hover:border-[var(--hype-pink)] hover:text-[var(--hype-text)]"
-        >
-          Download brief
-        </a>
+        <DownloadConfirmation
+          title="Download brief?"
+          description="Download the campaign brief as a text file."
+          filename={`${collaboration.id}-brief.txt`}
+          content={download}
+          triggerLabel="Download brief"
+          triggerClassName="rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] px-10 py-3 text-center text-[13px] font-semibold text-[var(--hype-muted)] hover:border-[var(--hype-pink)] hover:text-[var(--hype-text)]"
+        />
       </div>
       <div className="grid items-start gap-6 lg:grid-cols-[2fr_1fr]">
         <section className="rounded-xl border border-[var(--hype-line)] bg-[var(--hype-surface)] p-6 lg:min-h-[674px]">

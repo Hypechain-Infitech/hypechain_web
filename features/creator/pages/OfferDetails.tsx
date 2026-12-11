@@ -7,6 +7,9 @@ import {
   type partnerships,
 } from "@/features/creator/data/offers";
 import { offerDetails } from "@/features/creator/data/offerDetails";
+import Confirmation from "@/states/confirmation/Confirmation";
+import SuspendConfirmation from "@/states/confirmation/SuspendConfirmation";
+import DownloadConfirmation from "@/states/confirmation/DownloadConfirmation";
 
 const termsText = [
   pendingOffer.campaign,
@@ -82,21 +85,23 @@ export default function OfferDetails({
                 : "Decision required"}
           </span>
           <div className="flex flex-wrap gap-3">
-          <a
-            href={`data:text/plain;charset=utf-8,${encodeURIComponent(downloadText)}`}
-            download={`${acceptedOffer?.id ?? pendingOffer.id}-terms.txt`}
-            className="rounded-lg border border-[var(--hype-pink)] bg-[var(--hype-surface)] px-6 py-3 text-center text-[13px] font-semibold text-[var(--hype-pink2)] hover:bg-[var(--hype-soft)]"
-          >
-            Download terms
-          </a>
-          <button
-            type="button"
-            disabled
-            title="A signed contract is not available in this preview"
-            className="cursor-not-allowed rounded-lg bg-[var(--hype-pink)] px-6 py-3 text-[13px] font-semibold text-white opacity-50"
-          >
-            Download Signed Contract
-          </button>
+          <DownloadConfirmation
+            title="Download terms?"
+            description="Download a copy of the offer terms."
+            filename={`${acceptedOffer?.id ?? pendingOffer.id}-terms.txt`}
+            content={downloadText}
+            triggerLabel="Download terms"
+            triggerClassName="rounded-lg border border-[var(--hype-pink)] bg-[var(--hype-surface)] px-6 py-3 text-center text-[13px] font-semibold text-[var(--hype-pink2)] hover:bg-[var(--hype-soft)]"
+          />
+          <DownloadConfirmation
+            title="Download signed contract?"
+            description="Download a copy of your signed contract."
+            filename="signed-contract.txt"
+            content=""
+            triggerLabel="Download Signed Contract"
+            confirmDisabled
+            triggerClassName="rounded-lg bg-[var(--hype-pink)] px-6 py-3 text-[13px] font-semibold text-white hover:bg-[var(--hype-pink2)]"
+          />
           </div>
         </div>
         <p className="mt-2 text-right text-xs text-[var(--hype-muted)]">
@@ -173,21 +178,24 @@ export default function OfferDetails({
                     />
                     I have read and accept the offer terms.
                   </label>
-                  <button
-                    type="button"
+                  <Confirmation
+                    title="Accept this offer?"
+                    description="Confirm that you accept the offer and its terms."
+                    triggerLabel="Accept offer"
+                    confirmLabel="Accept offer"
                     disabled={!acceptedTerms}
-                    onClick={() => setDecision("accepted")}
-                    className="mt-6 w-full rounded-lg bg-[var(--hype-pink)] px-4 py-3 text-[13px] font-semibold text-white hover:bg-[var(--hype-pink2)] disabled:cursor-not-allowed disabled:opacity-50"
-                  >
-                    Accept offer
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setDecision("declined")}
-                    className="mt-4 w-full rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface2)] px-4 py-3 text-[13px] font-semibold text-[var(--hype-text)] hover:border-[var(--hype-pink)] hover:bg-[var(--hype-soft)]"
-                  >
-                    Decline offer
-                  </button>
+                    onConfirm={() => setDecision("accepted")}
+                    triggerClassName="mt-6 w-full rounded-lg bg-[var(--hype-pink)] px-4 py-3 text-[13px] font-semibold text-white hover:bg-[var(--hype-pink2)] disabled:cursor-not-allowed disabled:opacity-50"
+                  />
+                  <SuspendConfirmation
+                    title="Decline this offer?"
+                    description="Are you sure you want to decline this offer?"
+                    triggerLabel="Decline offer"
+                    confirmLabel="Decline offer"
+                    cancelLabel="Keep offer"
+                    onConfirm={() => setDecision("declined")}
+                    triggerClassName="mt-4 w-full rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface2)] px-4 py-3 text-[13px] font-semibold text-[var(--hype-text)] hover:border-[var(--hype-pink)] hover:bg-[var(--hype-soft)]"
+                  />
                 </>
               ))}
             <p className="mt-6 text-xs text-[var(--hype-amber)]">

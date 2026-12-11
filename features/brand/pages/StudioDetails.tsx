@@ -3,6 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import type { StudioSubmission } from "@/features/brand/data/studio";
+import Confirmation from "@/states/confirmation/Confirmation";
+import SuspendConfirmation from "@/states/confirmation/SuspendConfirmation";
+import { MessageSquareText } from "lucide-react";
 
 export default function StudioDetails({
   submission,
@@ -31,7 +34,7 @@ export default function StudioDetails({
           </div>
           <Link
             href="/brand/studio"
-            className="rounded-lg w-full border border-[var(--hype-line)] bg-[var(--hype-surface)] px-4 py-3 text-center text-sm font-semibold text-[var(--hype-muted)] hover:border-[var(--hype-pink)]"
+            className="w-full rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] px-4 py-3 text-center text-sm font-semibold text-[var(--hype-muted)] hover:border-[var(--hype-pink)] sm:w-auto"
           >
             Back to studio
           </Link>
@@ -121,21 +124,24 @@ export default function StudioDetails({
                     className="mt-3 min-h-24 w-full rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface2)] p-3 text-sm outline-none focus:border-[var(--hype-pink)]"
                   />
                   <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                    <button
-                      type="button"
-                      disabled={!feedback.trim()}
-                      onClick={() => setResult("Changes requested")}
-                      className="flex-1 rounded-lg border border-[var(--hype-line)] px-4 py-3 text-sm font-semibold text-[var(--hype-muted)] hover:border-[var(--hype-pink)] disabled:opacity-50"
-                    >
-                      Request changes
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setResult("Content approved")}
-                      className="flex-1 rounded-lg bg-[var(--hype-pink)] px-4 py-3 text-sm font-semibold text-white hover:bg-[var(--hype-pink2)]"
-                    >
-                      Approve content
-                    </button>
+                    <SuspendConfirmation
+                      title="Request changes?"
+                      description="This is a preview. Your feedback will not be sent to the creator."
+                      triggerLabel="Request changes"
+                      confirmLabel="Request changes"
+                      cancelLabel="Keep editing"
+                      icon={<MessageSquareText className="h-12 w-12 text-[var(--hype-pink)]" aria-hidden="true" />}
+                      onConfirm={() => setResult("Changes requested")}
+                      triggerClassName="flex-1 rounded-lg border border-[var(--hype-pink)] px-4 py-3 text-sm font-semibold text-[var(--hype-muted)] hover:bg-[var(--hype-soft)] disabled:opacity-50"
+                    />
+                    <Confirmation
+                      title="Approve this content?"
+                      description="This is a preview. No approval will be submitted."
+                      triggerLabel="Approve content"
+                      confirmLabel="Approve content"
+                      onConfirm={() => setResult("Content approved")}
+                      triggerClassName="flex-1 rounded-lg bg-[var(--hype-pink)] px-4 py-3 text-sm font-semibold text-white hover:bg-[var(--hype-pink2)]"
+                    />
                   </div>
                 </>
               ))}

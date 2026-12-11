@@ -1,10 +1,15 @@
 import Link from "next/link";
 import type { BrandCollaborationDetails } from "../data/collaborationDetails";
+import FlagForReview from "../components/FlagForReview";
 
 const card =
   "rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] p-6";
 
-export default function CollaborationDetailsPage({ collaboration }: { collaboration: BrandCollaborationDetails }) {
+export default function CollaborationDetailsPage({
+  collaboration,
+}: {
+  collaboration: BrandCollaborationDetails;
+}) {
   const approved = collaboration.deliverables.filter(
     (item) => item.status === "Approved",
   ).length;
@@ -60,22 +65,13 @@ export default function CollaborationDetailsPage({ collaboration }: { collaborat
             ))}
           </dl>
           <div className="mt-auto space-y-3 pt-12">
-            <button
-              type="button"
-              disabled
-              title="Creator account is not connected to this sample"
-              className="w-full rounded-lg border border-[var(--hype-line)] px-4 py-2 text-sm text-[var(--hype-muted)]"
+            <Link
+              href={`/brand/creators/${encodeURIComponent(collaboration.creatorId)}`}
+              className="block w-full rounded-lg border border-[var(--hype-line)] px-4 py-2 text-center text-sm text-[var(--hype-muted)] hover:border-[var(--hype-pink)] hover:text-[var(--hype-text)]"
             >
               View creator account
-            </button>
-            <button
-              type="button"
-              disabled
-              title="Review actions are not available yet"
-              className="w-full rounded-lg border border-[var(--hype-line)] px-4 py-2 text-sm text-[var(--hype-muted)]"
-            >
-              Flag for review
-            </button>
+            </Link>
+            <FlagForReview />
             <p className="pt-2 text-xs leading-5 text-[var(--hype-muted)]">
               Agreement accepted {collaboration.accepted}.<br />
               Administrative actions are logged.

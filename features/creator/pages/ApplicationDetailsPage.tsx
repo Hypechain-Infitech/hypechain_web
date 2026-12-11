@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { applications } from "@/features/creator/data/applications";
 import { asterApplicationDetails } from "@/features/creator/data/applicationDetails";
+import SuspendConfirmation from "@/states/confirmation/SuspendConfirmation";
 
 type Application = (typeof applications)[number];
 
@@ -123,13 +124,15 @@ export default function ApplicationDetailsPage({
                   Withdrawal selected in this preview. No request was sent.
                 </p>
               ) : (
-                <button
-                  type="button"
-                  onClick={() => setWithdrawn(true)}
-                  className="mt-7 w-full rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] px-4 py-3 text-[13px] font-semibold text-[var(--hype-muted)] hover:border-[var(--hype-pink)] hover:text-[var(--hype-text)]"
-                >
-                  Withdraw application
-                </button>
+                <SuspendConfirmation
+                  title="Withdraw application?"
+                  description="Are you sure you want to withdraw this application?"
+                  triggerLabel="Withdraw application"
+                  confirmLabel="Withdraw application"
+                  cancelLabel="Keep application"
+                  onConfirm={() => setWithdrawn(true)}
+                  triggerClassName="mt-7 w-full rounded-lg border border-[var(--hype-pink)] bg-[var(--hype-surface)] px-4 py-3 text-[13px] font-semibold text-[var(--hype-muted)] hover:bg-[var(--hype-soft)] hover:text-[var(--hype-text)]"
+                />
               ))}
           </div>
         </div>

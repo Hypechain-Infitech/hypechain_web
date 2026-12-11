@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import Confirmation from "@/states/confirmation/Confirmation";
 
 const fields = [
   { id: "country", label: "Country of bank account", value: "United States" },
@@ -17,11 +18,75 @@ const fields = [
   { id: "type", label: "Account type", value: "Checking", wide: true },
 ];
 
+function PinInput({
+  label,
+  value,
+  onChange,
+}: {
+  label: string;
+  value: string[];
+  onChange: (value: string[]) => void;
+}) {
+  const inputs = useRef<(HTMLInputElement | null)[]>([]);
+  const [visible, setVisible] = useState(false);
+  return (
+    <fieldset>
+      <legend className="text-sm font-medium">{label}</legend>
+      <div className="mt-2 flex gap-3">
+        {value.map((digit, index) => (
+          <input
+            key={index}
+            ref={(element) => {
+              inputs.current[index] = element;
+            }}
+            type={visible ? "text" : "password"}
+            inputMode="numeric"
+            autoComplete="off"
+            maxLength={1}
+            required
+            value={digit}
+            aria-label={`${label}, digit ${index + 1} of 4`}
+            onChange={(event) => {
+              const next = event.target.value;
+              if (next && !/^\d$/.test(next)) return;
+              onChange(value.map((item, i) => (i === index ? next : item)));
+              if (next && index < 3) inputs.current[index + 1]?.focus();
+            }}
+            onKeyDown={(event) => {
+              if (event.key === "Backspace" && !digit && index > 0)
+                inputs.current[index - 1]?.focus();
+            }}
+            onPaste={(event) => {
+              const text = event.clipboardData.getData("text").trim();
+              if (!/^\d+$/.test(text)) return;
+              event.preventDefault();
+              const digits = text.slice(0, 4 - index).split("");
+              onChange(
+                value.map((item, i) =>
+                  i >= index && i < index + digits.length
+                    ? digits[i - index]
+                    : item,
+                ),
+              );
+              inputs.current[Math.min(index + digits.length, 3)]?.focus();
+            }}
+            className="h-14 w-14 rounded-xl border border-[var(--hype-line)] bg-[var(--hype-surface2)] text-center text-lg font-semibold outline-none focus:border-[var(--hype-pink)]"
+          />
+        ))}
+      </div>
+      <button type="button" onClick={() => setVisible((current) => !current)} aria-pressed={visible} className="mt-2 text-xs font-semibold text-[var(--hype-pink2)] hover:underline">
+        {visible ? "Hide" : "Show"} {label}
+      </button>
+    </fieldset>
+  );
+}
+
 export default function EarningSettingUp() {
-  const [pin, setPin] = useState("");
-  const [confirmPin, setConfirmPin] = useState("");
+  const [pin, setPin] = useState<string[]>(["", "", "", ""]);
+  const [confirmPin, setConfirmPin] = useState<string[]>(["", "", "", ""]);
   const [pinError, setPinError] = useState("");
   const [pinNotice, setPinNotice] = useState("");
+  const [confirmOpen, setConfirmOpen] = useState(false);
 
   return (
     <div className="min-h-[calc(100vh-72px)] bg-[var(--hype-bg)] px-5 pb-20 pt-9 text-[var(--hype-text)] md:px-9">
@@ -124,69 +189,19 @@ export default function EarningSettingUp() {
             className="mt-6 max-w-2xl"
             onSubmit={(event) => {
               event.preventDefault();
-              if (pin !== confirmPin) {
+              if (pin.join("") !== confirmPin.join("")) {
                 setPinError("PINs do not match.");
                 setPinNotice("");
                 return;
               }
 
               setPinError("");
-              setPin("");
-              setConfirmPin("");
-              setPinNotice(
-                "PIN setup is not connected in this preview. No PIN was saved.",
-              );
+              setConfirmOpen(true);
             }}
           >
             <div className="grid gap-5 sm:grid-cols-2">
-              <label
-                htmlFor="withdrawal-pin"
-                className="block text-sm font-medium"
-              >
-                4-digit PIN
-                <input
-                  id="withdrawal-pin"
-                  name="pin"
-                  type="password"
-                  inputMode="numeric"
-                  autoComplete="new-password"
-                  pattern="[0-9]{4}"
-                  maxLength={4}
-                  required
-                  value={pin}
-                  onChange={(event) => {
-                    setPin(event.target.value.replace(/\D/g, "").slice(0, 4));
-                    setPinError("");
-                    setPinNotice("");
-                  }}
-                  className="mt-2 w-full rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] px-3 py-3 text-sm text-[var(--hype-text)]"
-                />
-              </label>
-              <label
-                htmlFor="confirm-withdrawal-pin"
-                className="block text-sm font-medium"
-              >
-                Confirm PIN
-                <input
-                  id="confirm-withdrawal-pin"
-                  name="confirm-pin"
-                  type="password"
-                  inputMode="numeric"
-                  autoComplete="new-password"
-                  pattern="[0-9]{4}"
-                  maxLength={4}
-                  required
-                  value={confirmPin}
-                  onChange={(event) => {
-                    setConfirmPin(
-                      event.target.value.replace(/\D/g, "").slice(0, 4),
-                    );
-                    setPinError("");
-                    setPinNotice("");
-                  }}
-                  className="mt-2 w-full rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] px-3 py-3 text-sm text-[var(--hype-text)]"
-                />
-              </label>
+              <PinInput label="4-digit PIN" value={pin} onChange={(value) => { setPin(value); setPinError(""); setPinNotice(""); }} />
+              <PinInput label="Confirm PIN" value={confirmPin} onChange={(value) => { setConfirmPin(value); setPinError(""); setPinNotice(""); }} />
             </div>
             {pinError && (
               <p role="alert" className="mt-4 text-sm text-red-400">
@@ -203,11 +218,25 @@ export default function EarningSettingUp() {
             )}
             <button
               type="submit"
-              className="mt-6 rounded-lg bg-[var(--hype-pink)] px-6 py-3 text-sm font-semibold text-[var(--hype-bg)] hover:bg-[var(--hype-pink2)]"
+              className="mt-6 rounded-lg bg-[var(--hype-pink)] px-6 py-3 text-sm font-semibold text-white hover:bg-[var(--hype-pink2)]"
             >
               Set withdrawal PIN
             </button>
           </form>
+          <Confirmation
+            open={confirmOpen}
+            onOpenChange={setConfirmOpen}
+            hideTrigger
+            title="Set withdrawal PIN?"
+            description="Confirm your withdrawal PIN."
+            triggerLabel="Set withdrawal PIN"
+            confirmLabel="Confirm"
+            onConfirm={() => {
+              setPin(["", "", "", ""]);
+              setConfirmPin(["", "", "", ""]);
+              setPinNotice("PIN setup is not connected in this preview. No PIN was saved.");
+            }}
+          />
         </section>
       </div>
     </div>

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Eye } from "lucide-react";
+import DownloadConfirmation from "@/states/confirmation/DownloadConfirmation";
 import {
   campaignBudgets,
   financeSummary,
@@ -73,13 +74,15 @@ export default function FinancesPage() {
           <span className="w-full rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] px-8 py-3 text-[13px] font-semibold text-[var(--hype-muted)] sm:w-auto">
             This month
           </span>
-          <a
-            href={`data:text/csv;charset=utf-8,${encodeURIComponent(csv)}`}
-            download="brand-transactions-preview.csv"
-            className="w-full rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] px-8 py-3 text-center text-[13px] font-semibold text-[var(--hype-muted)] hover:border-[var(--hype-pink)] sm:w-auto"
-          >
-            Download statement
-          </a>
+          <DownloadConfirmation
+            title="Download statement?"
+            description="Download a CSV of the sample transactions shown in this preview."
+            filename="brand-transactions-preview.csv"
+            content={csv}
+            mimeType="text/csv;charset=utf-8"
+            triggerLabel="Download statement"
+            triggerClassName="w-full rounded-lg border border-[var(--hype-pink)] bg-[var(--hype-surface)] px-8 py-3 text-center text-[13px] font-semibold text-[var(--hype-muted)] hover:bg-[var(--hype-soft)] sm:w-auto"
+          />
         </div>
         <div className="mt-5 grid gap-6 md:grid-cols-3">
           {financeSummary.map((item) => (

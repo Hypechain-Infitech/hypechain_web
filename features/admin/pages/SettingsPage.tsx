@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import DeleteConfirmation from "@/states/confirmation/DeleteConfirmation";
 import {
   adminSafeguards,
   adminSettingSections,
@@ -48,6 +49,7 @@ const fields: {
 
 export default function SettingsPage() {
   const [section, setSection] = useState<SettingsSection>("General");
+  const [deleteNotice, setDeleteNotice] = useState("");
   const [settings, setSettings] = useState<Settings>(defaultAdminSettings);
   const changed = fields.some(
     ({ key }) => settings[key] !== defaultAdminSettings[key],
@@ -174,6 +176,35 @@ export default function SettingsPage() {
               </dl>
             </section>
           )}
+          {section === "Security & sessions" && (
+            <section>
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-5 rounded-lg border border-red-500/30 p-5">
+                <div>
+                  <h3 className="font-semibold">Delete My Account</h3>
+                  <p className="mt-2 text-sm leading-6 text-[var(--hype-muted)]">
+                    Permanently delete your account and all associated data.
+                  </p>
+                </div>
+                <DeleteConfirmation
+                  title="Account Deletion"
+                  description="This action cannot be undone. Your account and all associated data will be permanently deleted."
+                  triggerLabel="Delete My Account"
+                  confirmLabel="Delete Permanently"
+                  onConfirm={() =>
+                    setDeleteNotice(
+                      "Account deletion is not connected in this preview. No account data was deleted.",
+                    )
+                  }
+                  triggerClassName="shrink-0 rounded-lg bg-red-600 px-5 py-3 text-sm font-semibold text-white hover:bg-red-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-600"
+                />
+              </div>
+              {deleteNotice && (
+                <p role="status" className="mt-4 text-sm text-[var(--hype-muted)]">
+                  {deleteNotice}
+                </p>
+              )}
+            </section>
+          )}
           <section className="rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] p-4 sm:p-6">
             <h2 className="text-lg font-semibold">
               Security & access safeguards
@@ -204,10 +235,6 @@ export default function SettingsPage() {
           </section>
         </div>
       </div>
-      <footer className="mt-8 flex flex-wrap justify-between gap-3 text-xs text-[var(--hype-muted)]">
-        <p>Hypechain administration · Example data</p>
-        <p>All times UTC</p>
-      </footer>
     </div>
   );
 }

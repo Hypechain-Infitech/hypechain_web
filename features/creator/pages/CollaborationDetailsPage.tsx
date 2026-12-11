@@ -61,7 +61,6 @@ export default function CollaborationDetailsPage({
               type="button"
               aria-pressed={tab === item}
               onClick={() => setTab(item)}
-  
               className={`border-b-2 pb-4 text-sm font-medium ${tab === item ? "border-[var(--hype-pink)] text-[var(--hype-pink2)]" : "border-transparent text-[var(--hype-muted)]"}`}
             >
               {item}

@@ -4,7 +4,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { Check, Copy, Search, SlidersHorizontal } from "lucide-react";
 import { useState } from "react";
-import { products, productNames, storeCreator } from "@/features/creator/data/store";
+import {
+  products,
+  productNames,
+  storeCreator,
+} from "@/features/creator/data/store";
+import CancelConfirmation from "@/states/confirmation/CancelConfirmation";
+import Confirmation from "@/states/confirmation/Confirmation";
 
 // const badges = [
 //   ["Verified Safaricom Reseller", "bg-amber-50 text-amber-600"],
@@ -162,25 +168,49 @@ export default function MyStore() {
                   />
                 </div>
                 <div className="px-1 pb-1 pt-3">
-                  <h2 className="text-xs font-bold text-[var(--hype-text)]">{productNames[products.indexOf(product)]}</h2>
+                  <h2 className="text-xs font-bold text-[var(--hype-text)]">
+                    {productNames[products.indexOf(product)]}
+                  </h2>
                   <p className="mt-1 min-h-8 text-[11px] text-[var(--hype-muted)]">
                     {product.name}
                   </p>
-                  <div className="mt-2 flex items-start justify-between gap-2"><p className="shrink-0 text-xs font-bold">KSH {product.price}</p><p className="text-right text-[10px] text-[var(--hype-muted)]"><span>Qty: 1</span></p></div>
-                  <button
-                    type="button"
-                    aria-pressed={isSelected}
-                    onClick={() =>
-                      setSelected(
-                        isSelected
-                          ? selected.filter((name) => name !== product.name)
-                          : [...selected, product.name],
-                      )
-                    }
-                    className={`mt-3 w-full rounded-sm border border-[var(--hype-pink)] py-1.5 text-[10px] font-medium ${isSelected ? "bg-[var(--hype-pink)] text-white" : "text-[var(--hype-pink2)] hover:bg-[var(--hype-soft)]"}`}
-                  >
-                    {isSelected ? "Selected" : "Select"}
-                  </button>
+                  <div className="mt-2 flex items-start justify-between gap-2">
+                    <p className="shrink-0 text-xs font-bold">
+                      KSH {product.price}
+                    </p>
+                    <p className="text-right text-[10px] text-[var(--hype-muted)]">
+                      <span>Qty: 1</span>
+                    </p>
+                  </div>
+                    {isSelected ? (
+                      <CancelConfirmation
+                        title="Remove product from shop?"
+                        description={`Remove ${product.name} from your shop?`}
+                        triggerLabel="Selected"
+                        confirmLabel="Remove product"
+                        onConfirm={() =>
+                          setSelected((current) =>
+                            current.filter((name) => name !== product.name),
+                          )
+                        }
+                        triggerClassName="mt-3 w-full rounded-sm border border-[var(--hype-pink)] bg-[var(--hype-pink)] py-1.5 text-[10px] font-medium text-white"
+                      />
+                    ) : (
+                      <Confirmation
+                        title="Add product to shop?"
+                        description={`Add ${product.name} to your shop? Customers will be able to view and purchase it once added.`}
+                        triggerLabel="Select"
+                        confirmLabel="Add product"
+                        triggerClassName="mt-3 w-full rounded-sm border border-[var(--hype-pink)] py-1.5 text-[10px] font-medium text-[var(--hype-pink2)] hover:bg-[var(--hype-soft)]"
+                        onConfirm={() =>
+                          setSelected((current) =>
+                            current.includes(product.name)
+                              ? current
+                              : [...current, product.name],
+                          )
+                        }
+                      />
+                    )}
                 </div>
               </article>
             );
@@ -195,11 +225,3 @@ export default function MyStore() {
     </div>
   );
 }
-
-
-
-
-
-
-
-

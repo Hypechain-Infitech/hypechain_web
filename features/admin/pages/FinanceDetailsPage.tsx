@@ -1,10 +1,26 @@
 import Link from "next/link";
 import { samplePayout as payout } from "../data/finance";
+import DownloadConfirmation from "@/states/confirmation/DownloadConfirmation";
 
 const card =
   "rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] p-6";
 
 export default function FinanceDetailsPage() {
+  const receipt = [
+    "Sample payout receipt - Preview only",
+    `Reference: ${payout.reference}`,
+    `Recipient: ${payout.account}`,
+    `Sender: ${payout.reviewedBy}`,
+    `Type: ${payout.type}`,
+    `Amount: ${payout.amount}`,
+    `Status: ${payout.status}`,
+    `Payment date: ${payout.paymentDate}`,
+    `Payout method: ${payout.method}`,
+    "",
+    ...payout.breakdown.map(
+      (item) => `${item.description} (${item.reference}): ${item.amount}`,
+    ),
+  ].join("\n");
   return (
     <div className="mx-auto min-h-screen max-w-[1500px] p-5 text-[var(--hype-text)] md:p-8">
       <header className="flex flex-col items-stretch justify-between gap-4 sm:flex-row sm:items-start">
@@ -41,6 +57,7 @@ export default function FinanceDetailsPage() {
           <dl className="mt-8 space-y-5 text-sm">
             {[
               ["Recipient", `${payout.account} · ${payout.recipientId}`],
+              ["Sender", `${payout.reviewedBy}`],
               ["Payout method", payout.method],
               ["Payment date", payout.paymentDate],
               ["Provider reference", payout.providerReference],
@@ -53,22 +70,21 @@ export default function FinanceDetailsPage() {
             ))}
           </dl>
           <div className="mt-auto space-y-3 pt-12">
-            <button
-              type="button"
-              disabled
-              title="Receipt download is not available in this sample"
-              className="w-full rounded-lg bg-[var(--hype-pink)] px-4 py-2 text-sm font-semibold text-white opacity-60"
-            >
-              Download receipt
-            </button>
-            <button
-              type="button"
-              disabled
+            <DownloadConfirmation
+              title="Download payout receipt?"
+              description="This receipt contains the official details for your payout."
+              filename={`${payout.reference}-sample-receipt.txt`}
+              content={receipt}
+              triggerLabel="Download receipt"
+              triggerClassName="w-full rounded-lg bg-[var(--hype-pink)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--hype-pink2)]"
+            />
+            <Link
+              href={`/brand/creator/${payout.recipientId}`}
               title="Recipient account is not connected in this sample"
-              className="w-full rounded-lg border border-[var(--hype-line)] px-4 py-2 text-sm text-[var(--hype-muted)]"
+              className="flex w-full items-center justify-center rounded-lg border border-[var(--hype-line)] px-4 py-2 text-sm font-semibold text-[var(--hype-text)] transition-colors hover:border-[var(--hype-pink)] hover:text-[var(--hype-pink2)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--hype-pink)]"
             >
               View recipient
-            </button>
+            </Link>
             <p className="pt-2 text-xs leading-5 text-[var(--hype-muted)]">
               Settled payments cannot be edited.
               <br />
@@ -84,9 +100,20 @@ export default function FinanceDetailsPage() {
             </p>
             <div className="mt-5 space-y-4 sm:hidden">
               {payout.breakdown.map((item) => (
-                <article key={item.description} className="rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] p-4">
-                  <div className="flex items-start justify-between gap-3"><h3 className="font-medium">{item.description}</h3><span className="shrink-0 text-sm text-[var(--hype-pink2)]">{item.amount}</span></div>
-                  <dl className="mt-4 text-sm"><dt className="text-[var(--hype-muted)]">Reference</dt><dd className="mt-1 break-words">{item.reference}</dd></dl>
+                <article
+                  key={item.description}
+                  className="rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] p-4"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <h3 className="font-medium">{item.description}</h3>
+                    <span className="shrink-0 text-sm text-[var(--hype-pink2)]">
+                      {item.amount}
+                    </span>
+                  </div>
+                  <dl className="mt-4 text-sm">
+                    <dt className="text-[var(--hype-muted)]">Reference</dt>
+                    <dd className="mt-1 break-words">{item.reference}</dd>
+                  </dl>
                 </article>
               ))}
             </div>

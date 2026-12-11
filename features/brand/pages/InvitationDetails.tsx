@@ -1,7 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { cancelInvitation, useCancelledInvitations } from "@/features/brand/data/invitationCancellation";
+import {
+  cancelInvitation,
+  useCancelledInvitations,
+} from "@/features/brand/data/invitationCancellation";
 import { ArrowLeft } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -9,6 +12,8 @@ import { brandApplications } from "@/features/brand/data/applications";
 import { creators } from "@/features/brand/data/creators";
 import { campaigns } from "@/features/brand/data/campaings";
 import type { brandInvitations } from "@/features/brand/data/invitations";
+import CancelConfirmation from "@/states/confirmation/CancelConfirmation";
+import Confirmation from "@/states/confirmation/Confirmation";
 
 type Invitation = (typeof brandInvitations)[number];
 const card =
@@ -55,7 +60,11 @@ export default function InvitationDetails({
             <span
               className={`rounded-xl px-4 py-2 text-xs font-medium ${cancelled ? "bg-[var(--hype-bg)] text-[var(--hype-muted)]" : pending ? "bg-[#fff3df] text-[#925200]" : "bg-[#e5f4ed] text-[#087b59]"}`}
             >
-              {cancelled ? "Cancelled" : pending ? "Pending response" : "Accepted"}
+              {cancelled
+                ? "Cancelled"
+                : pending
+                  ? "Pending response"
+                  : "Accepted"}
             </span>
           </div>
         </header>
@@ -98,7 +107,14 @@ export default function InvitationDetails({
               </p>
             </div>
           </div>
-          {profile && <Link href={`/brand/creators/${profile.id}`} className="w-full rounded-lg border border-[var(--hype-line)] px-8 py-3 text-center text-sm font-semibold text-[var(--hype-muted)] hover:border-[var(--hype-pink)] lg:w-auto lg:shrink-0">View creator profile</Link>}
+          {profile && (
+            <Link
+              href={`/brand/creators/${profile.id}`}
+              className="w-full rounded-lg border border-[var(--hype-line)] px-8 py-3 text-center text-sm font-semibold text-[var(--hype-muted)] hover:border-[var(--hype-pink)] lg:w-auto lg:shrink-0"
+            >
+              View creator profile
+            </Link>
+          )}
         </section>
         <div className="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(280px,1fr)]">
           <div className="space-y-6">
@@ -159,14 +175,18 @@ export default function InvitationDetails({
           <div className="space-y-6">
             <section className={card}>
               <h2 className="text-lg font-semibold">
-                {cancelled ? "Invitation cancelled" : pending
-                  ? `Awaiting ${firstName}'s response`
-                  : "Invitation accepted"}
+                {cancelled
+                  ? "Invitation cancelled"
+                  : pending
+                    ? `Awaiting ${firstName}'s response`
+                    : "Invitation accepted"}
               </h2>
               <p className="mt-3 text-sm leading-6 text-[var(--hype-muted)]">
-                {cancelled ? "This sample invitation was cancelled in this browser." : pending
-                  ? "Your invitation has been sent and is awaiting a response."
-                  : `${firstName} has accepted this invitation.`}
+                {cancelled
+                  ? "This sample invitation was cancelled in this browser."
+                  : pending
+                    ? "Your invitation has been sent and is awaiting a response."
+                    : `${firstName} has accepted this invitation.`}
               </p>
               <dl className="mt-5 border-t border-[var(--hype-line)] pt-5 text-xs">
                 <div className="flex justify-between gap-4">
@@ -176,24 +196,34 @@ export default function InvitationDetails({
               </dl>
               {pending && (
                 <div className="mt-7 space-y-3">
-                  <button
-                    disabled
-                    type="button"
-                    className="w-full cursor-not-allowed rounded-lg bg-[var(--hype-pink)] px-4 py-3 text-sm font-semibold text-white opacity-60"
-                  >
-                    Send reminder
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => { if (window.confirm("Cancel this sample invitation?")) setCancelError(!cancelInvitation(invitation.id)); }}
-                    className="w-full rounded-lg border border-[var(--hype-line)] px-4 py-3 text-sm font-semibold text-[var(--hype-muted)] hover:border-[var(--hype-pink)]"
-                  >
-                    Cancel invitation
-                  </button>
+                  <Confirmation
+                    title="Send a reminder?"
+                    description={`Reminders to ${invitation.creator} are not connected yet. No reminder will be sent.`}
+                    triggerLabel="Send reminder"
+                    confirmLabel="Send reminder"
+                    onConfirm={() => {}}
+                    triggerClassName="w-full rounded-lg bg-[var(--hype-pink)] px-4 py-3 text-sm font-semibold text-white hover:bg-[var(--hype-pink2)]"
+                  />
+                  <CancelConfirmation
+                    title="Cancel this invitation?"
+                    description={`Cancel the sample invitation to ${invitation.creator}? This only changes data in this browser.`}
+                    triggerLabel="Cancel invitation"
+                    confirmLabel="Cancel invitation"
+                    cancelLabel="Keep invitation"
+                    onConfirm={() =>
+                      setCancelError(!cancelInvitation(invitation.id))
+                    }
+                    triggerClassName="w-full rounded-lg border border-[var(--hype-line)] px-4 py-3 text-sm font-semibold text-[var(--hype-muted)] hover:border-[var(--hype-pink)]"
+                  />
                   <p className="text-xs text-[var(--hype-muted)]">
-                    Reminders are not connected. Cancellation only changes this browser&apos;s sample data.
+                    Reminders are not connected. Cancellation only changes this
+                    browser&apos;s sample data.
                   </p>
-                  {cancelError && <p role="alert" className="text-xs text-red-600">Could not save the cancellation in this browser.</p>}
+                  {cancelError && (
+                    <p role="alert" className="text-xs text-red-600">
+                      Could not save the cancellation in this browser.
+                    </p>
+                  )}
                 </div>
               )}
             </section>
@@ -211,9 +241,11 @@ export default function InvitationDetails({
               <div className="mt-5 border-t border-[var(--hype-line)] pt-5">
                 <h3 className="text-sm font-semibold">What happens next?</h3>
                 <p className="mt-3 text-xs leading-5 text-[var(--hype-muted)]">
-                  {cancelled ? "This sample invitation is no longer active in this browser." : pending
-                    ? `Once ${firstName} accepts, you can confirm the terms and start the collaboration.`
-                    : "Confirm the terms and start the collaboration."}
+                  {cancelled
+                    ? "This sample invitation is no longer active in this browser."
+                    : pending
+                      ? `Once ${firstName} accepts, you can confirm the terms and start the collaboration.`
+                      : "Confirm the terms and start the collaboration."}
                 </p>
               </div>
             </section>

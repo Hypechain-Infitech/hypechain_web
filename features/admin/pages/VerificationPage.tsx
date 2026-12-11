@@ -1,6 +1,8 @@
 ﻿"use client";
 
 import { useState } from "react";
+import Confirmation from "@/states/confirmation/Confirmation";
+import SuspendConfirmation from "@/states/confirmation/SuspendConfirmation";
 import {
   verificationMetrics,
   verificationRequests,
@@ -21,6 +23,7 @@ export default function VerificationPage() {
   );
   const [filter, setFilter] = useState<Filter>("Pending");
   const [notes, setNotes] = useState<Record<string, string>>({});
+  const [notice, setNotice] = useState("");
   const visible = verificationRequests.filter(
     (item) =>
       filter === "Pending" ||
@@ -79,7 +82,10 @@ export default function VerificationPage() {
                 key={item.id}
                 type="button"
                 aria-pressed={selected?.id === item.id}
-                onClick={() => setSelectedId(item.id)}
+                onClick={() => {
+                  setSelectedId(item.id);
+                  setNotice("");
+                }}
                 className={`block w-full rounded-lg p-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--hype-pink)] ${selected?.id === item.id ? "bg-[var(--hype-soft)]" : "hover:bg-[var(--hype-surface2)]"}`}
               >
                 <span
@@ -192,19 +198,55 @@ export default function VerificationPage() {
               Notes are temporary in this preview.
             </p>
             <div className="mt-7 grid gap-3 sm:grid-cols-3">
-              {["Request information", "Reject", "Approve account"].map(
-                (action, index) => (
-                  <button
-                    key={action}
-                    type="button"
-                    disabled
-                    className={`cursor-not-allowed rounded-lg px-4 py-3 text-[13px] font-semibold opacity-50 ${index === 2 ? "bg-[var(--hype-pink)] text-white" : "border border-[var(--hype-line)] text-[var(--hype-muted)]"}`}
-                  >
-                    {action}
-                  </button>
-                ),
-              )}
+              <button
+                type="button"
+                disabled
+                className="cursor-not-allowed rounded-lg border border-[var(--hype-line)] px-4 py-3 text-[13px] font-semibold text-[var(--hype-muted)] opacity-50"
+              >
+                Request information
+              </button>
+              <SuspendConfirmation
+                title={`Reject ${selected.name}'s verification?`}
+                description={`${selected.name}'s verification request will be declined and they will be notified with your review note. A review note is required.`}
+                triggerLabel="Reject"
+                confirmLabel="Confirm rejection"
+                onConfirm={() => {
+                  const note = notes[selected.id]?.trim();
+                  if (!note) {
+                    setNotice(
+                      "Please add a review note before rejecting this request.",
+                    );
+                    return;
+                  }
+
+                  // Call your rejection API/mutation here, e.g.:
+                  // rejectVerification(selected.id, note);
+                  setNotice(
+                    `${selected.name}'s verification request has been rejected.`,
+                  );
+                }}
+                triggerClassName="w-full rounded-lg border border-[var(--hype-line)] px-4 py-3 text-[13px] font-semibold text-[var(--hype-muted)] hover:border-red-500 hover:text-red-500"
+              />
+
+              <Confirmation
+                title={`Approve ${selected.name}'s verification?`}
+                description={`${selected.name}'s account will be marked as verified and granted full verified access.`}
+                triggerLabel="Approve account"
+                confirmLabel="Confirm approval"
+                onConfirm={() =>
+                  setNotice("Preview only: no approval was submitted.")
+                }
+                triggerClassName="w-full rounded-lg bg-[var(--hype-pink)] px-4 py-3 text-[13px] font-semibold text-white hover:bg-[var(--hype-pink2)]"
+              />
             </div>
+            {notice && (
+              <p
+                role="status"
+                className="mt-3 text-sm text-[var(--hype-muted)]"
+              >
+                {notice}
+              </p>
+            )}
             <p className="mt-3 text-xs text-[var(--hype-muted)]">
               Document access and review decisions are not connected.
             </p>

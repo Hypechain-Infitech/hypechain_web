@@ -29,6 +29,7 @@ export function buildCollaborationDetails(
   contract: (typeof creatorContracts)[number],
 ) {
   return {
+    creatorId: creator.id,
     creator: creator.name,
     brand: collaboration.brand,
     campaign: collaboration.title,
