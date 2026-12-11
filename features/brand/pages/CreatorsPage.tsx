@@ -1,15 +1,17 @@
 ﻿"use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Bookmark, MapPin, UserRound } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { creators, creatorRelationships } from "../data/creators";
+import BrandCreatorsLoadingPage from "@/states/loading/BrandCreatorsLoadingPage";
 
 const selectClass =
   "h-11 min-w-0 flex-1 rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] px-4 text-sm text-[var(--hype-muted)] outline-none focus:border-[var(--hype-pink)]";
 
 export default function CreatorsPage() {
+  const [isLoading, setIsLoading] = useState(true);
   const [query, setQuery] = useState("");
   const [search, setSearch] = useState("");
   const [niche, setNiche] = useState("");
@@ -64,6 +66,14 @@ export default function CreatorsPage() {
   const niches = Array.from(
     new Set(creators.flatMap((creator) => creator.niches)),
   ).sort();
+
+  useEffect(() => {
+    // Temporary delay for previewing the loading screen.
+    const timer = setTimeout(() => setIsLoading(false), 3000);
+    return () => clearTimeout(timer);
+  }, []);
+
+  if (isLoading) return <BrandCreatorsLoadingPage />;
 
   return (
     <div className="mx-auto min-h-screen w-full max-w-[1500px] p-5 text-[var(--hype-text)] md:p-8">

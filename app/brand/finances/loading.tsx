@@ -1,11 +1,5 @@
-
-
-import React from 'react'
+import BrandFinancesLoadingPage from "@/states/loading/BrandFinancesLoadingPage";
 
 export default function Loading() {
-  return (
-    <div className="flex flex-col items-center justify-center min-h-screen py-2">
-      Loading...
-    </div>
-  )
+  return <BrandFinancesLoadingPage />;
 }

@@ -2,12 +2,13 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { collaborations } from "@/features/creator/data/collaborations";
 import CollaborationDetailsPage from "@/features/brand/pages/CollaborationDetailsPage";
+import BrandCollaborationDetailsLoadingPage from "@/states/loading/BrandCollaborationDetailsLoadingPage";
 
 type PageProps = { params: Promise<{ id: string }> };
 
 export default function Page({ params }: PageProps) {
   return (
-    <Suspense fallback={<div className="min-h-[calc(100vh-72px)] bg-[var(--hype-bg)] p-9 text-sm text-[var(--hype-muted)]" role="status">Loading collaboration...</div>}>
+    <Suspense fallback={<BrandCollaborationDetailsLoadingPage />}>
       <CollaborationDetails params={params} />
     </Suspense>
   );

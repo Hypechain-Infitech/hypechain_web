@@ -1,7 +1,5 @@
-﻿export default function Loading() {
-  return (
-    <div role="status" className="flex min-h-screen items-center justify-center bg-[var(--hype-bg)] text-[var(--hype-muted)]">
-      Loading...
-    </div>
-  );
+import BrandCampaignsLoadingPage from "@/states/loading/BrandCampaignsLoadingPage";
+
+export default function Loading() {
+  return <BrandCampaignsLoadingPage />;
 }

@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { collaborations } from "@/features/creator/data/collaborations";
 import CollaborationDetailsPage from "@/features/creator/pages/CollaborationDetailsPage";
+import CreatorCollaborationDetailsLoadingPage from "@/states/loading/CreatorCollaborationDetailsLoadingPage";
 
 type PageProps = { params: Promise<{ id: string }> };
 
@@ -9,7 +10,7 @@ export function generateStaticParams() { return collaborations.map((item) => ({ 
 
 export default function Page({ params }: PageProps) {
   return (
-    <Suspense fallback={<div className="min-h-[calc(100vh-72px)] bg-[var(--hype-bg)] p-9 text-sm text-[var(--hype-muted)]" role="status">Loading collaboration...</div>}>
+    <Suspense fallback={<CreatorCollaborationDetailsLoadingPage />}>
       <CollaborationDetails params={params} />
     </Suspense>
   );

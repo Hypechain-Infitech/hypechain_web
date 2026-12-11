@@ -8,10 +8,11 @@ import { creators, creatorContracts } from "@/features/brand/data/creators";
 import { campaigns } from "@/features/brand/data/campaings";
 import { collaborations } from "@/features/creator/data/collaborations";
 import ManageCreatorPage from "@/features/brand/pages/ManageCreatorPage";
+import BrandManageCreatorLoadingPage from "@/states/loading/BrandManageCreatorLoadingPage";
 
 export default function ManageCreator({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
-  return <Suspense fallback={<p className="p-8">Loading creator...</p>}><ManageCreatorContent id={id} /></Suspense>;
+  return <Suspense fallback={<BrandManageCreatorLoadingPage />}><ManageCreatorContent id={id} /></Suspense>;
 }
 
 function ManageCreatorContent({ id }: { id: string }) {

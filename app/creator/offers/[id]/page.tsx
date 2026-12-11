@@ -1,13 +1,14 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import OfferDetails from "@/features/creator/pages/OfferDetails";
+import CreatorOfferDetailsLoadingPage from "@/states/loading/CreatorOfferDetailsLoadingPage";
 import { partnerships, pendingOffer } from "@/features/creator/data/offers";
 
 export function generateStaticParams() { return [pendingOffer, ...partnerships].map((item) => ({ id: item.id })); }
 
 export default function Page({ params }: { params: Promise<{ id: string }> }) {
   return (
-    <Suspense fallback={<div className="p-9 text-sm text-[var(--hype-muted)]" role="status">Loading offer...</div>}>
+    <Suspense fallback={<CreatorOfferDetailsLoadingPage />}>
       <OfferContent params={params} />
     </Suspense>
   );

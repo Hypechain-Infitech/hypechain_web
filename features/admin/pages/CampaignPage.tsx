@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import AdminCampaignLoadingPage from "@/states/loading/AdminCampaignLoadingPage";
 
 import { campaigns, stats } from "../data/campaign";
 
@@ -9,8 +10,16 @@ const control =
   "h-10 rounded-lg border border-[var(--hype-line)] bg-[var(--hype-surface)] px-5 text-sm text-[var(--hype-muted)]";
 
 export default function CampaignPage() {
+  const [isLoading, setIsLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("All");
+
+  useEffect(() => {
+    // Temporary delay for previewing the loading screen.
+    const timer = setTimeout(() => setIsLoading(false), 2000);
+    return () => clearTimeout(timer);
+  }, []);
+
   const results = campaigns.filter(
     (campaign) =>
       `${campaign.name} ${campaign.brand}`
@@ -18,6 +27,8 @@ export default function CampaignPage() {
         .includes(search.trim().toLowerCase()) &&
       (status === "All" || campaign.status === status),
   );
+
+  if (isLoading) return <AdminCampaignLoadingPage />;
 
   return (
     <div className="mx-auto min-h-screen max-w-[1500px] p-5 text-[var(--hype-text)] md:p-8">

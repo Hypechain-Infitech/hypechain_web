@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { creatorSubmissions } from "@/features/creator/data/studio";
 import StudioDetails from "@/features/creator/pages/StudioDetails";
+import CreatorStudioDetailsLoadingPage from "@/states/loading/CreatorStudioDetailsLoadingPage";
 
 export function generateStaticParams() { return creatorSubmissions.map((item) => ({ id: String(item.id) })); }
 
@@ -12,14 +13,7 @@ export default function Page({
 }) {
   return (
     <Suspense
-      fallback={
-        <div
-          role="status"
-          className="min-h-[calc(100vh-72px)] bg-[var(--hype-bg)] px-5 pt-9 text-sm text-[var(--hype-muted)] md:px-9"
-        >
-          Loading submission…
-        </div>
-      }
+      fallback={<CreatorStudioDetailsLoadingPage />}
     >
       <SubmissionPage params={params} />
     </Suspense>
