@@ -9,7 +9,7 @@ import CreatorStudioEmptyPage from "@/states/empty/creatorstudioemptypage";
 import CreatorWorkspaceEmptyState from "@/states/empty/creatorworkspace";
 import MyStoreEmptyPage from "@/states/empty/mystoreemptypage";
 import ShopPreviewEmptyPage from "@/states/empty/shoppreviewemptypage";
-import LoadingDataErrorPage from "@/states/error/loadingdataerror";
+import LoadingDataErrorPage from "@/states/errors/loadingdataerror";
 import ClosedApplicationWarningPage from "@/states/warning/closedapplicationpage";
 import CollaborationEndedWarningPage from "@/states/warning/collaborationended";
 import ExpiredOfferWarningPage from "@/states/warning/expiredofferpage";
