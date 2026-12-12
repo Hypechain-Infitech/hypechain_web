@@ -71,7 +71,7 @@
 @theme inline {
   --color-background: var(--hype-bg);
   --color-foreground: var(--hype-text);
-  --font-sans: var(--font-sans);
+  --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono), monospace;
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
