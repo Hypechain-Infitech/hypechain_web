@@ -1,0 +1,26 @@
+C. Terms and Conditions
+Route: /legal/terms
+
+Include:
+- Acceptance of terms.
+- Account registration requirements.
+- User responsibilities.
+- Acceptable use.
+- Intellectual property.
+- Payments and billing, where relevant.
+- Suspension and termination.
+- Limitation of liability.
+- Dispute resolution.
+- Changes to terms.
+- Contact information.
+
+
+Frontend implementation requirements
+- Render legal documents with consistent typography.
+- Display the last updated date.
+- Support version history.
+- Add a table of contents for long documents.
+- Provide a print-friendly layout.
+- Implement cookie preferences where consent is required.
+- Record consent versions and timestamps where required.
+For a Kenyan-facing platform, assess the Kenya Data Protection Act and applicable regulations. Have the legal documents reviewed for your actual business model rather than copying generic templates.

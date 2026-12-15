@@ -1,0 +1,16 @@
+B. Privacy Policy
+Route: /legal/privacy
+
+Include:
+1. Introduction.
+2. Information collected.
+3. Personal information processing.
+4. How information is used.
+5. Data storage and security.
+6. Third-party service providers.
+7. Cookies and tracking technologies.
+8. Data retention.
+9. User privacy rights.
+10. Data deletion requests.
+11. Contact information.
+12. Policy update history.

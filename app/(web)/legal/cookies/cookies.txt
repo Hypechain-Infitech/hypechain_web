@@ -1,0 +1,12 @@
+A. Cookie Policy
+Route: /legal/cookies
+
+Include:
+- What cookies are.
+- Essential cookies.
+- Analytics cookies.
+- Marketing cookies.
+- Third-party cookies.
+- Cookie preferences.
+- How to withdraw consent.
+- Cookie expiration information.
