@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { X } from "lucide-react";
+import { campaigns } from "@/features/brand/data/campaings";
 import {
   useId,
   type Dispatch,
@@ -11,6 +12,8 @@ import {
 
 export type StoreProduct = {
   sku?: string;
+  campaign?: string;
+  category?: string;
   name: string;
   title: string;
   description: string;
@@ -60,6 +63,8 @@ export default function ProductModalForm({
           const form = event.currentTarget;
           const data = new FormData(form);
           const item = {
+            campaign: String(data.get("campaign")).trim(),
+            category: String(data.get("category")).trim(),
             name: String(data.get("name")).trim(),
             title: String(data.get("name")).trim(),
             description: String(data.get("description")).trim(),
@@ -112,6 +117,32 @@ export default function ProductModalForm({
         </div>
         <div className="mt-3 grid gap-3 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
           <div className="space-y-2">
+            <label className="block text-sm font-medium">
+              Campaign
+              <select
+                name="campaign"
+                defaultValue={editingIndex === null ? "" : storeProducts[editingIndex].campaign ?? ""}
+                className="mt-1.5 block w-full rounded-md border border-[var(--hype-line)] bg-[var(--hype-surface)] px-3 py-1.5 outline-none focus:border-[var(--hype-pink)]"
+              >
+                <option value="">Select a campaign</option>
+                {editingIndex !== null && storeProducts[editingIndex].campaign && !campaigns.some((campaign) => campaign.name === storeProducts[editingIndex].campaign) && (
+                  <option value={storeProducts[editingIndex].campaign}>{storeProducts[editingIndex].campaign}</option>
+                )}
+                {campaigns.map((campaign) => (
+                  <option key={campaign.id} value={campaign.name}>
+                    {campaign.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="block text-sm font-medium">
+              Category
+              <input
+                name="category"
+                defaultValue={editingIndex === null ? "" : storeProducts[editingIndex].category ?? ""}
+                className="mt-1.5 block w-full rounded-md border border-[var(--hype-line)] bg-transparent px-3 py-1.5 outline-none focus:border-[var(--hype-pink)]"
+              />
+            </label>
             <label className="block text-sm font-medium">
               Product image
               <input

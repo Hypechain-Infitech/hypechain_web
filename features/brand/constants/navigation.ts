@@ -8,6 +8,7 @@ export const brandNavGroups = [
     ["Store", Store, "/brand/store"],
     ["Applications", FileCheck, "/brand/applications"],
     ["Invitations", Mail, "/brand/invitations"],
+    ["Offers", FileCheck, "/brand/offers"],
     ["Collaborations", Handshake, "/brand/collaborations"],
     ["Studio", Clapperboard, "/brand/studio"],
     ["Finances", Wallet, "/brand/finances"],
